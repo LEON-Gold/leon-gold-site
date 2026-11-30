@@ -5,7 +5,7 @@ import { useCallback, useEffect, useMemo, useState, useRef, useLayoutEffect } fr
 import { SHOP } from "@/lib/content";
 import Door from "@/components/Door";
 import { LedgerInvoice } from "./Invoice";
-import { chrono, monthTitle, num, sideWord, statementPdf, totals } from "./Report";
+import { acctRows, chrono, monthTitle, num, sideWord, statementPdf, totals } from "./Report";
 import { Onboard, useSigned } from "./Onboard";
 import { setRulesGroup } from "@/lib/content";
 import AuthSwap from "./AuthSwap";
@@ -491,6 +491,32 @@ function ReceiptUpload({ opener = true, demo }: { opener?: boolean; demo?: boole
   );
 }
 
+// «گزارش حساب»: the trader's way, one row per document with grams and rials side by side and the balance after each
+function AcctTable({ a, onOpen }: { a: Account; onOpen: (e: Entry) => void }) {
+  const rows = useMemo(() => acctRows(a.ent), [a.ent]);
+  const n = (v: number, u: "g" | "r") => (v > (u === "g" ? 0.0005 : 0.5) ? faDigits(num(v, u)) : "");
+  const run = (v: number, u: "g" | "r") => Math.abs(v) < (u === "g" ? 0.0005 : 0.5) ? "۰" : <><span className={v > 0 ? "dr" : "cr"}>{faDigits(num(Math.abs(v), u))}</span><small>{v > 0 ? " بد" : " بس"}</small></>;
+  return (
+    <div className="hs-ac">
+      <p className="hs-ac-range">گزارش حساب {a.name} · از تاریخ <bdi>{faDigits(rows[0]?.day || "")}</bdi> تا تاریخ آخرین سند</p>
+      <div className="hs-acwrap paper">
+        <table className="hs-actbl num">
+          <thead><tr><th>تاریخ</th><th>شماره سند</th><th>نوع سند</th><th>بدهکار وزنی</th><th>بستانکار وزنی</th><th>ته حساب وزنی</th><th>بدهکار مالی</th><th>بستانکار مالی</th><th>ته حساب مالی</th><th>شرح</th></tr></thead>
+          <tbody>{rows.map(R => { const open = !!(R.e.sheet || R.e.lines?.length);
+            return (
+              <tr key={R.key} className={open ? "open" : ""} onClick={open ? () => onOpen(R.e) : undefined} tabIndex={open ? 0 : undefined} onKeyDown={open ? ev => { if (ev.key === "Enter") onOpen(R.e); } : undefined}>
+                <td><bdi>{faDigits(R.day)}</bdi></td><td>{faDigits(R.no)}</td><td className="t">{R.type}</td>
+                <td>{n(R.gD, "g")}</td><td>{n(R.gC, "g")}</td><td className="b">{run(R.gRun, "g")}</td>
+                <td>{n(R.rD, "r")}</td><td>{n(R.rC, "r")}</td><td className="b">{run(R.rRun, "r")}</td>
+                <td className="ds">{faDigits(R.desc.join("؛ "))}</td>
+              </tr>); })}</tbody>
+        </table>
+      </div>
+      <p className="hs-why">بد = بدهکار (بدهی شما به لئون گلد) · بس = بستانکار (طلب شما). وزن‌ها گرم طلای ۷۵۰، مبلغ‌ها ریال. روی هر فاکتور بزنید تا خودش باز شود.</p>
+    </div>
+  );
+}
+
 // the statement from the first document to the last, by month; each row says plainly what it did and the balance after it.
 // «گزارش کامل (PDF)» gives the same on A4 pages with the invoice lines (components/hesab/Report.tsx)
 function Statement({ a }: { a: Account }) {
@@ -533,7 +559,8 @@ function Statement({ a }: { a: Account }) {
         </div>
         {pdfMsg && <p className="hs-why" role="status">{pdfMsg}</p>}
       </div>
-      {!rows.length ? <p className="hs-empty">هنوز سندی ثبت نشده.</p> : groups.map(g => (
+      {!rows.length ? <p className="hs-empty">هنوز سندی ثبت نشده.</p> : <AcctTable a={a} onOpen={setInv} />}
+      {false && groups.map(g => (
         <div key={g.key} className="hs-month-g">
         <h3 className="hs-month">{g.title}</h3>
         <ol className="hs-stmt paper">

@@ -1105,3 +1105,13 @@ a.hs-vcard { text-decoration: none; box-sizing: border-box; }
 .hs-zoom-bar button { width: 42px; height: 42px; border-radius: 50%; border: 0; background: rgba(226,203,148,.14); color: #f3ead9; font-size: 20px; cursor: pointer; }
 .hs-zoom-bar span { min-width: 54px; text-align: center; font-size: 14px; }
 .hs-zoom-hint { position: absolute; left: 0; right: 0; top: calc(22px + env(safe-area-inset-top)); text-align: center; font-size: 12.5px; color: rgba(243,234,217,.65); pointer-events: none; }
+
+/* «گزارش حساب»: one row per document, grams and rials side by side (owner, 2026-11-30) */
+.hs-ac-range{margin:4px 0 8px;font-size:13px;color:var(--hs-muted,#8a8a7a)}
+.hs-acwrap{overflow-x:auto;-webkit-overflow-scrolling:touch;border-radius:14px;padding:0}
+.hs-actbl{border-collapse:collapse;width:100%;min-width:900px;font-size:12.5px;font-variant-numeric:tabular-nums}
+.hs-actbl th{position:sticky;top:0;background:#123326;color:#e7c983;font-weight:700;padding:8px 6px;border:1px solid rgba(201,162,76,.35);white-space:nowrap;font-size:12px}
+.hs-actbl td{padding:7px 6px;border:1px solid rgba(201,162,76,.2);text-align:center;white-space:nowrap;vertical-align:top}
+.hs-actbl td.t{white-space:nowrap}.hs-actbl td.b{font-weight:700}.hs-actbl td.ds{text-align:right;white-space:normal;min-width:260px;font-size:12px;line-height:1.75}
+.hs-actbl td small{opacity:.7;font-size:10.5px}.hs-actbl .dr{color:#c0563b}.hs-actbl .cr{color:#2f7d5f}
+.hs-actbl tr.open{cursor:pointer}.hs-actbl tr.open:hover td{background:rgba(201,162,76,.08)}

@@ -25,6 +25,32 @@ export function chrono(ent: Entry[]): Row[] {
     return { ...e, day: entryDate(e), run: e.u === "g" ? Math.round(run.g * 1000) / 1000 : Math.round(run.r), ...split(e) };
   });
 }
+// «گزارش حساب» (owner, 2026-11-30, after a trader's statement): one row per document in date order, what it put on the
+// account and took off in grams and in rials side by side, the balance after it («ته حساب») of each, and what was in it.
+// An invoice and its gold trade (two entries, same document) are one row. Positive = owes Leon.
+export type ARow = { key: string; day: string; no: string; type: string; gD: number; gC: number; rD: number; rC: number; gRun: number; rRun: number; desc: string[]; e: Entry };
+export function acctRows(ent: Entry[]): ARow[] {
+  const out: ARow[] = [], by = new Map<string, ARow>();
+  for (const r of chrono(ent)) {
+    const hav = /^حواله/.test(r.label), parts = r.label.split(" · "), doc = !hav && parts.length > 1 ? parts[parts.length - 1] : r.label;
+    const k = r.ts + "|" + doc;
+    let A = by.get(k);
+    if (!A) {
+      const m = /^(.*\D)\s*(\d+)$/.exec(latin(doc).trim()), isDoc = /فاکتور|سند دریافتی/.test(doc);
+      A = { key: k, day: r.day, no: isDoc && m ? m[2] : "", type: hav ? "حواله" : isDoc && m ? m[1].trim() : r.label.replace("دریافت لئون از شما", "دریافت از شما").replace("پرداخت لئون به شما", "پرداخت به شما"),
+        gD: 0, gC: 0, rD: 0, rC: 0, gRun: 0, rRun: 0, desc: [], e: r };
+      if (hav) A.desc.push(r.label);
+      for (const l of r.lines || []) A.desc.push([l.desc || "—", l.qty > 1 ? l.qty + " عدد" : "", gram(l.weight) + " گرم", l.carat ? "عیار " + l.carat : "", l.ret ? "مرجوعی" : ""].filter(Boolean).join(" · "));
+      by.set(k, A); out.push(A);
+    }
+    if (!hav && parts.length > 1 && r.u === "r" && A.e !== r) A.desc.push(parts.slice(0, -1).join(" · "));
+    if (A.e !== r && (r.lines?.length || r.sheet)) A.e = r;
+    if (r.u === "g") { A.gD += r.debit; A.gC += r.credit; } else { A.rD += r.debit; A.rC += r.credit; }
+  }
+  let g = 0, rr = 0;
+  for (const A of out) { g += A.gD - A.gC; rr += A.rD - A.rC; A.gRun = Math.round(g * 1000) / 1000; A.rRun = Math.round(rr); }
+  return out;
+}
 export const MONTHS = ["فروردین", "اردیبهشت", "خرداد", "تیر", "مرداد", "شهریور", "مهر", "آبان", "آذر", "دی", "بهمن", "اسفند"];
 export const monthTitle = (day: string) => { const [y, m] = day.split("/"); return y && m ? `${MONTHS[+m - 1] || ""} ${faDigits(y)}` : "بدون تاریخ"; };
 export const sideWord = (v: number, u: "g" | "r") => (Math.abs(v) < (u === "g" ? 0.0005 : 0.5) ? "تسویه" : v > 0 ? "بدهکار" : "بستانکار");
