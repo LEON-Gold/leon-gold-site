@@ -40,10 +40,11 @@ export function acctRows(ent: Entry[]): ARow[] {
       A = { key: k, day: r.day, no: isDoc && m ? m[2] : "", type: hav ? "حواله" : isDoc && m ? m[1].trim() : r.label.replace("دریافت لئون از شما", "دریافت از شما").replace("پرداخت لئون به شما", "پرداخت به شما"),
         gD: 0, gC: 0, rD: 0, rC: 0, gRun: 0, rRun: 0, desc: [], e: r };
       if (hav) A.desc.push(r.label);
-      for (const l of r.lines || []) A.desc.push([l.desc || "—", l.qty > 1 ? l.qty + " عدد" : "", gram(l.weight) + " گرم", l.carat ? "عیار " + l.carat : "", l.ret ? "مرجوعی" : ""].filter(Boolean).join(" · "));
       by.set(k, A); out.push(A);
     }
-    if (!hav && parts.length > 1 && r.u === "r" && A.e !== r) A.desc.push(parts.slice(0, -1).join(" · "));
+    // whichever of the document's entries comes first, its goods and its gold trade are both described
+    if (!hav) for (const l of r.lines || []) A.desc.push([l.desc || "—", l.qty > 1 ? l.qty + " عدد" : "", gram(l.weight) + " گرم", l.carat ? "عیار " + l.carat : "", l.ret ? "مرجوعی" : ""].filter(Boolean).join(" · "));
+    if (!hav && parts.length > 1 && r.u === "r") A.desc.push(parts.slice(0, -1).join(" · "));
     if (A.e !== r && (r.lines?.length || r.sheet)) A.e = r;
     if (r.u === "g") { A.gD += r.debit; A.gC += r.credit; } else { A.rD += r.debit; A.rC += r.credit; }
   }
