@@ -493,15 +493,23 @@ function ReceiptUpload({ opener = true, demo }: { opener?: boolean; demo?: boole
 
 // «گزارش حساب»: the trader's way, one row per document with grams and rials side by side and the balance after each
 function AcctTable({ a, onOpen }: { a: Account; onOpen: (e: Entry) => void }) {
-  const rows = useMemo(() => acctRows(a.ent), [a.ent]);
+  // a tap on a heading sorts by it, a second tap turns it round (owner, 2026-12-01); «ته حساب» stays the balance after that document
+  const [so, setSo] = useState<{ k: string; d: 1 | -1 }>({ k: "date", d: 1 });
+  const base = useMemo(() => acctRows(a.ent), [a.ent]);
+  const rows = useMemo(() => { const ix = new Map(base.map((R, i) => [R, i])), key = (R: (typeof base)[number]): number | string => so.k === "date" ? ix.get(R)! : so.k === "no" ? +latin(R.no) || 0 : so.k === "type" ? R.type : so.k === "desc" ? R.desc.join(" ") : +(R as unknown as Record<string, number>)[so.k] || 0;
+    return base.slice().sort((x, y) => { const a1 = key(x), b1 = key(y), c = typeof a1 === "string" ? a1.localeCompare(String(b1), "fa") : (a1 as number) - (b1 as number); return (c || ix.get(x)! - ix.get(y)!) * so.d; }); }, [base, so]);
+  const cols: [string, string][] = [["date", "تاریخ"], ["no", "شماره سند"], ["type", "نوع سند"], ["gD", "بدهکار وزنی"], ["gC", "بستانکار وزنی"], ["gRun", "ته حساب وزنی"], ["rD", "بدهکار مالی"], ["rC", "بستانکار مالی"], ["rRun", "ته حساب مالی"], ["desc", "شرح"]];
   const n = (v: number, u: "g" | "r") => (v > (u === "g" ? 0.0005 : 0.5) ? faDigits(num(v, u)) : "");
   const run = (v: number, u: "g" | "r") => Math.abs(v) < (u === "g" ? 0.0005 : 0.5) ? "۰" : <><span className={v > 0 ? "dr" : "cr"}>{faDigits(num(Math.abs(v), u))}</span><small>{v > 0 ? " بد" : " بس"}</small></>;
   return (
     <div className="hs-ac">
-      <p className="hs-ac-range">گزارش حساب {a.name} · از تاریخ <bdi>{faDigits(rows[0]?.day || "")}</bdi> تا تاریخ آخرین سند</p>
+      <p className="hs-ac-range">گزارش حساب {a.name} · از تاریخ <bdi>{faDigits(base[0]?.day || "")}</bdi> تا تاریخ آخرین سند · برای مرتب کردن روی عنوان هر ستون بزنید</p>
       <div className="hs-acwrap paper">
         <table className="hs-actbl num">
-          <thead><tr><th>تاریخ</th><th>شماره سند</th><th>نوع سند</th><th>بدهکار وزنی</th><th>بستانکار وزنی</th><th>ته حساب وزنی</th><th>بدهکار مالی</th><th>بستانکار مالی</th><th>ته حساب مالی</th><th>شرح</th></tr></thead>
+          <thead><tr>{cols.map(([k, t]) => { const on = so.k === k; return (
+            <th key={k} className={on ? "on" : ""} aria-sort={on ? (so.d > 0 ? "ascending" : "descending") : "none"}>
+              <button type="button" onClick={() => setSo(o => ({ k, d: o.k === k ? (o.d > 0 ? -1 : 1) : 1 }))}>{t}{on && <i>{so.d > 0 ? "▲" : "▼"}</i>}</button>
+            </th>); })}</tr></thead>
           <tbody>{rows.map(R => { const open = !!(R.e.sheet || R.e.lines?.length);
             return (
               <tr key={R.key} className={open ? "open" : ""} onClick={open ? () => onOpen(R.e) : undefined} tabIndex={open ? 0 : undefined} onKeyDown={open ? ev => { if (ev.key === "Enter") onOpen(R.e); } : undefined}>
