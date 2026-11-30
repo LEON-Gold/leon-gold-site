@@ -211,7 +211,7 @@ export const pushTest = () => api<{ ok: boolean; sent: number; results: { host: 
 
 // ---------- «خرید و فروش آبشده» (owner, 2026-11-16; server melt.mjs): colleagues only ----------
 export type MeltItem = { k: string; name: string; unit: string; dec: number; grp: string; buy: number | null; sell: number | null };
-export type MeltBoard = { on: boolean; msg?: string; at?: number | null; ok?: boolean; wait?: number; groups?: [string, string][]; items?: MeltItem[] };
+export type MeltBoard = { on: boolean; msg?: string; at?: number | null; ok?: boolean; test?: boolean; wait?: number; groups?: [string, string][]; items?: MeltItem[] };
 export type MeltOrder = { id: string; item: string; name: string; unitName: string; side: "buy" | "sell"; qm: number; unit: number; total: number;
   status: "waiting" | "placing" | "done" | "failed" | "unknown" | "rejected" | "cancelled" | "expired"; left: number; created: number;
   changed?: { unit: number; total: number }; noPrice?: boolean };

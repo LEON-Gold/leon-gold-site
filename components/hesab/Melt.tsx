@@ -76,7 +76,8 @@ export default function Melt() {
     <section className="hs-sec ml" aria-labelledby="hs-ml">
       <h1 className="hs-h" id="hs-ml">خرید و فروش آبشده</h1>
       {b.msg && <div className="ml-msg paper"><b>پیام مدیر</b><p>{faDigits(b.msg)}</p></div>}
-      <p className="ml-at">{b.ok ? <>قیمت‌ها زنده‌اند · آخرین به‌روزرسانی <span className="num">{b.at ? new Date(b.at).toLocaleTimeString("fa-IR", { hour: "2-digit", minute: "2-digit", second: "2-digit" }) : "—"}</span></> : <span className="ml-bad">قیمت‌ها الان نمی‌آیند؛ خرید و فروش ممکن نیست.</span>}</p>
+      {b.test && <p className="ml-test" role="note"><b>آزمایشی</b> قیمت‌ها از تابلوی قیمت سایت است، نه از بازار آبشده؛ معامله‌ها فقط برای آزمایش ثبت می‌شوند.</p>}
+      <p className="ml-at">{b.ok ? <>{b.test ? "قیمت تابلو" : "قیمت‌ها زنده‌اند"} · آخرین به‌روزرسانی <span className="num">{b.at ? new Date(b.at).toLocaleString("fa-IR", { day: "numeric", month: "long", hour: "2-digit", minute: "2-digit" }) : "—"}</span></> : <span className="ml-bad">قیمت‌ها الان نمی‌آیند؛ خرید و فروش ممکن نیست.</span>}</p>
 
       {o ? (
         <div className="ml-wait paper" role="status" aria-live="polite">
