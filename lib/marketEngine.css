@@ -47,8 +47,8 @@
 .me-read { margin: 0; min-height: 21px; font-size: 12.5px; color: var(--me-mut); } .me-read b { color: var(--me-ink); }
 .me-svg { width: 100%; height: auto; display: block; direction: ltr; touch-action: pan-y; overflow: visible; }
 .me-gl { stroke: var(--me-grid); stroke-width: 1; } .me-base { stroke: var(--me-base); stroke-width: 1; }
-.me-t { font: 10px/1 var(--text, Vazirmatn, Tahoma, sans-serif); fill: var(--me-mut); }
-.me-l { fill: none; stroke: var(--me-gold); stroke-width: 2.4; stroke-linejoin: round; stroke-linecap: round; }
+.me-t { font: 11px/1 var(--text, Vazirmatn, Tahoma, sans-serif); fill: var(--me-mut); }
+.me-l { fill: none; stroke: var(--me-gold); stroke-width: 2; stroke-linejoin: round; stroke-linecap: round; }
 .me-usd .me-l { stroke: var(--me-usd); } .me-oz .me-l { stroke: var(--me-oz); } .me-bub .me-l { stroke: var(--me-ink); stroke-width: 1.8; }
 .me-area { fill: var(--me-gold); opacity: .07; } .me-usd .me-area { fill: var(--me-usd); } .me-oz .me-area { fill: var(--me-oz); }
 .me-m20 { fill: none; stroke: var(--me-tool); stroke-width: 1.3; opacity: .9; } .me-m50 { fill: none; stroke: var(--me-tool); stroke-width: 1.3; stroke-dasharray: 5 4; }
@@ -61,7 +61,7 @@
 .me-ring { fill: none; stroke: var(--me-gold); stroke-width: 2; transform-box: fill-box; transform-origin: center; animation: meBreathe 2.4s var(--me-ease) infinite; }
 .me-usd .me-ring { stroke: var(--me-usd); } .me-oz .me-ring { stroke: var(--me-oz); } .me-bub .me-ring { stroke: var(--me-ink); }
 .me-tag rect { fill: var(--me-gold); } .me-usd .me-tag rect { fill: var(--me-usd); } .me-oz .me-tag rect { fill: var(--me-oz); }
-.me-tag text { font: 700 9.5px/1 var(--text, Vazirmatn, Tahoma, sans-serif); fill: #fff; }
+.me-tag text { font: 700 10.5px/1 var(--text, Vazirmatn, Tahoma, sans-serif); fill: #fff; }
 .me-cur { stroke: var(--me-mut); stroke-width: 1; stroke-dasharray: 3 3; } .me-cd { fill: var(--me-card); stroke: var(--me-ink); stroke-width: 2; }
 .me-bpos { fill: var(--me-dn); opacity: .16; } .me-bneg { fill: var(--me-up); opacity: .18; } .me-zero { stroke: var(--me-ink); stroke-width: 1; opacity: .5; } .me-avg { stroke: var(--me-mut); stroke-dasharray: 5 4; }
 .me-rsiw { display: grid; gap: 2px; } .me-rsit { font-size: 11.5px; color: var(--me-mut); } .me-rsit b { color: var(--me-ink); }
@@ -103,3 +103,5 @@
 @keyframes meShine { to { transform: translateX(-110%); } }
 @media (min-width: 900px) { .me-now { grid-template-columns: repeat(4, minmax(0, 1fr)); } .me-charts, .me-reading { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 @media (prefers-reduced-motion: reduce) { .me-draw { animation: none; stroke-dasharray: none; stroke-dashoffset: 0; } .me-ring, .me-e, .me-e::after { animation: none; } .me-e::after { display: none; } }
+
+.me-svg { shape-rendering: geometricPrecision; text-rendering: geometricPrecision; }
