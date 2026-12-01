@@ -7,8 +7,9 @@ import { useEffect, useMemo, useRef, useState } from "react";
 import { catOf, famOf, inGroup, kidsNameOf, priceOf, stockOf } from "@/components/hesab/Vitrin";
 import { faDigits, gram, publicMedia, publicVitrin, toman, VCATS_DEFAULT, type Showcase, type VItem } from "@/lib/hesab";
 import { usePrice } from "@/lib/price";
+import { mediaOf, useThemeTick } from "@/lib/theme";
 
-const img = (it: VItem) => it.media.find(m => m.type === "image");
+const img = (it: VItem) => mediaOf(it).find(m => m.type === "image");
 const pic = (it: VItem) => { const m = img(it); return m ? publicMedia(m.id) : ""; };
 const link = (q: Record<string, string>) => "vitrin/?" + new URLSearchParams({ g: "all", ...q }).toString();
 // one piece per product (its models stay inside the product's page)
@@ -53,6 +54,7 @@ function Row({ id, title, note, more, items, gp }: { id: string; title: string; 
 }
 
 export default function HomeShop() {
+  useThemeTick();
   const [s, setS] = useState<Showcase | null>(null);
   const [at, setAt] = useState(0);
   const { feed } = usePrice();

@@ -6,6 +6,7 @@ import { useEffect, useMemo, useRef, useState } from "react";
 import { SHOP, TAX, TAX_FA } from "@/lib/content";
 import { openRules } from "./Extras";
 import Jewel from "@/components/Jewel";
+import { mediaOf, useThemeTick } from "@/lib/theme";
 import Loader from "@/components/Loader";
 import { refreshPrice, usePrice } from "@/lib/price";
 import "./kids.css";
@@ -59,7 +60,7 @@ function Media({ m, className, controls, pub }: { m: { id: string; type: "image"
     : <img className={className} src={url} alt="" />;
 }
 export const Cover = ({ it, className, pub }: { it: VItem; className: string; pub?: boolean }) => {
-  const m = it.media.find(x => x.type === "image") || it.media[0];
+  const m = mediaOf(it).find(x => x.type === "image") || mediaOf(it)[0];
   return m ? <Media m={m} className={className} pub={pub} /> : <span className={className + " hs-pic-none"} aria-hidden><img src="/leaf.webp" alt="" /></span>;
 };
 
@@ -69,7 +70,7 @@ export const Cover = ({ it, className, pub }: { it: VItem; className: string; pu
 const ART: Record<string, string> = { ring: "ring", necklace: "necklace", bracelet: "bracelet", earring: "earring", halfset: "set", set: "set", medal: "coin", chain: "necklace", anklet: "bracelet", bangle: "bracelet", pendant: "necklace" };
 const GART: Record<string, string> = { all: "set", laser: "necklace", cast: "bracelet", jewel: "ring", kids: "coin" };
 export const catsOf = (all: VItem[], cats: VCat[] = VCATS_DEFAULT) => { const names = cats.map(c => c.name); return [...names, ...new Set(all.map(i => catOf(i, cats)).filter(c => c && !names.includes(c)))]; };
-const faceOf = (L: VItem[]) => L.find(it => stockOf(it) !== "none" && it.media.some(m => m.type === "image")) || L.find(it => it.media.some(m => m.type === "image")) || L.find(it => it.media.length);
+const faceOf = (L: VItem[]) => L.find(it => stockOf(it) !== "none" && mediaOf(it).some(m => m.type === "image")) || L.find(it => mediaOf(it).some(m => m.type === "image")) || L.find(it => mediaOf(it).length);
 // a group's value: "all" for «همه», else its name (pieces carry their groups by name)
 const gval = (g: VGroup) => g.k === "all" ? "all" : g.name;
 // each piece on the site has its own page (owner, 2026-11-28: «روی محصول میزنیم صفحه خود همان محصول باز بشه»)
@@ -123,6 +124,7 @@ const KidsBanner = () => <p className="kd-banner"><img src="/kidsart/mark.webp" 
 
 // kids: the «لئون کیدز» page of the site (the group is fixed to «بچگانه»)
 export default function Vitrin({ demo, pub, openId, onlyMine, noMine, kids }: { demo?: boolean; pub?: boolean; openId?: string; onlyMine?: boolean; noMine?: boolean; kids?: boolean }) {
+  useThemeTick();
   const [items, setItems] = useState<VItem[] | null>(null);
   const [mine, setMine] = useState<VItem[]>([]);
   const [err, setErr] = useState(false);
@@ -292,7 +294,7 @@ export default function Vitrin({ demo, pub, openId, onlyMine, noMine, kids }: { 
             {tiles.map(it => (
               <li key={it.id}>
                 <Tile pub={pub && !demo} href={itemHref(it.id, isKids)} onOpen={() => show(it)}>
-                  <span className="hs-vcard-pic"><Cover it={it} className="hs-vimg" pub={pub} />{it.media.some(m => m.type === "video") && <i className="hs-vplay" aria-label="فیلم دارد">▶</i>}{stockOf(it) === "none" ? <em className="hs-vsold">ناموجود</em> : <em className={"hs-vstock " + stockOf(it)}>{stockOf(it) === "qty" ? "آماده‌ی تحویل" : "قابل سفارش"}</em>}</span>
+                  <span className="hs-vcard-pic"><Cover it={it} className="hs-vimg" pub={pub} />{mediaOf(it).some(m => m.type === "video") && <i className="hs-vplay" aria-label="فیلم دارد">▶</i>}{stockOf(it) === "none" ? <em className="hs-vsold">ناموجود</em> : <em className={"hs-vstock " + stockOf(it)}>{stockOf(it) === "qty" ? "آماده‌ی تحویل" : "قابل سفارش"}</em>}</span>
                   <b>{it.name}</b>
                   {nModels(it) > 1 && <span className="hs-vmodels">{faDigits(nModels(it))} مدل</span>}
                   <span className="num">{gram(it.weight)} گرم · عیار {faDigits(it.carat)} · اجرت {faDigits(it.ajrat)}٪</span>
@@ -346,7 +348,7 @@ function Product({ it, models, onModel, gp, demo, pub, onBack, base = "../", kid
     setW({ ...w, gp, total });
     if (!demo) orderPrice(w.id, gp, total).catch(() => {});
   }, [gp, state, w, it, demo]);
-  const media = it.media.length ? it.media : [];
+  const media = mediaOf(it).length ? mediaOf(it) : [];
   const short = (k: string) => k === "qty" ? "آماده‌ی تحویل" : k === "order" ? "قابل سفارش" : "ناموجود";
   return (
     <article className="hs-prod" aria-label={it.name}>
@@ -513,6 +515,7 @@ function Zoom({ list, start, pub, onClose }: { list: { id: string; type: "image"
 
 // a piece's own page on the site (vitrin/item/?id=…, kids/item/?id=…; owner, 2026-11-28)
 export function ProductPage({ kids }: { kids?: boolean }) {
+  useThemeTick();
   const [s, setS] = useState<Showcase | null>(null);
   const [id, setId] = useState<string | null>(null);
   const [err, setErr] = useState(false);

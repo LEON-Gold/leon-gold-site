@@ -2,11 +2,13 @@
 // «ویترین» on the home page (owner, 2026-11-09): big tiles for the groups (owner, 2026-11-13: همه،
 // لیزری، ریخته، پایه جواهر، بچگانه), each with a photo of its newest piece (or a drawing, «به‌زودی»); a tap opens that group
 // on the showcase page (vitrin/?g=…), with its categories and pieces
+import { useThemeTick } from "@/lib/theme";
 import { useEffect, useState } from "react";
 import { GroupGrid, kidsNameOf } from "@/components/hesab/Vitrin";
 import { publicVitrin, VGROUPS_DEFAULT, type Showcase } from "@/lib/hesab";
 
 export default function HomeVitrin() {
+  useThemeTick();
   const [s, setS] = useState<Showcase | null>(null);
   useEffect(() => { publicVitrin().then(setS, () => {}); }, []);
   return (
