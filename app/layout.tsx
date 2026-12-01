@@ -8,6 +8,7 @@ import { readFileSync } from "node:fs";
 import path from "node:path";
 import "./globals.css";
 import "./site.css";
+import "./gallery.css";
 
 // pull-to-refresh in the installed apps (lib/ptr.js, the same file as in the ledger), read once at build time
 const PTR = readFileSync(path.join(process.cwd(), "lib", "ptr.js"), "utf8");
@@ -28,7 +29,7 @@ export const metadata: Metadata = {
   twitter: { card: "summary_large_image", images: ["og.jpg"] },
 };
 
-export const viewport: Viewport = { themeColor: "#07130e", width: "device-width", initialScale: 1, viewportFit: "cover" };
+export const viewport: Viewport = { themeColor: "#FAFAF7", width: "device-width", initialScale: 1, viewportFit: "cover" };
 
 // between the site's pages (owner, 2026-11-10, second version): the browser's view transition, with the new page opening
 // as a circle from where the finger touched (kept for a moment in sessionStorage) and a gold ring on its edge; the

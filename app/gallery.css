@@ -1,0 +1,186 @@
+/* ==========================================================================================================
+   GALLERY Design System 1.0 on the site, «حساب من» and the panel (owner, 2026-12-02: «کل بخش های سایت رو با هویت
+   بصری جدید تطبیق بده»). The same tokens as the ledger (../leon-gold/offline/gallery/tokens.css): light = sage and
+   cream, one green for action; dark = black, charcoal and grey with gold as the one accent. One layer on top of the
+   old «Assay Ledger» sheets: the old variables follow the tokens, then the emerald vault, gold-leaf text, guilloché
+   and corner ornaments are quietened. Imported last (app/layout.tsx); hesab.css and panel.css load after it, so the
+   rules here carry html[data-theme][data-theme] and !important where they must win.
+   ========================================================================================================== */
+:root, html[data-theme="light"] {
+  --g-primary: #526B55; --g-primary-hover: #435A47; --g-primary-soft: #E7EEE4; --g-sage: #C6D6C1;
+  --g-bg: #FAFAF7; --g-surface: #FFFFFF; --g-surface-2: #F0EADD; --g-field: #F3F3EF;
+  --g-text: #303831; --g-text-2: #6B726A; --g-border: #E9EAE3; --g-champagne: #B99A68;
+  --g-ok: #356443; --g-ok-bg: #E5F2E8; --g-bad: #A64B45; --g-bad-bg: #FCE8E6; --g-warn: #93651C; --g-warn-bg: #FFF1D8;
+  --g-on-primary: #FFFFFF; --g-hero: #526B55; --g-on-hero: #FFFFFF;
+  --g-shadow: 0 1px 2px rgba(48,56,49,.04), 0 6px 18px -12px rgba(48,56,49,.18);
+  --g-r-md: 14px; --g-r-lg: 18px; --g-r-xl: 24px;
+}
+html[data-theme="dark"] {
+  --g-primary: #D4AF6A; --g-primary-hover: #E2C285; --g-primary-soft: #2B2519; --g-sage: #8E8B85;
+  --g-bg: #0D0D0E; --g-surface: #18181A; --g-surface-2: #232326; --g-field: #222225;
+  --g-text: #F3F1EC; --g-text-2: #BDB9B0; --g-border: #2F2F33; --g-champagne: #D4AF6A;
+  --g-ok: #9FD3AE; --g-ok-bg: #1C2B22; --g-bad: #EFA49B; --g-bad-bg: #331D1B; --g-warn: #E7C37D; --g-warn-bg: #2E2614;
+  --g-on-primary: #141414; --g-hero: #D4AF6A; --g-on-hero: #141414;
+  --g-shadow: 0 1px 2px rgba(0,0,0,.4), 0 10px 26px -16px rgba(0,0,0,.8);
+}
+
+/* ---------- the old variables follow the tokens ---------- */
+html[data-theme][data-theme] {
+  --bg: var(--g-bg); --paper: var(--g-surface); --paper-2: var(--g-surface-2); --cream: var(--g-bg);
+  --ink: var(--g-text); --muted: var(--g-text-2); --line: var(--g-border);
+  --gold: var(--g-champagne); --gold-d: var(--g-champagne); --gold-lt: var(--g-primary); --gold-ink: var(--g-text-2);
+  --emerald: var(--g-text); --emerald-bg: var(--g-primary); --green-2: var(--g-primary-hover); --vault: var(--g-bg);
+  --leaf: linear-gradient(var(--g-text), var(--g-text)); --lift: var(--g-shadow);
+  --dk-ink: var(--g-text); --dk-text: var(--g-text-2); --dr: var(--g-bad); --cr: var(--g-ok);
+  --display: "Vazirmatn", Tahoma, sans-serif;
+  --corner: none;
+  background: var(--g-bg) !important; color: var(--g-text);
+}
+html[data-theme][data-theme] body { background: var(--g-bg) !important; color: var(--g-text); font-family: "Vazirmatn", Tahoma, sans-serif; }
+html[data-theme][data-theme] body::before, html[data-theme][data-theme] body::after { display: none !important; }
+
+/* ---------- no gold-leaf text, no guilloché, no corner ornaments ---------- */
+html[data-theme][data-theme] .leaf { background: none !important; -webkit-background-clip: border-box !important; background-clip: border-box !important;
+  color: var(--g-text) !important; -webkit-text-fill-color: currentColor !important; text-shadow: none !important; animation: none !important; }
+html[data-theme][data-theme] :is(.hero-rose, .order-rose, .foot-rose, .hs-slip-rose, .hs-card-rose, .her-rose, .mu-rose, .card-med, .hs-orbs, .dashes, .ruler, .titles, .door-dial) { display: none !important; }
+html[data-theme][data-theme] :is(.corner, [class*="corner c"]) { display: none !important; }
+html[data-theme][data-theme] :is(h1, h2, h3, .hs-h) { font-family: "Vazirmatn", Tahoma, sans-serif; letter-spacing: 0; text-shadow: none !important; }
+html[data-theme][data-theme] :is(h1, h2) { font-weight: 800; }
+html[data-theme][data-theme] .sec-head h2 > i, html[data-theme][data-theme] h2 > i[aria-hidden] { color: var(--g-primary) !important; font-size: .55em; }
+
+/* ---------- sections: one calm ground; the old dark «vault» bands become soft cream ---------- */
+html[data-theme][data-theme] :is(.sec-paper, .sec-vault) { background: var(--g-bg) !important; background-image: none !important; color: var(--g-text) !important; border: 0 !important; }
+html[data-theme][data-theme] .sec-vault { background: var(--g-surface-2) !important; }
+html[data-theme="dark"][data-theme="dark"] .sec-vault { background: var(--g-surface) !important; }
+html[data-theme][data-theme] :is(.sec-vault, .on-dark) :is(h2, h3, p, span, b, small, figcaption, li, dd, dt) { color: var(--g-text) !important; }
+html[data-theme][data-theme] :is(.sec-vault, .on-dark) p { color: var(--g-text-2) !important; }
+html[data-theme][data-theme] :is(.sec-paper, .sec-vault)::before, html[data-theme][data-theme] :is(.sec-paper, .sec-vault)::after { display: none !important; }
+
+/* ---------- cards: white (charcoal), one hairline, a soft shadow, 24 px corners ---------- */
+html[data-theme][data-theme] :is(.paper, .card, .door-card, .plaque, .calc, .vc-card, .vg-card, .order-card, .hs-card, .hs-dash .paper, .pn-card, .pn-block, .legacy-stats div) {
+  background: var(--g-surface) !important; background-image: none !important; color: var(--g-text) !important;
+  border: 1px solid var(--g-border) !important; box-shadow: var(--g-shadow) !important; }
+html[data-theme][data-theme] :is(.paper, .card, .door-card, .order-card, .hs-card, .pn-card, .pn-block, .calc) { border-radius: var(--g-r-xl) !important; }
+html[data-theme][data-theme] :is(.paper, .card, .door-card, .plaque, .calc, .vc-card, .order-card, .hs-card, .pn-card, .pn-block)::before,
+html[data-theme][data-theme] :is(.paper, .card, .door-card, .plaque, .calc, .vc-card, .order-card, .hs-card, .pn-card, .pn-block)::after { background-image: none !important; opacity: 0 !important; }
+html[data-theme][data-theme] :is(.paper, .card, .door-card, .plaque, .calc, .order-card, .hs-card, .pn-card, .pn-block) :is(h1, h2, h3, b, dt, .hs-h) { color: var(--g-text) !important; text-shadow: none !important; }
+html[data-theme][data-theme] :is(.paper, .card, .door-card, .plaque, .calc, .order-card, .hs-card, .pn-card) :is(small, .muted) { color: var(--g-text-2) !important; }
+/* the price plaques: the hero number card of the page is the brand colour */
+html[data-theme][data-theme] .plaque { border-radius: var(--g-r-lg) !important; }
+html[data-theme][data-theme] .plaque:first-child { background: var(--g-hero) !important; border-color: transparent !important; }
+html[data-theme][data-theme] .plaque:first-child :is(*, b, small, span) { color: var(--g-on-hero) !important; }
+/* the «حساب من» balance card and the VIP card: the brand hero card */
+html[data-theme][data-theme] :is(.hs-card.vip, .hs-card-vip, .pn-block.lead) { background: var(--g-hero) !important; border-color: transparent !important; }
+html[data-theme][data-theme] :is(.hs-card.vip, .hs-card-vip, .pn-block.lead) :is(*, h1, h2, h3, b, small, span, p) { color: var(--g-on-hero) !important; }
+
+/* ---------- buttons: one solid primary, quiet outlines, pills ---------- */
+html[data-theme][data-theme] .btn { border-radius: 999px; min-height: 46px; font-weight: 700; letter-spacing: 0; }
+html[data-theme][data-theme] :is(.btn-gold, .btn-ink, .hs-inv .btn-ink, .pn .btn-ink) { background: var(--g-primary) !important; background-image: none !important; color: var(--g-on-primary) !important; border-color: var(--g-primary) !important; box-shadow: none !important; }
+html[data-theme][data-theme] :is(.btn-gold, .btn-ink):hover { background: var(--g-primary-hover) !important; transform: none; }
+html[data-theme][data-theme] .btn-gold::after { display: none !important; }
+html[data-theme][data-theme] .btn-line { background: var(--g-surface) !important; color: var(--g-text) !important; border-color: var(--g-border) !important; }
+html[data-theme][data-theme] .btn-line:hover { background: var(--g-surface-2) !important; }
+html[data-theme][data-theme] .btn-text { color: var(--g-primary) !important; }
+html[data-theme][data-theme] .theme-t { background: var(--g-surface) !important; color: var(--g-text) !important; border: 1px solid var(--g-border) !important; }
+
+/* ---------- the top bar (site, «حساب من», panel): a plain surface bar ---------- */
+html[data-theme][data-theme] :is(.bar, .bar.solid, .bar.open, .hs-bar, .pn-bar) { background: color-mix(in srgb, var(--g-surface) 92%, transparent) !important; background-image: none !important;
+  -webkit-backdrop-filter: saturate(1.4) blur(14px); backdrop-filter: saturate(1.4) blur(14px); color: var(--g-text) !important; border-bottom: 1px solid var(--g-border) !important; box-shadow: none !important; }
+html[data-theme][data-theme] :is(.bar, .hs-bar, .pn-bar)::after, html[data-theme][data-theme] :is(.bar, .hs-bar, .pn-bar)::before { display: none !important; }
+html[data-theme][data-theme] :is(.bar, .hs-bar, .pn-bar) :is(a, b, span, button, .leaf) { color: var(--g-text) !important; -webkit-text-fill-color: currentColor !important; }
+html[data-theme][data-theme] :is(.bar, .hs-bar, .pn-bar) :is(.btn-gold, .btn-ink) { color: var(--g-on-primary) !important; }
+html[data-theme][data-theme] :is(.bar, .hs-bar, .pn-bar) .btn-line { color: var(--g-text) !important; }
+/* the «حساب من» side menu */
+html[data-theme][data-theme] .hs-side { background: var(--g-surface) !important; background-image: none !important; border-inline-start: 1px solid var(--g-border) !important; color: var(--g-text) !important; }
+html[data-theme][data-theme] .hs-side :is(a, b, span, button, small) { color: var(--g-text) !important; }
+html[data-theme][data-theme] .hs-side-it[aria-current="page"] { background: var(--g-primary-soft) !important; background-image: none !important; color: var(--g-primary) !important; border-radius: var(--g-r-md); }
+html[data-theme][data-theme] .hs-side-it[aria-current="page"] :is(span, b, svg) { color: var(--g-primary) !important; }
+html[data-theme][data-theme] :is(.hs-app, .pn, .pn-boot) { background: var(--g-bg) !important; background-image: none !important; color: var(--g-text) !important; }
+
+/* ---------- home: the shop banner is the brand hero card, the ticker a quiet line ---------- */
+html[data-theme][data-theme] :is(.hero, .sh-banner) { background: var(--g-surface-2) !important; background-image: none !important; color: var(--g-text) !important; }
+html[data-theme="dark"][data-theme="dark"] :is(.hero, .sh-banner) { background: var(--g-surface) !important; }
+html[data-theme][data-theme] :is(.hero, .sh-banner)::before, html[data-theme][data-theme] :is(.hero, .sh-banner, .hero-in)::after, html[data-theme][data-theme] .hero-in::before { display: none !important; }
+html[data-theme][data-theme] :is(.hero, .sh-banner) :is(h1, h2, p, span, small, b) { color: var(--g-text) !important; -webkit-text-fill-color: currentColor !important; }
+html[data-theme][data-theme] :is(.ticker, .sh-tick) { background: var(--g-surface) !important; background-image: none !important; color: var(--g-text-2) !important; border-block: 1px solid var(--g-border) !important; }
+html[data-theme][data-theme] :is(.ticker, .sh-tick) :is(b, span, i) { color: var(--g-text) !important; }
+html[data-theme][data-theme] :is(.sh-cat-row a, .sh-budget a) { background: var(--g-surface) !important; background-image: none !important; border: 1px solid var(--g-border) !important; color: var(--g-text) !important; border-radius: 999px; box-shadow: none !important; }
+html[data-theme][data-theme] :is(.sh-cat-row span, .sh-budget span) { background: var(--g-primary-soft) !important; background-image: none !important; color: var(--g-primary) !important; }
+html[data-theme][data-theme] .step-row::before { display: none !important; }
+html[data-theme][data-theme] .step-n { background: var(--g-primary-soft) !important; background-image: none !important; color: var(--g-primary) !important; border: 0 !important; box-shadow: none !important; font-family: "Vazirmatn", sans-serif; }
+html[data-theme][data-theme] .step-row h3 { color: var(--g-text) !important; font-size: 24px; }
+html[data-theme][data-theme] :is(.legacy-pic, .case-pic) { border-radius: var(--g-r-xl) !important; border: 0 !important; box-shadow: var(--g-shadow) !important; }
+html[data-theme][data-theme] .legacy-pic::after { display: none !important; }
+html[data-theme][data-theme] .foot { background: var(--g-surface-2) !important; background-image: none !important; color: var(--g-text-2) !important; border-top: 1px solid var(--g-border); }
+html[data-theme="dark"][data-theme="dark"] .foot { background: var(--g-surface) !important; }
+html[data-theme][data-theme] .foot :is(p, a, span) { color: var(--g-text-2) !important; }
+html[data-theme][data-theme] .foot .foot-latin { color: var(--g-text) !important; }
+
+/* ---------- showcase tiles: photos on cream, no green medallions ---------- */
+html[data-theme][data-theme] :is(.vc-pic, .vg-pic, .hs-pic-none, .hs-gal-m) { background: var(--g-surface-2) !important; background-image: none !important; box-shadow: none !important; }
+html[data-theme][data-theme] .vc-card { border-radius: var(--g-r-xl) !important; }
+html[data-theme][data-theme] :is(.vc-card b, .vg-card b) { font-family: "Vazirmatn", sans-serif; font-weight: 700; color: var(--g-text) !important; font-size: 17px; }
+html[data-theme][data-theme] .vg-card.on { background: var(--g-primary) !important; background-image: none !important; border-color: var(--g-primary) !important; }
+html[data-theme][data-theme] .vg-card.on :is(b, small) { color: var(--g-on-primary) !important; }
+html[data-theme][data-theme] img:is(.vc-img, .vg-img, .hs-prod img) { filter: none !important; }
+
+/* ---------- choices (segments, chips, tabs): one look ---------- */
+html[data-theme][data-theme] :is(.hs-seg, .pn-seg, .pn-tabs, .hs-chips) { background: var(--g-surface-2) !important; background-image: none !important; border: 0 !important; border-radius: 999px; }
+html[data-theme][data-theme] :is(.hs-seg button, .pn-seg button, .pn-chips button, .hs-chips button, .hs-vsubs button) { color: var(--g-text-2) !important; background: transparent !important; background-image: none !important; border-radius: 999px !important; }
+html[data-theme][data-theme] :is(.hs-seg button[aria-checked="true"], .hs-seg button[aria-selected="true"], .pn-seg button[aria-pressed="true"], .pn-chips button[aria-selected="true"], .hs-chips button.on, .hs-mk .hs-chips button.on, .hs-vsubs button[aria-pressed="true"], .hs-vmore-b.on) {
+  background: var(--g-surface) !important; color: var(--g-text) !important; box-shadow: 0 1px 3px rgba(0,0,0,.14) !important; }
+html[data-theme][data-theme] :is(.hs-steps li.now i, .hs-trip-steps li.now i, .hs-vw-steps li.done i, .hs-vw-bar span, .hs-ready, .hs-seal span) { background: var(--g-primary) !important; background-image: none !important; color: var(--g-on-primary) !important; border-color: var(--g-primary) !important; }
+
+/* ---------- fields: filled, no border until focus ---------- */
+html[data-theme][data-theme] :is(input, select, textarea):not([type=checkbox]):not([type=radio]):not([type=range]) { background-color: var(--g-field) !important; color: var(--g-text) !important;
+  border: 1px solid transparent !important; border-radius: var(--g-r-md) !important; box-shadow: none !important; }
+html[data-theme][data-theme] :is(input, select, textarea):focus { background-color: var(--g-surface) !important; border-color: var(--g-primary) !important; box-shadow: 0 0 0 3px color-mix(in srgb, var(--g-primary) 20%, transparent) !important; outline: none; }
+html[data-theme][data-theme] ::placeholder { color: var(--g-text-2); opacity: .8; }
+html[data-theme][data-theme] :focus-visible { outline-color: var(--g-primary); }
+html[data-theme][data-theme] ::selection { background: var(--g-primary); color: var(--g-on-primary); }
+
+/* ---------- statements and tables ---------- */
+html[data-theme][data-theme] :is(.hs-actbl th, .hs-st-th, .hs-st-ph) { background: var(--g-surface-2) !important; background-image: none !important; color: var(--g-text) !important; }
+html[data-theme][data-theme] .hs-actbl :is(td, th) { border-color: var(--g-border) !important; }
+html[data-theme][data-theme] :is(.hs-who h1, .hs-prod-h h1, .pn-hero h1, .hs-auth-t) { background: none !important; -webkit-background-clip: border-box !important; background-clip: border-box !important; color: var(--g-text) !important; -webkit-text-fill-color: currentColor !important; }
+html[data-theme][data-theme] :is(.hs-demo-band, .pn-toast) { background: var(--g-text) !important; background-image: none !important; color: var(--g-bg) !important; }
+html[data-theme][data-theme] :is(.hs-menu, .pn-sheet) { background: var(--g-surface) !important; background-image: none !important; border: 1px solid var(--g-border) !important; color: var(--g-text) !important; }
+html[data-theme][data-theme] .hs-zoom { background: color-mix(in srgb, var(--g-bg) 94%, transparent) !important; }
+
+/* ---------- the market charts in «حساب من» follow the ledger's ---------- */
+html[data-theme][data-theme] .me-page {
+  --me-ink: var(--g-text); --me-mut: var(--g-text-2); --me-card: var(--g-surface); --me-line: var(--g-border);
+  --me-grid: var(--g-border); --me-base: var(--g-sage); --me-tool: var(--g-text-2);
+  --me-gold: var(--g-champagne); --me-usd: var(--g-primary); --me-up: var(--g-ok); --me-dn: var(--g-bad); }
+html[data-theme][data-theme] .me-hero { background: var(--g-hero) !important; border-color: transparent !important; border-radius: var(--g-r-xl) !important; }
+html[data-theme][data-theme] .me-hero :is(h2, p, .me-hk) { color: var(--g-on-hero) !important; }
+html[data-theme][data-theme] .me-e { background: color-mix(in srgb, var(--g-on-hero) 14%, transparent) !important; color: var(--g-on-hero) !important; border-color: color-mix(in srgb, var(--g-on-hero) 35%, transparent) !important; }
+html[data-theme][data-theme] .me-e::after { display: none; }
+html[data-theme][data-theme] .me-tile { border-radius: var(--g-r-lg) !important; box-shadow: var(--g-shadow); }
+
+@media (prefers-reduced-motion: reduce) { html[data-theme][data-theme] * { animation-duration: .01ms !important; } }
+
+/* titles and figures in the text colour; photos keep their own colours (no sepia, no theme filter) */
+html[data-theme][data-theme] :is(.sec-head h2, .sec-head h3, .ws-text h2, .order-card h2, .legacy-text h2, .legacy-text h3) { color: var(--g-text) !important; -webkit-text-fill-color: currentColor !important; }
+html[data-theme][data-theme] .sec-head p { color: var(--g-text-2) !important; }
+html[data-theme][data-theme] .order-info :is(a, span, .num) { color: var(--g-text) !important; }
+html[data-theme][data-theme] .order-info small { color: var(--g-text-2) !important; }
+html[data-theme][data-theme] :is(.legacy-pic, .ws-media, .vc-pic, .case-pic) :is(img, video) { filter: none !important; }
+html[data-theme][data-theme] :is(.calc, .plaque) .num { color: inherit; }
+
+/* «حساب من»: the phone tab bar is the ledger's dark pill bar; balance tiles and small boxes on the quiet surface */
+html[data-theme][data-theme] .hs-tabs { inset: auto 0 calc(10px + env(safe-area-inset-bottom)) 0 !important; margin-inline: auto; width: min(460px, calc(100% - 24px));
+  padding: 5px !important; border-radius: 999px; background: #1F2A22 !important; background-image: none !important; box-shadow: 0 16px 36px -14px rgba(0,0,0,.45) !important; }
+html[data-theme="dark"][data-theme="dark"] .hs-tabs { background: #000 !important; border: 1px solid #2A2A2D; }
+html[data-theme][data-theme] .hs-tabs button { min-height: 48px; border-radius: 999px; color: #AEB8AC !important; font-size: 11px; }
+html[data-theme][data-theme] .hs-tabs button[aria-current="page"] { background: var(--g-sage) !important; color: #1F2A22 !important; box-shadow: none !important; }
+html[data-theme="dark"][data-theme="dark"] .hs-tabs button[aria-current="page"] { background: #2A2A2D !important; color: var(--g-primary) !important; }
+html[data-theme][data-theme] .hs-tab-n { background: var(--g-champagne) !important; color: #1F2A22 !important; }
+html[data-theme][data-theme] .hs-bal { background: var(--g-surface-2) !important; box-shadow: none !important; border-radius: var(--g-r-lg) !important; }
+html[data-theme][data-theme] :is(.hs-sum dl div, .hs-empty, .hs-vmore-b, .hs-st-th) { background: var(--g-surface-2) !important; background-image: none !important; color: var(--g-text) !important; border-color: var(--g-border) !important; }
+html[data-theme][data-theme] :is(.hs-vsel.on select, .hs-vmore-b.on) { background: var(--g-primary) !important; background-image: none !important; color: var(--g-on-primary) !important; border-color: var(--g-primary) !important; }
+html[data-theme][data-theme] .hs-hello { color: var(--g-text-2) !important; }
+html[data-theme][data-theme] .hs-app::before { display: none !important; }
+html[data-theme][data-theme] :is(.hs-sheet-bg, .hs-menu-bg) { background: rgba(0,0,0,.45) !important; }
+html[data-theme][data-theme] .hs-ledger-inv { background: var(--g-bg) !important; }
+html[data-theme][data-theme] .hs-actbl td { color: var(--g-text); }

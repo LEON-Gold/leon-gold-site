@@ -152,7 +152,7 @@
   .hs-stamp { justify-self: end; align-self: start; }
 }
 
-/* ============ one ground, as on the home page and the museum ============ */
+/* ============ one ground, as on the home page ============ */
 /* Door and inside stand on the site's still vault (body::before in site.css). Words outside a card are gold and cream;
    the slip, the orders and the statement are the site's ivory paper. */
 .hs-app { background: transparent; }

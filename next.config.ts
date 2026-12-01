@@ -14,7 +14,7 @@ for (const [name, body] of Object.entries(glFiles(COLLECTION.length))) writeFile
 // robots.txt and sitemap.xml (generated too: route segment config cannot sit beside cacheComponents)
 const site = (process.env.SITE_URL || "https://leon-gold.github.io/leon-gold-app/site/").replace(/\/?$/, "/");
 const slash = preview ? "/" : "";
-const pages = ["", "museum" + slash, "vitrin" + slash];
+const pages = ["", "vitrin" + slash];
 const today = new Date().toISOString().slice(0, 10);
 // the ledger, «حساب من» and the panel stay out of every search engine and AI crawler (owner, 2026-11-16); their pages also send noindex
 writeFileSync("public/robots.txt", `User-agent: *\nAllow: /\nDisallow: /daftar/\nDisallow: /hesab/\nDisallow: /panel/\n\nSitemap: ${site}sitemap.xml\n`);

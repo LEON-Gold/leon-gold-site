@@ -30,7 +30,6 @@ export default function NotFound() {
           <a className="btn btn-gold" href={B + "/"}>صفحه‌ی اصلی</a>
           <a className="btn btn-line" href={B + "/vitrin/"}>ویترین</a>
           <a className="btn btn-line" href={B + "/hesab/"}>حساب من</a>
-          <a className="btn btn-line" href={B + "/museum/"}>موزه‌ی طلا</a>
         </nav>
       </div>
     </Door>

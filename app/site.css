@@ -205,26 +205,6 @@ section { position: relative; padding: clamp(88px, 11vw, 150px) var(--m); }
 .card-go::after { content: " ←"; transition: margin .3s var(--ease); }
 .card-go:hover::after { margin-inline-start: 6px; }
 
-/* ---------- heritage: the lion in gold, exhibits under glass ---------- */
-.heritage { padding-bottom: clamp(100px, 12vw, 170px); }
-.her-rose { position: absolute; width: 900px; aspect-ratio: 1; left: -320px; top: -260px; opacity: .35; animation: turn 300s linear infinite; pointer-events: none; }
-.her-rose svg { width: 100%; height: 100%; }
-.heritage .sec-head h2 { color: transparent; }
-.exhibits { position: relative; list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 28px; }
-.ex { grid-column: span 2; } .ex0, .ex1 { grid-column: span 3; }
-.ex figure { margin: 0; display: grid; gap: 14px; }
-.ex-frame { position: relative; aspect-ratio: 1; display: grid; place-items: center; padding: 34px; border-radius: 18px; overflow: hidden;
-  background: #07130e; border: 1px solid rgba(201,162,76,.55);
-  box-shadow: inset 0 0 0 5px #07130e, inset 0 0 0 6px rgba(226,203,148,.18), 0 30px 50px -30px #000; transition: border-color .4s, transform .5s var(--ease); }
-.ex0 .ex-frame, .ex1 .ex-frame { aspect-ratio: 4 / 3; }
-.ex-frame img { width: 100%; height: 100%; object-fit: contain; transition: transform 1.2s var(--ease); }
-.ex figure:hover .ex-frame { border-color: var(--gold-lt); }
-.ex figure:hover img { transform: scale(1.06); }
-.ex figcaption { display: grid; gap: 4px; padding-inline: 4px; }
-.ex figcaption b { font-family: var(--display); font-size: 26px; color: var(--gold-lt); font-weight: 700; }
-.ex figcaption span { color: #e9d7ab; font-size: 16px; }
-.ex figcaption em { font-style: normal; color: #ceab5b; font-size: 14px; }
-
 /* ---------- steps: four medallions on one woven line ---------- */
 .step-row { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 28px; position: relative; }
 .step-row::before { content: ""; position: absolute; top: 38px; inset-inline: 12%; height: 30px; background: var(--gl-paperband) center / 100% 100% no-repeat; opacity: .9; }
@@ -333,9 +313,6 @@ section { position: relative; padding: clamp(88px, 11vw, 150px) var(--m); }
   .card p { font-size: 14px; }
   .card dl { grid-template-columns: 1fr; gap: 6px; }
   .card-go { font-size: 14px; }
-  /* the exhibits become a gallery swiped sideways, one piece at a time */
-  .exhibits { display: flex; gap: 14px; overflow-x: auto; scroll-snap-type: x mandatory; margin-inline: calc(var(--m) * -1); padding: 0 var(--m) 8px; scrollbar-width: none; }
-  .exhibits::-webkit-scrollbar { display: none; }
   .ex { flex: 0 0 82%; scroll-snap-align: center; }
   .ex0 .ex-frame, .ex1 .ex-frame { aspect-ratio: 1; }
   .step-row { grid-template-columns: 1fr 1fr; row-gap: 44px; }
@@ -492,10 +469,6 @@ body::before { content: ""; position: fixed; inset: 0; z-index: -1; pointer-even
 .step-n { border-color: var(--vault); }
 .step-row::before { opacity: .35; }
 
-/* the way into the museum, under the lions */
-.her-more { position: relative; display: flex; align-items: center; justify-content: space-between; gap: 18px 32px; flex-wrap: wrap; margin-top: clamp(36px, 5vw, 56px); padding-top: 28px; border-top: 1px solid rgba(201,162,76,.3); }
-.her-more p { color: #e6d1a0; font-size: 17px; max-width: 34em; }
-@media (max-width: 860px) { .her-more .btn { width: 100%; } }
 
 /* ============ the door: the sign-in of «پنل مدیریت» and «حساب من» (components/Door.tsx) ============ */
 /* The site's bar, then a vault door on the one ground: a guilloché dial turning very slowly behind a gold-rimmed
@@ -561,7 +534,7 @@ body::before { content: ""; position: fixed; inset: 0; z-index: -1; pointer-even
 @media (max-width: 360px) { .door-bar-t { display: none; } }
 
 /* the rosettes and medallions are <img> files from public/gl/ (speed: not inline in every page) */
-.hero-rose img, .her-rose img, .order-rose img, .foot-rose img, .mu-rose img, .card-med img { display: block; width: 100%; height: 100%; }
+.hero-rose img, .order-rose img, .foot-rose img, .mu-rose img, .card-med img { display: block; width: 100%; height: 100%; }
 
 /* tap targets: everything you tap on a phone is at least 44px tall; the hit area grows, the layout does not */
 .card-go { padding-block: 10px; margin-block: -4px; }
@@ -672,7 +645,6 @@ html[data-theme="light"] .ws-text p { color: #7a5c25; }
 html[data-theme="light"] .step-row p { color: #7a5c25; }
 html[data-theme="light"] .btn-text { color: #7a5c25; }
 html[data-theme="light"] .btn-ink { color: #7a5c25; }
-html[data-theme="light"] .her-more p { color: #7a5c25; }
 html[data-theme="light"] .door-in { color: #1B1A17; }
 html[data-theme="light"] .door-latin { color: #7a5c25; }
 html[data-theme="light"] .door-fine { color: #7a5c25; }

@@ -106,7 +106,7 @@ function start(gsap: G, ScrollTrigger: ST, Lenis: L) {
     });
     gsap.from(".plaque, .calc, .pp-board", { y: 40, opacity: 0, duration: 1.1, ease: "power3.out", stagger: 0.1, scrollTrigger: { trigger: ".pp", start: "top 85%", once: true } });
 
-    document.querySelectorAll<HTMLElement>(".her-rose, .order-rose, .foot-rose").forEach((r) => {
+    document.querySelectorAll<HTMLElement>(".order-rose, .foot-rose").forEach((r) => {
       gsap.fromTo(r, { y: -60 }, { y: 60, ease: "none", scrollTrigger: { trigger: r.parentElement, start: "top bottom", end: "bottom top", scrub: 1 } });
     });
     // fonts and photos arriving late move everything down; measure again so no part waits forever unrevealed,

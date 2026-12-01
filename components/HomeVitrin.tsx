@@ -1,5 +1,5 @@
 "use client";
-// «ویترین» on the home page (owner, 2026-11-09: before the museum): big tiles for the groups (owner, 2026-11-13: همه،
+// «ویترین» on the home page (owner, 2026-11-09): big tiles for the groups (owner, 2026-11-13: همه،
 // لیزری، ریخته، پایه جواهر، بچگانه), each with a photo of its newest piece (or a drawing, «به‌زودی»); a tap opens that group
 // on the showcase page (vitrin/?g=…), with its categories and pieces
 import { useEffect, useState } from "react";

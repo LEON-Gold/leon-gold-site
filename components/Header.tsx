@@ -7,8 +7,7 @@ import { useEffect, useState } from "react";
 
 const LINKS = [
   ["#price", "قیمت امروز"],
-  ["#heritage", "شیر در طلا"],
-  ["museum/", "موزه"],
+  ["#vitrin", "ویترین"],
   ["#wholesale", "همکاران"],
   ["#order", "تماس"],
 ];

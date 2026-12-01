@@ -216,7 +216,7 @@
 }
 @media (prefers-reduced-motion: reduce) { .pn-sync.busy svg { animation: none; } }
 
-/* ============ one ground, as on the home page and the museum ============ */
+/* ============ one ground, as on the home page ============ */
 /* The panel stands on the site's still vault (body::before in site.css): no ground of its own, words outside a card
    in gold and cream, every card the site's ivory paper with its gold hairline and two corner ornaments. */
 .pn, .pn-boot { background: transparent; }

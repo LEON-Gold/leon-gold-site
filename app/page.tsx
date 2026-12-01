@@ -6,11 +6,10 @@ import Motion from "@/components/Motion";
 import InlineSvg from "@/components/InlineSvg";
 import HomeVitrin from "@/components/HomeVitrin";
 import Hallmark from "@/components/Hallmark";
-import Exhibits from "@/components/Exhibits";
 import Ruler from "@/components/Ruler";
 import Titles from "@/components/Titles";
 import { STORE_LD } from "@/lib/seo";
-import { EXHIBITS, HERO, LEDGER, MELT, SHOP, STEPS, WORKBOX } from "@/lib/content";
+import { LEDGER, MELT, SHOP, STEPS, WORKBOX } from "@/lib/content";
 import { fa } from "@/lib/fa";
 import AndroidApp from "@/components/AndroidApp";
 import HomeShop from "@/components/HomeShop";
@@ -42,26 +41,13 @@ export default function Home() {
           <PricePanel />
         </section>
 
-        {/* «ویترین» (owner, 2026-11-09): the real pieces, category by category, before the museum */}
+        {/* «ویترین» (owner, 2026-11-09): the real pieces, category by category */}
         <section id="vitrin" className="sec-paper sec-vitrin" aria-labelledby="vit-h">
           <div className="sec-head" data-rise>
             <h2 id="vit-h"><i aria-hidden>◆</i>ویترین</h2>
             <p>کارهای لئون گلد، دسته به دسته؛ با وزن، عیار ۷۵۰ و قیمت همین ساعت. روی هر دسته بزنید.</p>
           </div>
           <HomeVitrin />
-        </section>
-
-        <section id="heritage" className="sec-vault heritage" aria-labelledby="her-h">
-          <Rosette className="her-rose" />
-          <div className="sec-head on-dark" data-rise>
-            <h2 id="her-h" className="leaf">شیر، در طلای ایران</h2>
-            <p>لئون یعنی شیر. زرگرهای این سرزمین بیست‌وپنج قرن است شیر را در طلا می‌سازند؛ این‌ها چند تا از کارهایشان است که امروز در موزه‌ها مانده.</p>
-          </div>
-          <Exhibits items={EXHIBITS} />
-          <div className="her-more" data-rise>
-            <p>طلا از کجا می‌آید، عیار چطور شمرده می‌شود و زرگرهای ایران سه هزار سال با آن چه کرده‌اند.</p>
-            <a className="btn btn-line" href="museum/">ورود به موزه‌ی طلا</a>
-          </div>
         </section>
 
         <section className="sec-paper steps" aria-labelledby="steps-h">
@@ -144,8 +130,8 @@ export default function Home() {
           <a href={LEDGER}>دفتر لئون</a>
         </nav>
         <p className="foot-credit">
-          آثار تاریخی از مجموعه‌های آزاد موزه‌ها:{" "}
-          {[HERO, ...EXHIBITS, WORKBOX, MELT].map((x, i) => (
+          عکس‌ها از مجموعه‌های آزاد:{" "}
+          {[WORKBOX, MELT].map((x, i) => (
             <span key={x.src}>{i ? " · " : ""}<a href={x.page} dir="ltr">{x.credit}</a></span>
           ))}
         </p>
