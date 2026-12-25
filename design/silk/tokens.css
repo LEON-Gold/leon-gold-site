@@ -41,6 +41,7 @@ html[data-theme="light"] {
   color-scheme: light;
 }
 :root {
+  --s-leaf: url(./art/leaf.webp);
   --g-r-sm: 12px; --g-r-md: 16px; --g-r-lg: 22px; --g-r-xl: 26px;
   --g-s1: 4px; --g-s2: 8px; --g-s3: 12px; --g-s4: 16px; --g-s5: 20px; --g-s6: 24px; --g-s8: 32px;
   --g-ease: cubic-bezier(.22, 1, .36, 1); --g-dur: .25s; --g-font: "Vazirmatn", Tahoma, sans-serif;

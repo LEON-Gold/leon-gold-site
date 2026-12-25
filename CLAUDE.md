@@ -20,11 +20,12 @@
 - `public/t.html?s=<selector>&o=<offset>` scrolls to a section for a screenshot; `t2.html` opens the exhibit case. Neither is published.
 - Preview build quirks: `MSYS2_ENV_CONV_EXCL=PREVIEW_BASE` (Git Bash rewrites the path), no `cacheComponents` in export mode.
 
-## Design: the ledger's "Assay Ledger" look
+## Design: SILK (2026-12-25, replaces "Assay Ledger")
 
-- Emerald vault (`#06140e`, `#0d3a2a`), gold leaf gradient text, ivory paper cards with a gold hairline and corner ornaments, guilloché drawn in `lib/guilloche.ts`.
-- Amiri ("LG Naskh") for display, Vazirmatn for text, Cinzel for Latin. Persian digits everywhere.
-- The taste inspector flags gradients, shadows and hairlines; those are the brand the owner asked for, keep them.
+- `design/silk/` is the single source of the look for the site, «حساب من», the panel and the ledger; read its `README.md` before you change a screen. Values are set only in `tokens.css`; `app/silk-map.css` maps the older sheets onto them.
+- Dark = green silk under panes of glass, light = ivory silk. Gold fills only the one main button; `components/Dock.tsx` is the liquid-glass menu, `components/Splash.tsx` the opening screen (at every visit and reload, never when moving inside the site).
+- Vazirmatn for text, light weights for large titles; Cinzel for Latin. Persian digits everywhere.
+- Kids pages keep their own look (`DESIGN.md` §10) and have no dock.
 
 ## Business rules
 
