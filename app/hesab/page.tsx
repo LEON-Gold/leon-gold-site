@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Splash from "@/components/Splash";
 import Hesab from "@/components/hesab/Hesab";
 import "./hesab.css";
 
@@ -14,5 +15,5 @@ export const metadata: Metadata = {
 };
 
 export default function Page() {
-  return <Hesab />;
+  return <><Splash /><Hesab /></>;
 }

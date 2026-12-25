@@ -18,12 +18,13 @@ export default function Header({ ledger }: { ledger: string }) {
   useEffect(() => {
     const on = () => {
       setSolid(window.scrollY > 40);
+      document.documentElement.classList.toggle("s-sharp", window.scrollY <= 40); // the silk is sharp behind the banner, out of focus further down
       const max = document.documentElement.scrollHeight - innerHeight;
       document.querySelector<HTMLElement>(".bar")?.style.setProperty("--p", String(max > 0 ? scrollY / max : 0));
     };
     on();
     window.addEventListener("scroll", on, { passive: true });
-    return () => window.removeEventListener("scroll", on);
+    return () => { window.removeEventListener("scroll", on); document.documentElement.classList.remove("s-sharp"); };
   }, []);
   useEffect(() => {
     document.body.style.overflow = open ? "hidden" : "";

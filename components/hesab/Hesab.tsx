@@ -4,6 +4,8 @@
 import { useCallback, useEffect, useMemo, useState, useRef, useLayoutEffect } from "react";
 import { SHOP } from "@/lib/content";
 import Door from "@/components/Door";
+import Dock from "@/components/Dock";
+import { lens } from "@/design/silk/motion";
 import { LedgerInvoice } from "./Invoice";
 import { acctRows, chrono, monthTitle, num, sideWord, statementPdf, totals } from "./Report";
 import { Onboard, useSigned } from "./Onboard";
@@ -116,7 +118,7 @@ export default function Hesab() {
           : <AuthSwap start={ref ? "up" : "in"} onSwap={() => setErr("")} render={(m, go) => m === "up"
               ? <SignUp ref0={ref} onBack={() => go("in")} onIn={load} />
               : <SignIn err={err} setErr={setErr} onIn={load} onUp={() => go("up")} />} />}
-    </Door></>
+    </Door><Dock here="hesab" root="../" /></>
   );
 }
 
@@ -269,7 +271,7 @@ function Panel({ data, onOut, onReload }: { data: Me; onOut: () => void; onReloa
       </header>
       <div className="hs-orbs" aria-hidden><i /><i /><i /></div>
       {/* desktop: the sections in a floating panel (owner, 2026-11-10, after a reference dashboard); the phone keeps the bar and the tabs */}
-      <aside className="hs-side" aria-label="بخش‌های حساب من">
+      <aside className="hs-side" ref={lens} aria-label="بخش‌های حساب من">
         <a className="hs-side-brand" href="../"><img src="/leaf.png" alt="" width={30} height={30} /><span><b className="leaf">لئون گلد</b><small>حساب من</small></span></a>
         <p className="hs-side-g">بخش‌ها</p>
         {[...tabs, ...(a.melt ? [["melt", "خرید و فروش آبشده"] as [Tab, string]] : []), ...(a.market ? [["market", "تحلیل بازار"] as [Tab, string]] : []), ["profile", "پروفایل من"] as [Tab, string]].map(([k, t, n]) => (

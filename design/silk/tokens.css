@@ -1,0 +1,47 @@
+/* SILK: the one source of the look of all Leon Gold parts (owner, 2026-12-25: «تمام پروژه لئون گلد رو با همین دیزاین درست کن»).
+   Green silk, panes of glass, gold for what matters. Dark is the look itself; light is the same silk in ivory.
+   The ledger carries a copy of this folder (leon-gold/offline/silk/, written by its sync.py): change it here only.
+   Names: --g-* are the tokens every sheet reads (kept from GALLERY 1.0), --s-* are the materials of this look. */
+:root, html[data-theme="dark"] {
+  --g-primary: #EBCB8B; --g-primary-hover: #F3D9A2; --g-primary-soft: rgb(240 206 138 / .13); --g-on-primary: #17130A; --g-sage: #93A99A;
+  --g-bg: #050D09; --g-surface: #0D1D15; --g-surface-2: rgb(255 247 224 / .055); --g-field: rgb(255 247 224 / .07);
+  --g-text: #F6F1E4; --g-text-2: #B5C1B6; --g-text-2-strong: #C5CFC5; --g-border: rgb(255 244 214 / .13); --g-champagne: #EBCB8B;
+  --g-ok: #93D9B4; --g-ok-bg: rgb(147 217 180 / .13); --g-bad: #F2A7A0; --g-bad-bg: rgb(242 167 160 / .14); --g-warn: #F3D9A2; --g-warn-bg: rgb(240 206 138 / .15); --g-info: #A9CBE8; --g-info-bg: rgb(169 203 232 / .13);
+  --g-shadow: 0 26px 50px -34px #000; --g-shadow-lg: 0 30px 70px -30px #000;
+
+  --s-pane: linear-gradient(168deg, rgb(255 247 224 / .12), rgb(255 247 224 / .05) 34%, rgb(255 247 224 / .03) 70%, rgb(240 204 130 / .08)), rgb(9 20 14 / .56);
+  --s-solid: linear-gradient(168deg, rgb(255 247 224 / .10), rgb(255 247 224 / .03) 40%, rgb(240 204 130 / .06)), #0A1811;
+  --s-edge: inset 0 1px 0 rgb(255 247 224 / .36), inset 0 -1px 0 rgb(240 206 138 / .34), inset 0 0 0 1px rgb(255 247 224 / .085), inset 0 14px 22px -20px rgb(255 247 224 / .6), inset 0 -18px 24px -23px rgb(240 206 138 / .6), 0 26px 50px -34px #000;
+  --s-press: linear-gradient(180deg, #FFF0CB, #ECCB86 58%, #D8AE62); --s-press-ink: #17130A; --s-press-shadow: inset 0 1px 0 rgb(255 255 255 / .7), 0 14px 30px -16px rgb(240 206 138 / .75);
+  --s-word: linear-gradient(100deg, #E9C98A, #FBF3DC 38%, #E3BE77 66%, #F3E3BD);
+  --s-lens: linear-gradient(180deg, rgb(255 250 235 / .36), rgb(255 250 235 / .10) 40%, rgb(30 84 60 / .34) 64%, rgb(92 208 156 / .42));
+  --s-lens-edge: inset 0 1.5px 1px -.5px rgb(255 250 232 / .85), inset 0 0 0 1px rgb(255 244 214 / .24), inset 0 -12px 16px -10px rgb(133 236 186 / .55), 0 8px 20px -10px #000, 0 6px 24px -8px rgb(92 208 156 / .45);
+  --s-lens-ink: #FFFBF0; --s-bar: rgb(7 19 13 / .80); --s-veil: rgb(3 9 6 / .72); --s-under: rgb(3 9 6 / .6);
+  --s-stage: url(./art/stage.webp); --s-stage-tall: url(./art/stage-tall.webp); --s-stage-far: url(./art/stage-far.webp);
+  --s-shade: linear-gradient(180deg, rgb(3 9 6 / .42), transparent 26%, transparent 66%, rgb(3 9 6 / .6)), rgb(4 11 8 / .10);
+  color-scheme: dark;
+}
+html[data-theme="light"] {
+  --g-primary: #7C5A1C; --g-primary-hover: #644815; --g-primary-soft: rgb(160 118 44 / .13); --g-on-primary: #FFFDF6; --g-sage: #6F8576;
+  --g-bg: #EFE8D8; --g-surface: #FFFDF7; --g-surface-2: rgb(98 78 36 / .065); --g-field: rgb(98 78 36 / .075);
+  --g-text: #1B2A20; --g-text-2: #55614F; --g-text-2-strong: #47523F; --g-border: rgb(92 74 34 / .17); --g-champagne: #8A6420;
+  --g-ok: #1F6A46; --g-ok-bg: rgb(31 106 70 / .11); --g-bad: #9C382F; --g-bad-bg: rgb(156 56 47 / .10); --g-warn: #7C5210; --g-warn-bg: rgb(190 140 40 / .18); --g-info: #2F5F88; --g-info-bg: rgb(47 95 136 / .11);
+  --g-shadow: 0 24px 44px -32px rgb(74 56 20 / .55); --g-shadow-lg: 0 30px 64px -30px rgb(74 56 20 / .55);
+
+  --s-pane: linear-gradient(168deg, rgb(255 255 255 / .74), rgb(255 253 246 / .52) 40%, rgb(255 249 234 / .60)), rgb(255 252 243 / .34);
+  --s-solid: linear-gradient(168deg, #FFFEFA, #FBF6EA);
+  --s-edge: inset 0 1px 0 #FFF, inset 0 -1px 0 rgb(176 134 58 / .42), inset 0 0 0 1px rgb(160 128 66 / .17), 0 24px 44px -32px rgb(74 56 20 / .55);
+  --s-press: linear-gradient(180deg, #FBE7B8, #E3BC70 58%, #CB9C4B); --s-press-shadow: inset 0 1px 0 rgb(255 255 255 / .8), 0 14px 26px -16px rgb(140 100 30 / .75);
+  --s-word: linear-gradient(100deg, #7A5818, #A67C30 38%, #6E4E13 66%, #94702B);
+  --s-lens: linear-gradient(180deg, rgb(255 255 255 / .95), rgb(255 255 255 / .42) 42%, rgb(196 228 208 / .55) 66%, rgb(120 196 156 / .55));
+  --s-lens-edge: inset 0 1.5px 1px -.5px #FFF, inset 0 0 0 1px rgb(120 100 50 / .20), inset 0 -12px 16px -10px rgb(70 170 120 / .40), 0 10px 20px -12px rgb(74 56 20 / .55);
+  --s-lens-ink: #14281D; --s-bar: rgb(255 252 244 / .80); --s-veil: rgb(60 48 22 / .38); --s-under: rgb(239 232 216 / .75);
+  --s-stage: url(./art/stage-light.webp); --s-stage-tall: url(./art/stage-tall-light.webp); --s-stage-far: url(./art/stage-far-light.webp);
+  --s-shade: linear-gradient(180deg, rgb(255 252 244 / .30), transparent 30%, transparent 70%, rgb(239 232 216 / .5));
+  color-scheme: light;
+}
+:root {
+  --g-r-sm: 12px; --g-r-md: 16px; --g-r-lg: 22px; --g-r-xl: 26px;
+  --g-s1: 4px; --g-s2: 8px; --g-s3: 12px; --g-s4: 16px; --g-s5: 20px; --g-s6: 24px; --g-s8: 32px;
+  --g-ease: cubic-bezier(.22, 1, .36, 1); --g-dur: .25s; --g-font: "Vazirmatn", Tahoma, sans-serif;
+}

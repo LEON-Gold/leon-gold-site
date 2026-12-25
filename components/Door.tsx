@@ -3,6 +3,7 @@
 // gold leaf, then the page's own ivory card (its fields and flows stay in the page) and one fine line.
 import type { ReactNode } from "react";
 import ThemeToggle from "./ThemeToggle";
+import Dock from "./Dock";
 
 // wide: a page with a lot to show (the public showcase) gets a wide card on a desktop instead of the narrow sign-in one
 // shop: the showcase's own pages (owner, 2026-11-28: «حاشیه های صفحه خیلی خیلی زیادن»): the bar and the pieces, no dial,
@@ -24,6 +25,7 @@ export default function Door({ name, latin, fine, children, wide, home = "../", 
         <section className={"door-card door-wide door-shop"} aria-label={name}>{children}</section>
         {fine && <p className="door-fine">{fine}</p>}
       </main>
+      <Dock here="vitrin" root={home} />
     </div>
   );
   return (

@@ -1,0 +1,61 @@
+/* SILK, the shared pieces: the silk behind every page, the capsule menu with its lens, the opening screen, the dissolve between pages. */
+.s-scene { position: fixed; inset: 0; height: 100lvh; z-index: -1; overflow: hidden; pointer-events: none; background: var(--g-bg) var(--s-stage-far) center / cover; }
+.s-scene::before { content: ""; position: absolute; inset: 0; background: var(--s-stage) center / cover; opacity: 0; transition: opacity .9s var(--g-ease); }
+.s-scene::after { content: ""; position: absolute; inset: 0; background: var(--s-shade); }
+.s-sharp .s-scene::before { opacity: 1; }
+@media (max-width: 640px) { .s-scene::before { background-image: var(--s-stage-tall); } }
+
+/* the capsule at the foot of a phone's screen; the open item is the lowest layer, so its lens passes beneath the others (motion.js, lens) */
+.s-dock { position: fixed; z-index: 40; left: 12px; right: 12px; bottom: max(12px, calc(env(safe-area-inset-bottom) - 6px)); max-width: 520px; margin-inline: auto; box-sizing: border-box; display: flex; padding: 6px; border-radius: 999px;
+  background: linear-gradient(168deg, rgb(255 247 224 / .10), transparent 40%), var(--s-bar); -webkit-backdrop-filter: blur(16px) saturate(1.25); backdrop-filter: blur(16px) saturate(1.25); box-shadow: var(--s-edge), 0 14px 34px 6px var(--s-under); view-transition-name: s-dock; }
+.s-dock > * { position: relative; isolation: isolate; flex: 1; min-width: 0; min-height: 54px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; padding: 4px 0; border: 0; border-radius: 999px; background: none; color: var(--g-text-2); font: 500 11.5px/1.6 var(--g-font); text-decoration: none; white-space: nowrap; cursor: pointer; -webkit-tap-highlight-color: transparent; }
+.s-dock svg { width: 21px; height: 21px; fill: none; stroke: currentColor; stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; }
+.s-dock > [aria-current="page"] { z-index: -1; color: var(--s-lens-ink); }
+.s-dock > [aria-current="page"] svg { color: var(--g-primary-hover); }
+.s-dock > [aria-current="page"]::before { content: ""; position: absolute; z-index: -1; inset: 0; border-radius: 999px; background: var(--s-lens); box-shadow: var(--s-lens-edge); will-change: transform; }
+@media (min-width: 900px) { .s-dock { display: none; } }
+
+/* the opening screen: a line of gold draws the leaf, it grows from its foot, the name appears. Only CSS: it leaves by itself even
+   without a script (motion.js, splash, takes it away sooner at a touch and keeps it off the pages opened from inside the site) */
+.s-splash { position: fixed; inset: 0; z-index: 999; display: grid; place-content: center; justify-items: center; gap: 24px; --h: clamp(260px, 44vh, 420px); background: var(--g-bg) var(--s-stage) center / cover; animation: s-gone .55s ease 2.15s both; user-select: none; -webkit-user-select: none; }
+.s-splash::before { content: ""; position: absolute; inset: 0; background: var(--s-shade); }
+.s-splash > * { position: relative; }
+.s-splash-leaf { position: relative; height: var(--h); aspect-ratio: 423 / 1000; }
+.s-splash-leaf :is(i, svg) { position: absolute; inset: 0; width: 100%; height: 100%; max-width: none; overflow: visible; }
+.s-splash-leaf i { background: url(./art/leaf.webp) center / 100% 100% no-repeat; filter: drop-shadow(0 26px 26px rgb(0 0 0 / .5)); animation: s-grow 1.15s cubic-bezier(.5, 0, .2, 1) .55s both; }
+.s-splash-leaf path { fill: none; stroke: #F3D9A2; stroke-width: 2.6; stroke-linecap: round; stroke-dasharray: 1; animation: s-draw 1.05s cubic-bezier(.6, 0, .2, 1) both, s-gone .6s ease 1.15s forwards; }
+.s-splash b { font: 300 30px/1.4 var(--g-font); background: var(--s-word); -webkit-background-clip: text; background-clip: text; color: transparent; animation: s-up .8s var(--g-ease) 1.05s both; }
+.s-skip .s-splash { animation: s-gone .28s ease both; }
+.s-inside .s-splash { display: none; }
+@keyframes s-gone { to { opacity: 0; visibility: hidden; } }
+@keyframes s-draw { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
+@keyframes s-grow { from { clip-path: inset(100% -20% 0 -20%); } to { clip-path: inset(-10% -20% -20% -20%); } }
+@keyframes s-up { from { opacity: 0; transform: translateY(12px); } }
+@keyframes s-fade { from { opacity: 0; } }
+@media (prefers-reduced-motion: reduce) { .s-splash { display: none; } }
+
+/* one page dissolves into the next: the old one stays whole until the new one has covered it; bars and menus stand still in front */
+@view-transition { navigation: auto; }
+::view-transition-old(root) { animation: none; mix-blend-mode: normal; }
+::view-transition-new(root) { animation: s-fade .42s cubic-bezier(.35, 0, .25, 1) both; mix-blend-mode: normal; }
+::view-transition-group(s-dock) { animation: none; border-radius: 999px; }
+::view-transition-old(s-dock) { display: none; }
+::view-transition-new(s-dock) { animation: none; }
+@media (prefers-reduced-motion: reduce) { ::view-transition-new(root) { animation-duration: .12s; } }
+
+/* the leaf of gold with a passing light, the dust around it, and the small pills of glass beside it */
+.s-leaf { display: grid; grid-template-rows: minmax(0, 1fr); place-items: center; }
+.s-leaf > span { position: relative; height: 100%; aspect-ratio: 423 / 1000; transform-origin: 78% 100%; animation: s-sway 11s ease-in-out infinite; }
+.s-leaf > span img { width: 100%; height: 100%; filter: drop-shadow(0 34px 30px rgb(0 0 0 / .45)); }
+.s-leaf > span i { position: absolute; inset: 0; overflow: hidden; -webkit-mask: url(./art/leaf.webp) center / 100% 100% no-repeat; mask: url(./art/leaf.webp) center / 100% 100% no-repeat; }
+.s-leaf > span i::before { content: ""; position: absolute; inset: -10% -60%; background: linear-gradient(112deg, transparent 42%, rgb(255 251 236 / .8) 50%, transparent 58%); animation: s-glint 9s 1.6s cubic-bezier(.4, 0, .2, 1) infinite backwards; }
+.s-dust, .s-dust i { position: absolute; pointer-events: none; } .s-dust { inset: 0; }
+.s-dust i { width: var(--s); height: var(--s); border-radius: 50%; background: #FFE3A6; box-shadow: 0 0 6px 1px rgb(240 206 138 / .5); opacity: 0; animation: s-dust 9s linear infinite; }
+.s-pill { display: flex; align-items: center; gap: 11px; padding: 8px 9px 8px 18px; border-radius: 999px; color: var(--g-text); text-decoration: none; background: var(--s-pane); box-shadow: var(--s-edge); -webkit-backdrop-filter: blur(16px) saturate(1.25); backdrop-filter: blur(16px) saturate(1.25); animation: s-glide .9s var(--g-ease) .7s backwards; }
+.s-pill svg { flex: none; box-sizing: border-box; width: 38px; height: 38px; padding: 9px; border-radius: 50%; border: 1px solid var(--g-border); fill: none; stroke: currentColor; stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; }
+.s-pill span { display: grid; line-height: 1.5; } .s-pill b { font-weight: 500; font-size: 15px; } .s-pill small { font-size: 12px; color: var(--g-text-2); }
+@keyframes s-sway { 25% { transform: rotate(.9deg); } 75% { transform: rotate(-.9deg); } }
+@keyframes s-glint { 0% { transform: translateX(-80%); } 24%, 100% { transform: translateX(80%); } }
+@keyframes s-dust { 0% { opacity: 0; transform: none; } 18%, 60% { opacity: .75; } 100% { opacity: 0; transform: translate(var(--x), -190px); } }
+@keyframes s-glide { from { opacity: 0; transform: translateY(16px); } }
+@media (prefers-reduced-motion: reduce) { .s-dust { display: none; } }

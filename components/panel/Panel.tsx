@@ -10,6 +10,7 @@ import ClientPage from "./ClientPage";
 import Leads from "./Leads";
 import Numbers from "./Numbers";
 import Door from "@/components/Door";
+import { lens } from "@/design/silk/motion";
 import ThemeToggle from "@/components/ThemeToggle";
 
 // a sign-in handed over by the ledger starts before the first render; the door waits for it instead of flashing
@@ -94,7 +95,7 @@ export default function Panel() {
     <div className="pn">
       <header className="pn-bar">
         <a className="pn-brand" href="#/today"><img src="/leaf.png" alt="" width={30} height={30} /><span className="leaf">لئون گلد</span><small>پنل مشتریان</small></a>
-        <nav className="pn-tabs" aria-label="بخش‌ها">
+        <nav className="pn-tabs" ref={lens} aria-label="بخش‌ها">
           {tabs.map(([k, t, h]) => (
             <a key={k} href={h} aria-current={here === k ? "page" : undefined}>
               <Icon k={k} />{t}{k === "leads" && fresh > 0 && <b className="pn-dot">{fresh.toLocaleString("fa-IR")}</b>}

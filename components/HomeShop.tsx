@@ -8,6 +8,12 @@ import { catOf, famOf, inGroup, kidsNameOf, priceOf, stockOf } from "@/component
 import { faDigits, gram, publicMedia, publicVitrin, toman, VCATS_DEFAULT, type Showcase, type VItem } from "@/lib/hesab";
 import { usePrice } from "@/lib/price";
 import { mediaOf, useThemeTick } from "@/lib/theme";
+import LEAF from "@/design/silk/art/leaf.webp";
+
+const Tick = () => <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 17l5-6 4 3.5L20 6.5M15.5 6.5H20V11" /></svg>;
+const Gem = () => <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4.5 9.5 7 5h10l2.5 4.5L12 20zM4.5 9.5h15M9 9.5 12 20l3-10.5L12 5z" /></svg>;
+// dust of gold around the leaf: fixed numbers, so the server and the page draw the same
+const Dust = () => <b className="s-dust" aria-hidden>{Array.from({ length: 13 }, (_, i) => <i key={i} style={{ left: (i * 37 + 9) % 92 + 4 + "%", top: 38 + (i * 53) % 58 + "%", "--s": 1.6 + (i * 7 % 5) * .5 + "px", "--x": (i * 29 % 46) - 23 + "px", animationDuration: 7 + (i * 5) % 9 + "s", animationDelay: -((i * 3.7) % 9) + "s" } as React.CSSProperties} />)}</b>;
 
 const img = (it: VItem) => mediaOf(it).find(m => m.type === "image");
 const pic = (it: VItem) => { const m = img(it); return m ? publicMedia(m.id) : ""; };
@@ -97,8 +103,11 @@ export default function HomeShop() {
           {slides.map((it, i) => Math.abs(i - at) > 1 && !(at === slides.length - 1 && i === 0) ? null : it.banner
             ? <picture key={it.id} className={i === at ? "on" : ""}>{it.bannerM && <source media="(max-width: 899px)" srcSet={publicMedia(it.bannerM)} />}<img src={publicMedia(it.banner)} alt="" fetchPriority={i ? "low" : "high"} decoding="async" /></picture>
             : <img key={it.id} src={pic(it)} alt="" className={i === at ? "on" : ""} fetchPriority={i ? "low" : "high"} decoding="async" />)}
-          {!slides.length && <img className="on sh-ban-leaf" src="/leaf-hd.webp" alt="" />}
         </div>
+        {!slides.length && <div className="s-leaf sh-ban-leaf"><Dust /><span><img src={LEAF.src} width={423} height={1000} alt="" fetchPriority="high" /><i aria-hidden /></span>
+          {gp > 0 && <p className="s-pill p1"><Tick /><span><b className="num">{toman(gp)}</b><small>تومان، هر گرم ۱۸ عیار</small></span></p>}
+          {all.length > 0 && <a className="s-pill p2" href="vitrin/?g=all"><Gem /><span><b className="num">{faDigits(all.length)} کار</b><small>در ویترین</small></span></a>}
+        </div>}
         <div className="sh-ban-in">
           <p className="sh-ban-k" lang="en" dir="ltr">LEON GOLD</p>
           <h1 className="leaf">لئون گلد</h1>

@@ -4,6 +4,7 @@
 // small celebration when it is settled), and a quiet way to pay. The jewellery box shows every piece they bought;
 // the statement is grouped by month with an icon for each kind of document and a line of the balance over time.
 import { useEffect, useLayoutEffect, useMemo, useRef, useState } from "react";
+import { lens } from "@/design/silk/motion";
 import { SHOP } from "@/lib/content";
 import { faDigits, gram, jdate, latin, photoUrl, toman, type Account, type Entry, type Order, type VipStep } from "@/lib/hesab";
 import { daysLeft } from "./Extras";
@@ -37,7 +38,7 @@ export const ICONS: Record<Tab, string> = {
 };
 export function TabBar({ tab, setTab, tabs }: { tab: Tab; setTab: (t: Tab) => void; tabs: [Tab, string, number?][] }) {
   return (
-    <nav className="hs-tabs" aria-label="بخش‌ها">
+    <nav className="hs-tabs" ref={lens} aria-label="بخش‌ها">
       {tabs.map(([k, t, n]) => (
         <button key={k} type="button" aria-current={tab === k ? "page" : undefined} onClick={() => setTab(k)}>
           <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" aria-hidden><path d={ICONS[k]} /></svg>
