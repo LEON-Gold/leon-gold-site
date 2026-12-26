@@ -21,7 +21,7 @@
 .s-splash::before { content: ""; position: absolute; inset: 0; background: var(--s-shade); }
 .s-splash > * { position: relative; }
 .s-splash-leaf { position: relative; height: var(--h); aspect-ratio: 423 / 1000; }
-.s-splash-leaf :is(i, svg) { position: absolute; inset: 0; width: 100%; height: 100%; max-width: none; max-height: none; overflow: visible; }
+.s-splash-leaf :is(i, svg) { position: absolute; inset: 0; width: 100%; height: 100%; max-width: none; overflow: visible; }
 /* its shadow comes when it has grown: a shadow cut at the growing edge would show as a dark band */
 .s-splash-leaf::before { content: ""; position: absolute; inset: 0; background: var(--s-leaf) center / 100% 100% no-repeat; filter: drop-shadow(0 26px 26px rgb(0 0 0 / .5)); animation: s-fade .6s ease 1.45s both; }
 .s-splash-leaf i { background: var(--s-leaf) center / 100% 100% no-repeat; animation: s-grow 1.15s cubic-bezier(.5, 0, .2, 1) .55s both; }
