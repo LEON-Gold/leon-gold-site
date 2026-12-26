@@ -39,6 +39,12 @@ export default function Panel() {
   const [toast, setToast] = useState("");
   const [handing, setHanding] = useState(!!handoff);
   useEffect(() => { handoff?.finally(() => setHanding(false)); }, []);
+  // Next puts the address it started with back on its first paint, the used code with it: out of the address bar once more
+  useEffect(() => {
+    if (!handoff) return;
+    const k = setTimeout(() => { if (location.hash.startsWith("#h=")) history.replaceState(null, "", location.pathname + "#/today"); });
+    return () => clearTimeout(k);
+  }, []);
   const now = useRef(st);
   useEffect(() => { now.current = st; }, [st]);
 
