@@ -17,11 +17,12 @@ const ITEMS: [Place, string, string, React.ReactNode][] = [
 
 export default function Dock({ here = "home", root = "" }: { here?: Place; root?: string }) {
   const [on, setOn] = useState<Place>(here);
+  const [woke, setWoke] = useState(here !== "home"); // the home page opened at #order: the lens lies there before the page is shown (lib/open.ts)
   const read = useRef<Place>(here), held = useRef(0); // the part under the middle of the screen; a tap holds the lens until the page stands
   useEffect(() => { // the home page: the part under the middle of the screen
     if (here !== "home" || !("IntersectionObserver" in window)) return;
     const parts = (["price", "order"] as Place[]).map(k => document.getElementById(k)).filter((e): e is HTMLElement => !!e), seen = new Set<string>();
-    const o = new IntersectionObserver(L => { for (const x of L) if (x.isIntersecting) seen.add(x.target.id); else seen.delete(x.target.id); read.current = ([...seen][0] as Place) || "home"; if (!held.current) setOn(read.current); }, { rootMargin: "-45% 0px -45% 0px" });
+    const o = new IntersectionObserver(L => { for (const x of L) if (x.isIntersecting) seen.add(x.target.id); else seen.delete(x.target.id); read.current = ([...seen][0] as Place) || "home"; if (!held.current) setOn(read.current); setWoke(true); }, { rootMargin: "-45% 0px -45% 0px" });
     parts.forEach(e => o.observe(e)); return () => o.disconnect();
   }, [here]);
   useEffect(() => { // «back» to a page the browser kept: the lens lies on the place it left for
@@ -30,7 +31,7 @@ export default function Dock({ here = "home", root = "" }: { here?: Place; root?
   }, []);
   const tap = (k: Place, own: boolean) => { setOn(k); const n = ++held.current; if (own) stands(() => { if (held.current === n) { held.current = 0; setOn(read.current); } }); };
   return (
-    <nav className="s-dock" ref={lens} aria-label="بخش‌های سایت">
+    <nav className="s-dock" ref={lens} data-wait={woke ? undefined : "#"} aria-label="بخش‌های سایت">
       {ITEMS.map(([k, t, h, d]) => <a key={k} onClick={() => tap(k, here === "home" && h[0] === "#")} href={here === "home" ? h : root + h.replace(/^#top$/, "") || "./"} aria-current={on === k ? "page" : undefined}><svg viewBox="0 0 24 24" aria-hidden="true">{d}</svg><span>{t}</span></a>)}
     </nav>
   );

@@ -4,7 +4,8 @@
 //  s-skip    a touch or a key: the opening screen leaves at once
 //  s-wait    from another page of the site: the old page is held until this one has something to show, then this one comes in, once
 //            (owner, 2026-12-26: «انگار ۲ دور اجرا میشه»). A part that is not there yet says so: data-wait in its markup (Loader, or a page that
-//            must first read its address); data-wait="key" waits only when the page before left that key in sessionStorage. Never over 900 ms.
+//            must first read its address); data-wait="key" waits only when the page before left that key in
+//            sessionStorage, data-wait="#" only when the address names a part. Never over 900 ms.
 //  s-land    the page stands at the part its address names (#order) from the first picture on, and stays there while data and photos above it
 //            arrive, until the visitor touches it; without this the top of the page showed first and then ran down
 // The looks of all this: design/silk/glass.css.
@@ -29,7 +30,7 @@ addEventListener("load",function(){setTimeout(free,pin?6000:0)});
 
 var busy=function(){if(document.readyState==="loading")return true;
 return [].some.call(document.querySelectorAll("[data-wait]"),function(e){var k=e.getAttribute("data-wait"),r=e.getBoundingClientRect();
-try{if(k&&!sessionStorage.getItem(k))return false}catch(x){return false}return r.top<innerHeight&&r.bottom>=0})};
+try{if(k==="#"?!pin:k&&!sessionStorage.getItem(k))return false}catch(x){return false}return r.top<innerHeight&&r.bottom>=0})};
 var come=function(){C.remove("s-wait");var m=q("main");if(!m||!m.animate||matchMedia("(prefers-reduced-motion: reduce)").matches)return;
 if(m.getAnimations)m.getAnimations({subtree:true}).forEach(function(a){if(/^(s-fade|s-settle|s-glide|doorRise|doorFade)$/.test(a.animationName))a.finish()});
 C.add("s-still");var go=m.animate([{transform:"translateY("+(C.contains("s-back")?-18:18)+"px)"},{transform:"none"}],{duration:620,easing:"cubic-bezier(.22, 1, .36, 1)"});go.onfinish=go.oncancel=function(){C.remove("s-still");land()};
