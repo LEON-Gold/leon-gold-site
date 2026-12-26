@@ -1,12 +1,44 @@
-// Runs in the head of every page, before the first paint: how was this page opened?
+// Runs in the head of every page, before the first paint: how was this page opened, and how does it come in?
 //  s-inside  from another page of the site, by «back», or inside a frame: no opening screen (components/Splash.tsx)
-//  s-enter   from another page of the site in a browser that cannot dissolve one page into the next by itself: the page then fades in alone
 //  s-back    by «back»: the page settles from above instead of from below
 //  s-skip    a touch or a key: the opening screen leaves at once
-export const OPEN_BOOT = `(function(){var h=document.documentElement,n=(performance.getEntriesByType("navigation")[0]||{}).type;
-try{var own=document.referrer&&new URL(document.referrer).origin===location.origin,back=n==="back_forward",framed=self!==top;
-if(navigator.webdriver&&localStorage.getItem("leon-splash-off")||framed||back||n!=="reload"&&own)h.classList.add("s-inside");
-if(back)h.classList.add("s-back");
-if(!framed&&n!=="reload"&&(own||back)&&!("onpagereveal" in window))h.classList.add("s-enter")}catch(e){}
-var off=function(){h.classList.add("s-skip")};addEventListener("pointerdown",off,{once:true,capture:true});addEventListener("keydown",off,{once:true,capture:true});
-addEventListener("pagereveal",function(e){var a=self.navigation&&navigation.activation;if(e.viewTransition)h.classList.toggle("s-back",!!a&&a.navigationType==="traverse")})})();`;
+//  s-wait    from another page of the site: the old page is held until this one has something to show, then this one comes in, once
+//            (owner, 2026-12-26: «انگار ۲ دور اجرا میشه»). A part that is not there yet says so: data-wait in its markup (Loader, or a page that
+//            must first read its address); data-wait="key" waits only when the page before left that key in sessionStorage. Never over 900 ms.
+//  s-land    the page stands at the part its address names (#order) from the first picture on, and stays there while data and photos above it
+//            arrive, until the visitor touches it; without this the top of the page showed first and then ran down
+// The looks of all this: design/silk/glass.css.
+export const OPEN_BOOT = `(function(){
+var h=document.documentElement,C=h.classList,n=(performance.getEntriesByType("navigation")[0]||{}).type,back=n==="back_forward",own=false,framed=false,seen=false,vt=null,LONG=900;
+var q=function(s){return document.querySelector(s)};
+try{framed=self!==top;own=!!document.referrer&&new URL(document.referrer).origin===location.origin;
+if(navigator.webdriver&&localStorage.getItem("leon-splash-off")||framed||back||n!=="reload"&&own)C.add("s-inside")}catch(e){}
+if(back)C.add("s-back");
+var moved=!framed&&n!=="reload"&&(own||back);if(moved)C.add("s-wait");
+var off=function(){C.add("s-skip")};addEventListener("pointerdown",off,{once:true,capture:true});addEventListener("keydown",off,{once:true,capture:true});
+
+var id="";try{id=decodeURIComponent(location.hash.slice(1))}catch(e){}
+var pin=!!id&&id!=="top"&&n!=="reload"&&!back;C.add("s-land");
+var shift=function(){var m=q("main"),t=m&&getComputedStyle(m).transform;return t&&t!=="none"?new DOMMatrix(t).f:0};
+var land=function(){var t=pin&&document.getElementById(id);if(!t)return;
+var y=t.getBoundingClientRect().top-shift()-(parseFloat(getComputedStyle(h).scrollPaddingTop)||0);if(Math.abs(y)>1)scrollTo({top:scrollY+y,behavior:"instant"})};
+var free=function(){pin=false;C.remove("s-land")};
+["pointerdown","touchstart","wheel","keydown"].forEach(function(e){addEventListener(e,free,{once:true,capture:true,passive:true})});
+addEventListener("DOMContentLoaded",function(){land();if(pin&&self.ResizeObserver)new ResizeObserver(land).observe(document.body)});
+addEventListener("load",function(){setTimeout(free,pin?6000:0)});
+
+var busy=function(){if(document.readyState==="loading")return true;
+return [].some.call(document.querySelectorAll("[data-wait]"),function(e){var k=e.getAttribute("data-wait"),r=e.getBoundingClientRect();
+try{if(k&&!sessionStorage.getItem(k))return false}catch(x){return false}return r.top<innerHeight&&r.bottom>=0})};
+var come=function(){C.remove("s-wait");var m=q("main");if(!m||!m.animate||matchMedia("(prefers-reduced-motion: reduce)").matches)return;
+if(m.getAnimations)m.getAnimations({subtree:true}).forEach(function(a){if(/^(s-fade|s-settle|doorRise|doorFade)$/.test(a.animationName))a.finish()});
+m.animate([{transform:"translateY("+(C.contains("s-back")?-18:18)+"px)"},{transform:"none"}],{duration:620,easing:"cubic-bezier(.22, 1, .36, 1)"});
+if(!vt)m.animate([{opacity:0},{opacity:1}],{duration:420,easing:"cubic-bezier(.35, 0, .25, 1)"})};
+if(moved){var t0=0,turn=function(t){t0=t0||t;land();if(busy()&&t-t0<LONG)requestAnimationFrame(turn);else come()};requestAnimationFrame(turn)}
+
+var name=function(a,b,c){[["main",a],["header",b],[".s-dock",c]].forEach(function(x){var e=q(x[0]);if(e)e.style.viewTransitionName=x[1]})};
+addEventListener("pageswap",function(e){if(!e.viewTransition)return;name("s-old","s-oldbar","s-dock");
+var d=q(".s-dock");if(d&&d.getAnimations)d.getAnimations({subtree:true}).forEach(function(a){try{a.finish()}catch(x){}})});
+addEventListener("pagereveal",function(e){vt=e.viewTransition||null;var a=self.navigation&&navigation.activation;
+if(vt){C.toggle("s-back",a?a.navigationType==="traverse":seen||back);C.add("s-inside")}
+if(seen){name("","","");if(vt)come()}seen=true})})();`;

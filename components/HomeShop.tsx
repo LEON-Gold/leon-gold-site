@@ -5,7 +5,7 @@
 // owner marks «روی سایت» in the ledger) at this hour's union rate; nothing here is written by hand.
 import { useEffect, useMemo, useRef, useState } from "react";
 import { catOf, famOf, inGroup, kidsNameOf, priceOf, stockOf } from "@/components/hesab/Vitrin";
-import { faDigits, gram, publicMedia, publicVitrin, toman, VCATS_DEFAULT, type Showcase, type VItem } from "@/lib/hesab";
+import { faDigits, gram, openVitrin, publicMedia, toman, VCATS_DEFAULT, type Showcase, type VItem } from "@/lib/hesab";
 import { usePrice } from "@/lib/price";
 import { mediaOf, useThemeTick } from "@/lib/theme";
 import LEAF from "@/design/silk/art/leaf.webp";
@@ -65,7 +65,7 @@ export default function HomeShop() {
   const [at, setAt] = useState(0);
   const { feed } = usePrice();
   const gp = feed?.gp || 0;
-  useEffect(() => { publicVitrin().then(setS, () => {}); }, []);
+  useEffect(() => openVitrin(setS), []);
   // «لئون کیدز» pieces live on their own page (owner, 2026-11-28), not in the home page's rows
   const all = useMemo(() => { const kn = kidsNameOf(s?.groups || []); return firstOfFam((s?.items || []).filter(i => stockOf(i) !== "none" && !(kn && inGroup(i, kn)))); }, [s]);
   const cats = s?.cats || VCATS_DEFAULT;
@@ -98,7 +98,7 @@ export default function HomeShop() {
 
   return (
     <>
-      <section className={"sh-banner" + (cur?.banner ? " sh-ban-made" : "")} aria-label="ویترین لئون گلد" {...swipe}>
+      <section className={"sh-banner" + (cur?.banner ? " sh-ban-made" : "")} data-wait={s ? undefined : "leon-vitrin"} aria-label="ویترین لئون گلد" {...swipe}>
         <div className="sh-ban-pics" aria-hidden>
           {slides.map((it, i) => Math.abs(i - at) > 1 && !(at === slides.length - 1 && i === 0) ? null : it.banner
             ? <picture key={it.id} className={i === at ? "on" : ""}>{it.bannerM && <source media="(max-width: 899px)" srcSet={publicMedia(it.bannerM)} />}<img src={publicMedia(it.banner)} alt="" fetchPriority={i ? "low" : "high"} decoding="async" /></picture>

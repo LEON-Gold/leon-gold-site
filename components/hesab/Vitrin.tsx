@@ -11,7 +11,7 @@ import Loader from "@/components/Loader";
 import { useSettle } from "@/lib/useSettle";
 import { refreshPrice, usePrice } from "@/lib/price";
 import "./kids.css";
-import { faDigits, gram, latin, mediaUrl, orderItem, orderPrice, orderStatus, publicMedia, publicVitrin, SAMPLE_VITRIN, toman, vitrin, ApiError, VCATS_DEFAULT, VGROUPS_DEFAULT, type Showcase, type VCat, type VGroup, type VItem } from "@/lib/hesab";
+import { faDigits, gram, latin, mediaUrl, orderItem, orderPrice, orderStatus, publicMedia, openVitrin, SAMPLE_VITRIN, toman, vitrin, ApiError, VCATS_DEFAULT, VGROUPS_DEFAULT, type Showcase, type VCat, type VGroup, type VItem } from "@/lib/hesab";
 
 // today's price of a piece, the way the site's own calculator does it: gold at the hour's rate (by its 750-equivalent
 // weight), plus the wage, plus the profit, plus the tax (TAX, 3%) on all of it
@@ -147,13 +147,15 @@ export default function Vitrin({ demo, pub, openId, onlyMine, noMine, kids }: { 
   const goGrp = (g: string) => {
     if (pub && !kids && g && g === kidsNameOf(groups)) { location.href = "../kids/"; return; }
     if (kids && g === "") { location.href = "../vitrin/"; return; }
-    setGrp(g); setCat("all"); url(g, ""); scrollTo({ top: 0 });
+    setGrp(g); setCat("all"); url(g, ""); scrollTo({ top: 0, behavior: "instant" });
   };
+  // the address is read after the first paint: until then this page is not what was asked for (lib/open.ts)
+  const [read0, setRead] = useState(!pub);
   const goCat = (c: string) => { setCat(c); setSub("all"); url(grp, c === "all" ? "" : c, true); };
   useEffect(() => {
     if (!pub) return;
     // an old link (vitrin/?c=دستبند) opens that category in «همه»
-    const read = () => { const q = new URLSearchParams(location.search), c = q.get("c") || ""; setCat(c || "all"); if (!kids) setGrp(q.get("g") || (c ? "all" : "")); setOpen(null); };
+    const read = () => { const q = new URLSearchParams(location.search), c = q.get("c") || ""; setCat(c || "all"); if (!kids) setGrp(q.get("g") || (c ? "all" : "")); setOpen(null); setRead(true); };
     read(); addEventListener("popstate", read);
     return () => removeEventListener("popstate", read);
   }, [pub, kids]);
@@ -179,7 +181,9 @@ export default function Vitrin({ demo, pub, openId, onlyMine, noMine, kids }: { 
   const { feed } = usePrice();
   useEffect(() => {
     if (demo) { setItems(SAMPLE_VITRIN); return; }
-    (pub ? publicVitrin() : vitrin()).then(({ items: L, mine: M, cats: C, groups: G }) => { setItems(L); setMine(M); setCats(C); setGroups(G); if (kids) setGrp(kidsNameOf(G) || KIDS0); const pp = pub ? new URLSearchParams(location.search).get("p") : null; if (pp && !openId) { location.replace(itemHref(pp, kids)); return; } const o = openId && L.find(x => x.id === openId); if (o) { setOpen(o); setGrp("all"); setCat(catOf(o, C) || "all"); } }, () => setErr(true));
+    const got = ({ items: L, mine: M, cats: C, groups: G }: Showcase) => { setItems(L); setMine(M); setCats(C); setGroups(G); if (kids) setGrp(kidsNameOf(G) || KIDS0); const pp = pub ? new URLSearchParams(location.search).get("p") : null; if (pp && !openId) { location.replace(itemHref(pp, kids)); return; } const o = openId && L.find(x => x.id === openId); if (o) { setOpen(o); setGrp("all"); setCat(catOf(o, C) || "all"); } };
+    if (pub) return openVitrin(got, () => setErr(true));
+    vitrin().then(got, () => setErr(true));
   }, [demo, pub, openId]);
   // «لئون کیدز» has its own page and section (owner, 2026-11-28): its pieces stay out of every other group and category
   const all = useMemo(() => { const L = items || []; return kidsName && !isKids ? L.filter(i => !inGroup(i, kidsName)) : L; }, [items, kidsName, isKids]);
@@ -202,7 +206,7 @@ export default function Vitrin({ demo, pub, openId, onlyMine, noMine, kids }: { 
   const nModels = (i: VItem) => all.filter(x => famOf(x) === famOf(i)).length;
   const nMore = [r.wMin, r.wMax, r.aMin, r.aMax, r.aNear, r.pMin, r.pMax].filter(v => v.trim()).length;
   const reset = () => { setSt("all"); setTag("all"); setQ(""); setR({ wMin: "", wMax: "", aMin: "", aMax: "", aNear: "", pMin: "", pMax: "" }); };
-  const show = (it: VItem | null) => { setOpen(it); scrollTo({ top: 0 }); };
+  const show = (it: VItem | null) => { setOpen(it); scrollTo({ top: 0, behavior: "instant" }); };
 
   if (open) { const P = <Product key={open.id} it={open} models={all.filter(x => famOf(x) === famOf(open))} onModel={setOpen} gp={feed?.gp || 0} demo={demo} pub={pub} onBack={() => show(null)} />; return isKids && !kids ? <div className="kids kd-in-place">{P}</div> : P; }
   return (
@@ -228,7 +232,7 @@ export default function Vitrin({ demo, pub, openId, onlyMine, noMine, kids }: { 
         </ul>
       </section>
     )}
-    {!onlyMine && grp === "" && <section key="groups" className="hs-sec hs-vit s-open" aria-labelledby="hs-vit">
+    {!onlyMine && grp === "" && <section key="groups" className="hs-sec hs-vit s-open" data-wait={read0 ? undefined : ""} aria-labelledby="hs-vit">
       <div className="hs-box-head">
         <h2 className="hs-h" id="hs-vit">ویترین لئون گلد</h2>
         <p>{err ? "ویترین باز نشد. اینترنت را بررسی کنید و دوباره سر بزنید." : "یک گروه را انتخاب کنید تا دسته‌ها و کارهایش را با قیمت همین ساعت ببینید."}</p>
@@ -522,12 +526,12 @@ export function ProductPage({ kids }: { kids?: boolean }) {
   const [id, setId] = useState<string | null>(null);
   const [err, setErr] = useState(false);
   const { feed } = usePrice();
-  useEffect(() => { setId(new URLSearchParams(location.search).get("id")); publicVitrin().then(setS, () => setErr(true)); }, []);
+  useEffect(() => { setId(new URLSearchParams(location.search).get("id")); return openVitrin(setS, () => setErr(true)); }, []);
   const it = s && id ? s.items.find(x => x.id === id) || null : null;
   useEffect(() => { if (it) document.title = it.name + " · " + (kids ? "لئون کیدز" : "لئون گلد"); }, [it, kids]);
   const back = () => { let same = false; try { same = !!document.referrer && new URL(document.referrer).origin === location.origin; } catch {} if (same && history.length > 1) history.back(); else location.href = "../"; };
   if (err) return <p className="hs-empty">ویترین باز نشد. اینترنت را بررسی کنید و دوباره سر بزنید.</p>;
   if (!s) return <Loader label="در حال آوردن این کار" />;
   if (!it) return <p className="hs-empty">این کار دیگر در ویترین نیست. <a className="hs-link" href="../">دیدن بقیه‌ی کارها</a></p>;
-  return <Product key={it.id} it={it} models={s.items.filter(x => famOf(x) === famOf(it))} onModel={m => { history.replaceState(null, "", "?id=" + encodeURIComponent(m.id)); setId(m.id); scrollTo({ top: 0 }); }} gp={feed?.gp || 0} pub base="../../" kids={kids} onBack={back} />;
+  return <Product key={it.id} it={it} models={s.items.filter(x => famOf(x) === famOf(it))} onModel={m => { history.replaceState(null, "", "?id=" + encodeURIComponent(m.id)); setId(m.id); scrollTo({ top: 0, behavior: "instant" }); }} gp={feed?.gp || 0} pub base="../../" kids={kids} onBack={back} />;
 }

@@ -48,7 +48,7 @@ export default function Panel() {
   const now = useRef(st);
   useEffect(() => { now.current = st; }, [st]);
 
-  useEffect(() => { window.scrollTo(0, 0); }, [hash]);
+  useEffect(() => { window.scrollTo({ top: 0, behavior: "instant" }); }, [hash]);
 
   const fail = useCallback((e: unknown) => {
     if (e instanceof LoginNeeded) { setSt(emptyStore()); return; } // the session is already cleared, so the login shows
@@ -89,7 +89,7 @@ export default function Panel() {
 
   const all: Client[] = useMemo(() => clients(st), [st]);
 
-  if (user === undefined || (handing && !user)) return <div className="pn-boot" />;
+  if (user === undefined || (handing && !user)) return <div className="pn-boot" data-wait="" />;
   if (!user) return <Login onIn={() => setSt(emptyStore())} />;
 
   const first = state === "busy" && st.rev === 0;

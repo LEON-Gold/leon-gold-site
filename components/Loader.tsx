@@ -3,7 +3,7 @@ import { LOADER_SVG } from "@/lib/loader";
 
 export default function Loader({ label }: { label: string }) {
   return (
-    <div className="lg-ld-w" role="status" aria-live="polite">
+    <div className="lg-ld-w" data-wait="" role="status" aria-live="polite">
       <span dangerouslySetInnerHTML={{ __html: LOADER_SVG }} />
       <span className="lg-ld-t">{label}</span>
     </div>

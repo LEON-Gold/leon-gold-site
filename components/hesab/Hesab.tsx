@@ -240,7 +240,7 @@ function Panel({ data, onOut, onReload }: { data: Me; onOut: () => void; onReloa
   // the move between sections: the page you leave is frozen at the tap, the new one opens from your finger (lib/morph.js)
   // (tapping the open one again only scrolls up: without a change of page nothing would take the frozen copy away)
   const tabNow = useRef(tab);
-  const setTab = (t: Tab) => { if (t !== tabNow.current) MORPH.before(document.querySelector(".hs-main")); tabNow.current = t; setTabS(t); scrollTo({ top: 0 }); };
+  const setTab = (t: Tab) => { if (t !== tabNow.current) MORPH.before(document.querySelector(".hs-main")); tabNow.current = t; setTabS(t); scrollTo({ top: 0, behavior: "instant" }); };
   const first = useRef(true);
   useEffect(() => { MORPH.track(); }, []);
   useLayoutEffect(() => { if (first.current) { first.current = false; return; } MORPH.after(document.querySelector(".hs-main")); }, [tab]);

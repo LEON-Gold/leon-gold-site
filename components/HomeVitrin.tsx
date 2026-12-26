@@ -5,12 +5,12 @@
 import { useThemeTick } from "@/lib/theme";
 import { useEffect, useState } from "react";
 import { GroupGrid, kidsNameOf } from "@/components/hesab/Vitrin";
-import { publicVitrin, VGROUPS_DEFAULT, type Showcase } from "@/lib/hesab";
+import { openVitrin, VGROUPS_DEFAULT, type Showcase } from "@/lib/hesab";
 
 export default function HomeVitrin() {
   useThemeTick();
   const [s, setS] = useState<Showcase | null>(null);
-  useEffect(() => { publicVitrin().then(setS, () => {}); }, []);
+  useEffect(() => openVitrin(setS), []);
   return (
     <>
       <GroupGrid items={s ? s.items : null} groups={s ? s.groups : VGROUPS_DEFAULT} pub href={g => g === kidsNameOf(s ? s.groups : VGROUPS_DEFAULT) ? "kids/" : "vitrin/?g=" + encodeURIComponent(g)} />

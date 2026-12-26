@@ -131,6 +131,17 @@ const showcase = (r: Raw): Showcase => ({ items: r.items, mine: r.mine || [], ca
 export const vitrin = async () => showcase(await api<Raw>("/api/portal/vitrin"));
 // the public site's showcase (no sign-in): pieces the owner marked «روی سایت», at the site's wage
 export const publicVitrin = async () => showcase(await api<Raw>("/api/public/vitrin"));
+// the same for a page: on(…) gets at once what the page before had read (this tab only, ten minutes; it is public), so a page opened from another
+// one has its pieces with it, and then the fresh list. The server is always asked, and the parts of one page share the answer
+const VIT = "leon-vitrin";
+let asked: Promise<Raw> | null = null;
+export function openVitrin(on: (s: Showcase) => void, fail: () => void = () => {}) {
+  let had = false, off = false;
+  try { const k = JSON.parse(sessionStorage.getItem(VIT) || "null") as { t: number; r: Raw } | null; if (k && Date.now() - k.t < 6e5) { had = true; on(showcase(k.r)); } else sessionStorage.removeItem(VIT); } catch {}
+  asked ??= api<Raw>("/api/public/vitrin").then(r => { try { sessionStorage.setItem(VIT, JSON.stringify({ t: Date.now(), r })); } catch {} return r; });
+  asked.then(r => { if (!off) on(showcase(r)); }, () => { asked = null; if (!off && !had) fail(); });
+  return () => { off = true; };
+}
 // the site's order form (owner, 2026-11-14): straight to the ledger as a new lead
 export const publicOrder = (d: { name: string; phone: string; what: string; note: string; website: string }) => api<{ ok: true }>("/api/public/order", d);
 export const publicMedia = (id: string) => SERVER + "/api/public/media/" + encodeURIComponent(id);

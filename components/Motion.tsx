@@ -9,6 +9,7 @@
 // GSAP, ScrollTrigger and Lenis are fetched only once the hydrated page leaves the phone idle,
 // so their parsing does not block the first paint; until then html.mo-wait (site.css) holds the intro's parts hidden.
 import { useEffect } from "react";
+import { glides } from "@/lib/glide";
 import "lenis/dist/lenis.css";
 
 export default function Motion() {
@@ -24,14 +25,15 @@ export default function Motion() {
       jewel.style.setProperty("--jy", Math.round(h.top + h.height * 0.47 - mid) + "px");
     };
     measure(); document.fonts?.ready.then(measure); addEventListener("resize", measure);
-    let undo = () => {}, dead = false;
+    let undo = () => {}, dead = false, carry: ((el: Element, id: string) => void) | null = null;
+    const unglide = glides(() => carry);
     const idle = new Promise((ok) => ("requestIdleCallback" in window ? requestIdleCallback(ok, { timeout: 700 }) : setTimeout(ok, 200)));
     idle.then(() => Promise.all([import("gsap"), import("gsap/ScrollTrigger"), import("lenis")])).then(([{ gsap }, { ScrollTrigger }, { default: Lenis }]) => {
       if (dead) return;
       root.classList.remove("mo-wait");
-      undo = start(gsap, ScrollTrigger, Lenis);
+      undo = start(gsap, ScrollTrigger, Lenis, (f) => { carry = f; });
     }, () => { root.classList.remove("mo-wait"); jewel?.style.setProperty("--jp", "1"); }); // no motion script: the jewel settles in place
-    return () => { dead = true; root.classList.remove("mo-wait"); removeEventListener("resize", measure); undo(); };
+    return () => { dead = true; unglide(); root.classList.remove("mo-wait"); removeEventListener("resize", measure); undo(); };
   }, []);
   return null;
 }
@@ -40,16 +42,19 @@ type G = typeof import("gsap")["gsap"];
 type ST = typeof import("gsap/ScrollTrigger")["ScrollTrigger"];
 type L = typeof import("lenis")["default"];
 
-function start(gsap: G, ScrollTrigger: ST, Lenis: L) {
+function start(gsap: G, ScrollTrigger: ST, Lenis: L, carries: (f: ((el: Element, id: string) => void) | null) => void) {
   gsap.registerPlugin(ScrollTrigger);
   const mm = gsap.matchMedia();
   mm.add("(prefers-reduced-motion: no-preference)", () => {
     // Lenis only eases wheels and trackpads; on a touch-only phone it would run every frame for nothing. allowNestedScroll:
     // any box that scrolls on its own (a side menu, a sheet, a modal) keeps the wheel and trackpad, not just .sheet/.case
-    const lenis = matchMedia("(hover: hover) and (pointer: fine)").matches ? new Lenis({ lerp: 0.075, wheelMultiplier: 0.8, anchors: true, allowNestedScroll: true, prevent: (n) => !!n.closest?.(".sheet, .case") }) : null;
+    const lenis = matchMedia("(hover: hover) and (pointer: fine)").matches ? new Lenis({ lerp: 0.075, wheelMultiplier: 0.8, allowNestedScroll: true, prevent: (n) => !!n.closest?.(".sheet, .case") }) : null;
     lenis?.on("scroll", ScrollTrigger.update);
     const tick = (t: number) => lenis!.raf(t * 1000);
-    if (lenis) { gsap.ticker.add(tick); gsap.ticker.lagSmoothing(0); }
+    if (lenis) { gsap.ticker.add(tick); gsap.ticker.lagSmoothing(0);
+      // a tap on a link to a part of the page (lib/glide.ts): longer for a longer way, never dull
+      carries((el, id) => lenis.scrollTo(id === "top" ? 0 : (el as HTMLElement), { duration: Math.min(1.5, 0.7 + Math.abs(el.getBoundingClientRect().top) / 6000), easing: (t) => 1 - Math.pow(1 - t, 4) }));
+    }
 
     // the rosette rings (.hero-rose r1/r2) open by CSS now (site.css), not here, so this timeline doesn't fade them
     // in a second time
@@ -72,49 +77,32 @@ function start(gsap: G, ScrollTrigger: ST, Lenis: L) {
     // it shrinks into its place above the name, then the names and actions rise
     const words = [".hero-latin", ".hero-name", ".hero-cta .btn"];
     if (hasHero) gsap.set(words, { opacity: 0, y: 30 });
-    const heroTl = !hasHero ? null : gsap.timeline({ defaults: { ease: "none" }, scrollTrigger: { trigger: ".hero-track", start: "top top", end: "bottom bottom", scrub: 1.2, invalidateOnRefresh: true } })
+    if (hasHero) gsap.timeline({ defaults: { ease: "none" }, scrollTrigger: { trigger: ".hero-track", start: "top top", end: "bottom bottom", scrub: 1.2, invalidateOnRefresh: true } })
       .to(".hero-cue", { opacity: 0, duration: 0.08 }, 0)
       .fromTo(".hero-jewel", { "--jp": 0 }, { "--jp": 1, duration: 0.6, ease: "power1.inOut" }, 0)
       .fromTo(".jw", { rotationY: 0 }, { rotationY: 360, duration: 0.6, ease: "power1.inOut" }, 0)
       .to(words, { opacity: 1, y: 0, duration: 0.2, stagger: 0.07, ease: "power2.out" }, 0.55)
       .to({}, { duration: 0.1 });
 
-    // an anchor jump (a menu/footer link, or the URL's own #hash on load) scrolls straight through the pinned
-    // hero; land cleanly by snapping its scrubbed state to settled and jumping instantly, so the fast transit
-    // never flashes the jewel mid-turn over the names mid-fade. "#top" is the hero itself, left alone.
-    const land = (id: string) => {
-      const target = id && id !== "top" && document.getElementById(id);
-      if (!target) return;
-      heroTl?.progress(1);
-      target.scrollIntoView({ behavior: "instant", block: "start" });
-    };
-    land(location.hash.slice(1)); // arrived with a #hash before the pin's spacer existed; the browser's own jump used the old layout
-    const jump = (e: MouseEvent) => {
-      const a = (e.target as HTMLElement).closest?.("a[href^='#']") as HTMLAnchorElement | null;
-      const id = a?.getAttribute("href")?.slice(1);
-      if (!id || id === "top" || !document.getElementById(id)) return;
-      e.preventDefault(); e.stopImmediatePropagation();
-      heroTl?.progress(1);
-      document.getElementById(id)!.scrollIntoView({ behavior: "instant", block: "start" });
-      history.pushState(null, "", "#" + id);
-    };
-    document.addEventListener("click", jump, true);
-
+    // what is on the screen already (the page was opened at #order, or the visitor was quicker than this script) stays as it is: it would
+    // vanish and come a second time. Only what is still to come rises
+    const seen = (el: Element) => el.getBoundingClientRect().top < innerHeight * 0.85;
     document.querySelectorAll<HTMLElement>("[data-rise]").forEach((sec) => {
+      if (seen(sec)) return;
       const parts = sec.matches("ul, ol") ? sec.children : sec.querySelectorAll(":scope > *");
       gsap.from(parts, { y: 36, opacity: 0, duration: 1.1, ease: "power3.out", stagger: 0.09, scrollTrigger: { trigger: sec, start: "top 85%", once: true } });
     });
-    gsap.from(".plaque, .calc, .pp-board", { y: 40, opacity: 0, duration: 1.1, ease: "power3.out", stagger: 0.1, scrollTrigger: { trigger: ".pp", start: "top 85%", once: true } });
+    const pp = document.querySelector(".pp");
+    if (pp && !seen(pp)) gsap.from(".plaque, .calc, .pp-board", { y: 40, opacity: 0, duration: 1.1, ease: "power3.out", stagger: 0.1, scrollTrigger: { trigger: ".pp", start: "top 85%", once: true } });
 
     document.querySelectorAll<HTMLElement>(".order-rose, .foot-rose").forEach((r) => {
       gsap.fromTo(r, { y: -60 }, { y: 60, ease: "none", scrollTrigger: { trigger: r.parentElement, start: "top bottom", end: "bottom top", scrub: 1 } });
     });
-    // fonts and photos arriving late move everything down; measure again so no part waits forever unrevealed,
-    // and re-land on the #hash if one brought the visitor here (the refresh can move it again)
-    const refresh = () => { ScrollTrigger.refresh(); land(location.hash.slice(1)); };
+    // fonts and photos arriving late move everything down; measure again so no part waits forever unrevealed
+    const refresh = () => ScrollTrigger.refresh();
     addEventListener("load", refresh);
     document.fonts?.ready.then(refresh);
-    return () => { removeEventListener("load", refresh); document.removeEventListener("click", jump, true); if (lenis) { gsap.ticker.remove(tick); lenis.destroy(); } };
+    return () => { removeEventListener("load", refresh); carries(null); if (lenis) { gsap.ticker.remove(tick); lenis.destroy(); } };
   });
 
   // plaques and exhibit frames tip toward a mouse pointer

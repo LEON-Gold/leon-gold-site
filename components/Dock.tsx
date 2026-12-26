@@ -1,7 +1,9 @@
 "use client";
 // The capsule at the foot of a phone's screen (SILK): the site's five places. The lens lies on the open one and springs to the next;
-// on the home page it follows the part being read. Hidden from 900 px, where the bar at the top holds the links.
-import { useEffect, useState } from "react";
+// on the home page it follows the part being read. A tap moves it at once, before the page moves or the next one opens. Hidden from 900 px,
+// where the bar at the top holds the links.
+import { useEffect, useRef, useState } from "react";
+import { stands } from "@/lib/glide";
 import { lens } from "@/design/silk/motion";
 
 type Place = "home" | "price" | "vitrin" | "order" | "hesab";
@@ -15,15 +17,21 @@ const ITEMS: [Place, string, string, React.ReactNode][] = [
 
 export default function Dock({ here = "home", root = "" }: { here?: Place; root?: string }) {
   const [on, setOn] = useState<Place>(here);
+  const read = useRef<Place>(here), held = useRef(0); // the part under the middle of the screen; a tap holds the lens until the page stands
   useEffect(() => { // the home page: the part under the middle of the screen
     if (here !== "home" || !("IntersectionObserver" in window)) return;
     const parts = (["price", "order"] as Place[]).map(k => document.getElementById(k)).filter((e): e is HTMLElement => !!e), seen = new Set<string>();
-    const o = new IntersectionObserver(L => { for (const x of L) if (x.isIntersecting) seen.add(x.target.id); else seen.delete(x.target.id); setOn(([...seen][0] as Place) || "home"); }, { rootMargin: "-45% 0px -45% 0px" });
+    const o = new IntersectionObserver(L => { for (const x of L) if (x.isIntersecting) seen.add(x.target.id); else seen.delete(x.target.id); read.current = ([...seen][0] as Place) || "home"; if (!held.current) setOn(read.current); }, { rootMargin: "-45% 0px -45% 0px" });
     parts.forEach(e => o.observe(e)); return () => o.disconnect();
   }, [here]);
+  useEffect(() => { // «back» to a page the browser kept: the lens lies on the place it left for
+    const f = (e: PageTransitionEvent) => { if (e.persisted) { held.current = 0; setOn(read.current); } };
+    addEventListener("pageshow", f); return () => removeEventListener("pageshow", f);
+  }, []);
+  const tap = (k: Place, own: boolean) => { setOn(k); const n = ++held.current; if (own) stands(() => { if (held.current === n) { held.current = 0; setOn(read.current); } }); };
   return (
     <nav className="s-dock" ref={lens} aria-label="بخش‌های سایت">
-      {ITEMS.map(([k, t, h, d]) => <a key={k} href={here === "home" ? h : root + h.replace(/^#top$/, "") || "./"} aria-current={on === k ? "page" : undefined}><svg viewBox="0 0 24 24" aria-hidden="true">{d}</svg><span>{t}</span></a>)}
+      {ITEMS.map(([k, t, h, d]) => <a key={k} onClick={() => tap(k, here === "home" && h[0] === "#")} href={here === "home" ? h : root + h.replace(/^#top$/, "") || "./"} aria-current={on === k ? "page" : undefined}><svg viewBox="0 0 24 24" aria-hidden="true">{d}</svg><span>{t}</span></a>)}
     </nav>
   );
 }

@@ -11,6 +11,7 @@ export default function Titles() {
     if (matchMedia("(prefers-reduced-motion: no-preference)").matches) {
       const heads = [...document.querySelectorAll<HTMLElement>(".sec-head h2")];
       for (const h of heads) {
+        if (h.getBoundingClientRect().top < innerHeight * 0.88) continue; // read already: it would go and come a second time
         let i = 0;
         for (const n of [...h.childNodes]) {
           if (n.nodeType !== 3 || !n.textContent!.trim()) continue;
