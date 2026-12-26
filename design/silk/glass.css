@@ -41,6 +41,7 @@
 @keyframes s-settle-down { from { transform: translateY(-18px); } }
 .s-open { animation: s-fade .4s cubic-bezier(.35, 0, .25, 1) backwards; }
 .s-open > :not([role="dialog"], .s-over) { animation: s-settle .62s cubic-bezier(.22, 1, .36, 1) var(--s-late, 0ms) backwards; }
+.s-open > .s-open { animation: s-fade .4s cubic-bezier(.35, 0, .25, 1) backwards, s-settle .62s cubic-bezier(.22, 1, .36, 1) backwards; }
 .s-open > :first-child { --s-late: 0ms; } .s-open > :nth-child(2) { --s-late: 45ms; } .s-open > :nth-child(3) { --s-late: 90ms; } .s-open > :nth-child(n+4) { --s-late: 135ms; }
 
 /* one page dissolves into the next: the old one stays whole until the new one has covered it, and the new one settles from below (from above
