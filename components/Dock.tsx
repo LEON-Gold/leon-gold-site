@@ -4,6 +4,7 @@
 // where the bar at the top holds the links.
 import { useEffect, useRef, useState } from "react";
 import { stands } from "@/lib/glide";
+import { openVitrin } from "@/lib/hesab";
 import { lens } from "@/design/silk/motion";
 
 type Place = "home" | "price" | "vitrin" | "order" | "hesab";
@@ -25,6 +26,9 @@ export default function Dock({ here = "home", root = "" }: { here?: Place; root?
     const o = new IntersectionObserver(L => { for (const x of L) if (x.isIntersecting) seen.add(x.target.id); else seen.delete(x.target.id); read.current = ([...seen][0] as Place) || "home"; if (!held.current) setOn(read.current); setWoke(true); }, { rootMargin: "-45% 0px -45% 0px" });
     parts.forEach(e => o.observe(e)); return () => o.disconnect();
   }, [here]);
+  useEffect(() => { // the showcase and the home page are one tap away: their list is here before they are asked for
+    const t = setTimeout(() => openVitrin(() => {}), 1200); return () => clearTimeout(t);
+  }, []);
   useEffect(() => { // «back» to a page the browser kept: the lens lies on the place it left for
     const f = (e: PageTransitionEvent) => { if (e.persisted) { held.current = 0; setOn(read.current); } };
     addEventListener("pageshow", f); return () => removeEventListener("pageshow", f);

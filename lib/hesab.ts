@@ -134,10 +134,12 @@ export const publicVitrin = async () => showcase(await api<Raw>("/api/public/vit
 // the same for a page: on(…) gets at once what the page before had read (this tab only, ten minutes; it is public), so a page opened from another
 // one has its pieces with it, and then the fresh list. The server is always asked, and the parts of one page share the answer
 const VIT = "leon-vitrin";
-let asked: Promise<Raw> | null = null;
+let asked: Promise<Raw> | null = null, askedAt = 0;
 export function openVitrin(on: (s: Showcase) => void, fail: () => void = () => {}) {
   let had = false, off = false;
   try { const k = JSON.parse(sessionStorage.getItem(VIT) || "null") as { t: number; r: Raw } | null; if (k && Date.now() - k.t < 6e5) { had = true; on(showcase(k.r)); } else sessionStorage.removeItem(VIT); } catch {}
+  if (Date.now() - askedAt > 6e4) asked = null;
+  if (!asked) askedAt = Date.now();
   asked ??= api<Raw>("/api/public/vitrin").then(r => { try { sessionStorage.setItem(VIT, JSON.stringify({ t: Date.now(), r })); } catch {} return r; });
   asked.then(r => { if (!off) on(showcase(r)); }, () => { asked = null; if (!off && !had) fail(); });
   return () => { off = true; };
