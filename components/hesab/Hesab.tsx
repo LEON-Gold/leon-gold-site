@@ -238,14 +238,16 @@ function Panel({ data, onOut, onReload }: { data: Me; onOut: () => void; onReloa
   const [passNew, setPassNew] = useState(!!data.passNew), [info, setInfo] = useState(data.info);
   const [photo, setPhoto] = useState(data.photo);
   // the move between sections: the page you leave is frozen at the tap, the new one opens from your finger (lib/morph.js)
-  const setTab = (t: Tab) => { MORPH.before(document.querySelector(".hs-main")); setTabS(t); scrollTo({ top: 0 }); };
+  // (tapping the open one again only scrolls up: without a change of page nothing would take the frozen copy away)
+  const tabNow = useRef(tab);
+  const setTab = (t: Tab) => { if (t !== tabNow.current) MORPH.before(document.querySelector(".hs-main")); tabNow.current = t; setTabS(t); scrollTo({ top: 0 }); };
   const first = useRef(true);
   useEffect(() => { MORPH.track(); }, []);
   useLayoutEffect(() => { if (first.current) { first.current = false; return; } MORPH.after(document.querySelector(".hs-main")); }, [tab]);
   // from the menu: a section, or a card on one (the bank cards, today's price)
   const go = useCallback((t: Tab, id?: string) => { setMenu(false); setTab(t); if (id) setTimeout(() => document.getElementById(id)?.scrollIntoView({ behavior: "smooth", block: "start" }), 80); }, []);
   const closeMenu = useCallback(() => setMenu(false), []);
-  useHomeApp(useCallback((t: string) => setTabS(t as Tab), []));
+  useHomeApp(useCallback((t: string) => { tabNow.current = t as Tab; setTabS(t as Tab); }, []));
   const a = data.accounts[Math.min(ai, data.accounts.length - 1)];
   setRulesGroup(a.group);
   const isCustomer = a.kind !== "supplier", isSupplier = a.kind !== "customer" || a.work.length > 0; // any party the owner picked as an order's maker
