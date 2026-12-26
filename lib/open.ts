@@ -7,7 +7,8 @@
 //            must first read its address); data-wait="#" waits only when the address names a part. Then the photos on the screen get 300 ms.
 //            Never over 900 ms in all: then it comes as it is, with its loading mark
 //  s-land    the page stands at the part its address names (#order) from the first picture on, and stays there while data and photos above it
-//            arrive, until the visitor touches it; without this the top of the page showed first and then ran down
+//            arrive, until the visitor touches it; without this the top of the page showed first and then ran down. Such a page only fades in and
+//            does not settle: Safari holds the part at its place by itself and scrolls against every movement, which ended in a hop of 18 px
 // The looks of all this: design/silk/glass.css.
 export const OPEN_BOOT = `(function(){
 var h=document.documentElement,C=h.classList,n=(performance.getEntriesByType("navigation")[0]||{}).type,back=n==="back_forward",own=false,framed=false,seen=false,vt=null,LONG=900,PICS=300;
@@ -21,8 +22,7 @@ var off=function(){C.add("s-skip")};addEventListener("pointerdown",off,{once:tru
 var id="";try{id=decodeURIComponent(location.hash.slice(1))}catch(e){}
 var pin=!!id&&id!=="top"&&n!=="reload"&&!back;C.add("s-land");
 var land=function(){var t=pin&&document.getElementById(id);if(!t)return;
-var m=q("main"),y=t.getBoundingClientRect().top;if(m&&m!==t&&m.contains(t))y+=m.offsetTop-scrollY-m.getBoundingClientRect().top; // where it will stand when <main> has settled
-y-=(parseFloat(getComputedStyle(h).scrollPaddingTop)||0);if(Math.abs(y)>1)scrollTo({top:scrollY+y,behavior:"instant"})};
+var y=t.getBoundingClientRect().top-(parseFloat(getComputedStyle(h).scrollPaddingTop)||0);if(Math.abs(y)>1)scrollTo({top:scrollY+y,behavior:"instant"})};
 var free=function(){pin=false;C.remove("s-land")};
 ["pointerdown","touchstart","wheel","keydown"].forEach(function(e){addEventListener(e,free,{once:true,capture:true,passive:true})});
 addEventListener("DOMContentLoaded",function(){land();if(pin&&self.ResizeObserver)new ResizeObserver(land).observe(document.body)});
@@ -33,7 +33,7 @@ var data=function(){return document.readyState==="loading"||[].some.call(documen
 var pics=function(){return[].some.call(document.querySelectorAll("main img"),function(e){return!e.complete&&e.getAttribute("fetchpriority")!=="low"&&e.offsetWidth&&here(e)})};
 var come=function(){C.remove("s-wait");var m=q("main");if(!m||!m.animate||matchMedia("(prefers-reduced-motion: reduce)").matches)return;
 if(m.getAnimations)m.getAnimations({subtree:true}).forEach(function(a){if(/^(s-fade|s-settle|s-glide|doorRise|doorFade)$/.test(a.animationName))a.finish()});
-C.add("s-still");var go=m.animate([{transform:"translateY("+(C.contains("s-back")?-18:18)+"px)"},{transform:"none"}],{duration:620,easing:"cubic-bezier(.22, 1, .36, 1)"});go.onfinish=go.oncancel=function(){C.remove("s-still");land()};
+if(!(pin&&document.getElementById(id))){C.add("s-still");var go=m.animate([{transform:"translateY("+(C.contains("s-back")?-18:18)+"px)"},{transform:"none"}],{duration:620,easing:"cubic-bezier(.22, 1, .36, 1)"});go.onfinish=go.oncancel=function(){C.remove("s-still")}}
 if(!vt)m.animate([{opacity:0},{opacity:1}],{duration:420,easing:"cubic-bezier(.35, 0, .25, 1)"})};
 if(moved){var t0=0,t1=0,turn=function(t){t0=t0||t;land();if(!data())t1=t1||t;
 if(t-t0<LONG&&(!t1||t-t1<PICS&&pics()))requestAnimationFrame(turn);else come()};requestAnimationFrame(turn)}
