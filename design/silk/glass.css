@@ -73,6 +73,8 @@
 @keyframes s-late { from, 99% { opacity: 0; } to { opacity: 1; } }
 /* the way to a part of the page (#order): straight there when a page opens with it, a glide after a tap (app/globals.css) */
 html.s-land { scroll-behavior: auto; }
+/* Safari holds a page still against moving parts by scrolling it: not while <main> settles or the page is held at its place */
+html:is(.s-land, .s-still) { overflow-anchor: none; }
 @media (prefers-reduced-motion: reduce) { ::view-transition-new(root) { animation: s-fade .12s both !important; } .s-open, .s-open > * { animation: none !important; } }
 
 /* the leaf of gold with a passing light, the dust around it, and the small pills of glass beside it */
