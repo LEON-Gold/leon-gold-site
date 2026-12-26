@@ -4,7 +4,7 @@ Green silk, panes of glass, gold for what matters; ivory silk in the light theme
 
 - `tokens.css`: every colour, material and radius, dark and light. The only place where a value is set.
 - `glass.css`: the silk behind the pages (`.s-scene`; sharp when `html` has `s-sharp`), the capsule menu (`.s-dock`), the opening screen (`.s-splash`), a view that opens (`.s-open`), the dissolve between pages.
-- `motion.js`: `lens(nav)`, the spring of the menu's lens.
+- `motion.js`: `lens(nav)`, the spring of the menu's lens; `settle(el)`, for what a choice changes in place.
 - `leaf.js`: the outline of the leaf, for the opening screen and the loading mark (`lib/loader.js`).
 - `art/`: the silk pictures; `light.mjs` makes the ivory ones from the green ones.
 - `../../app/silk-map.css` maps the older sheets of the site (`site.css`, `hesab.css`, `panel.css`…) onto these tokens.
