@@ -68,7 +68,7 @@ export default function Numbers({ st }: { st: Store }) {
 
         <div className={"pn-card nb-group" + (retail ? "" : " wide")}>
           <h2><i>◆</i>عمده <small>گرم عیار ۷۵۰</small></h2>
-          <dl className="nb-tiles quad">
+          <dl className={"nb-tiles " + (costs ? "quad" : "four")}>
             <Tile k="فروش" v={g3(F.sale)} u="گرم" sub={change(F.sale, prev.sale, prevWordNow)} />
             <Tile k="مرجوعی مشتری" v={g3(F.ret)} u="گرم" />
             <Tile k="فروش خالص" v={g3(F.net)} u="گرم" />
