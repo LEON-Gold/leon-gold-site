@@ -22,7 +22,9 @@
 .s-splash > * { position: relative; }
 .s-splash-leaf { position: relative; height: var(--h); aspect-ratio: 423 / 1000; }
 .s-splash-leaf :is(i, svg) { position: absolute; inset: 0; width: 100%; height: 100%; max-width: none; overflow: visible; }
-.s-splash-leaf i { background: var(--s-leaf) center / 100% 100% no-repeat; filter: drop-shadow(0 26px 26px rgb(0 0 0 / .5)); animation: s-grow 1.15s cubic-bezier(.5, 0, .2, 1) .55s both; }
+/* its shadow comes when it has grown: a shadow cut at the growing edge would show as a dark band */
+.s-splash-leaf::before { content: ""; position: absolute; inset: 0; background: var(--s-leaf) center / 100% 100% no-repeat; filter: drop-shadow(0 26px 26px rgb(0 0 0 / .5)); animation: s-fade .6s ease 1.45s both; }
+.s-splash-leaf i { background: var(--s-leaf) center / 100% 100% no-repeat; animation: s-grow 1.15s cubic-bezier(.5, 0, .2, 1) .55s both; }
 .s-splash-leaf path { fill: none; stroke: #F3D9A2; stroke-width: 2.6; stroke-linecap: round; stroke-dasharray: 1; animation: s-draw 1.05s cubic-bezier(.6, 0, .2, 1) both, s-gone .6s ease 1.15s forwards; }
 .s-splash b { font: 300 30px/1.4 var(--g-font); background: var(--s-word); -webkit-background-clip: text; background-clip: text; color: transparent; animation: s-up .8s var(--g-ease) 1.05s both; }
 .s-skip .s-splash { animation: s-gone .28s ease both; }
@@ -33,7 +35,7 @@
 @keyframes s-up { from { opacity: 0; transform: translateY(12px); } }
 @keyframes s-fade { from { opacity: 0; } }
 /* «reduce motion»: the leaf and the name stand still for a moment, nothing is drawn and nothing grows */
-@media (prefers-reduced-motion: reduce) { .s-splash { animation: s-gone .3s linear 1.2s both !important; } .s-splash :is(i, b) { animation: none !important; } .s-splash path { display: none; } }
+@media (prefers-reduced-motion: reduce) { .s-splash { animation: s-gone .3s linear 1.2s both !important; } .s-splash :is(i, b), .s-splash-leaf::before { animation: none !important; } .s-splash path { display: none; } }
 
 /* a view opens: it fades in over the silk and its parts settle, one a little after the other. The class stands on what is new on the screen;
    what changes in place without being new gets the same from settle() in motion.js. A sheet over the page (.s-over, or a dialog) keeps its own */
