@@ -137,6 +137,8 @@ html[data-theme][data-theme] {
   .hs-tabs button { min-height: 54px; font-size: 11.5px; } .hs-tab-n { background: var(--s-press) !important; color: var(--s-press-ink) !important; }
   :is(.hs-bal, .hs-sum dl div, .hs-empty, .hs-st-th, .hs-side-me) { background: var(--g-surface-2) !important; box-shadow: inset 0 0 0 1px var(--g-border) !important; border-color: transparent !important; border-radius: var(--g-r-md) !important; color: var(--g-text) !important; }
   .hs-hello { color: var(--g-text-2) !important; }
+  /* --cream is the page's own colour in this look: these kept it as their ink and could not be read */
+  :is(.hs-app, .hs-sum dd, .pn, .nb-title) { color: var(--g-text) !important; } .hs-sum :is(dt, dd small), .nb-foot { color: var(--g-text-2-strong) !important; }
   /* the state of a balance: a quiet pill, tinted by its own colour (it was a turned rubber stamp) */
   .hs-stamp { rotate: none; padding: 3px 12px; font-weight: 500; box-shadow: none !important; background: color-mix(in srgb, currentColor 14%, transparent); }
   :is(.hs-quick a, .hs-quick button) { background: var(--s-pane) !important; border: 1px solid transparent !important; box-shadow: var(--s-edge) !important; color: var(--g-text) !important; border-radius: var(--g-r-md) !important; font-weight: 500; }
