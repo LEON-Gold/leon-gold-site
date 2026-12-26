@@ -3,6 +3,7 @@
 // letters must stay joined), and four thin gold dashes on the page's edge fill as the page is read, a quarter each.
 // Reduced motion: the titles stand still and the dashes still fill.
 import { useEffect, useRef } from "react";
+import { GLIDES } from "@/lib/glide";
 
 export default function Titles() {
   const bar = useRef<HTMLDivElement>(null);
@@ -27,7 +28,8 @@ export default function Titles() {
       }
       const io = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) { e.target.classList.add("tw-in"); io.unobserve(e.target); } }), { rootMargin: "0px 0px -12% 0px" });
       heads.forEach((h) => io.observe(h));
-      off.push(() => io.disconnect());
+      const all = () => heads.forEach((h) => h.classList.add("tw-in")); document.addEventListener(GLIDES, all);
+      off.push(() => { io.disconnect(); document.removeEventListener(GLIDES, all); });
     }
     const b = bar.current!;
     let raf = 0;

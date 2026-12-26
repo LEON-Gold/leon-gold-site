@@ -9,7 +9,7 @@
 // GSAP, ScrollTrigger and Lenis are fetched only once the hydrated page leaves the phone idle,
 // so their parsing does not block the first paint; until then html.mo-wait (site.css) holds the intro's parts hidden.
 import { useEffect } from "react";
-import { glides } from "@/lib/glide";
+import { GLIDES, glides } from "@/lib/glide";
 import "lenis/dist/lenis.css";
 
 export default function Motion() {
@@ -86,14 +86,17 @@ function start(gsap: G, ScrollTrigger: ST, Lenis: L, carries: (f: ((el: Element,
 
     // what is on the screen already (the page was opened at #order, or the visitor was quicker than this script) stays as it is: it would
     // vanish and come a second time. Only what is still to come rises
+    const rise: ReturnType<G["from"]>[] = [];
     const seen = (el: Element) => el.getBoundingClientRect().top < innerHeight * 0.85;
     document.querySelectorAll<HTMLElement>("[data-rise]").forEach((sec) => {
       if (seen(sec)) return;
       const parts = sec.matches("ul, ol") ? sec.children : sec.querySelectorAll(":scope > *");
-      gsap.from(parts, { y: 36, opacity: 0, duration: 1.1, ease: "power3.out", stagger: 0.09, scrollTrigger: { trigger: sec, start: "top 85%", once: true } });
+      rise.push(gsap.from(parts, { y: 36, opacity: 0, duration: 1.1, ease: "power3.out", stagger: 0.09, scrollTrigger: { trigger: sec, start: "top 85%", once: true } }));
     });
     const pp = document.querySelector(".pp");
-    if (pp && !seen(pp)) gsap.from(".plaque, .calc, .pp-board", { y: 40, opacity: 0, duration: 1.1, ease: "power3.out", stagger: 0.1, scrollTrigger: { trigger: ".pp", start: "top 85%", once: true } });
+    if (pp && !seen(pp)) rise.push(gsap.from(".plaque, .calc, .pp-board", { y: 40, opacity: 0, duration: 1.1, ease: "power3.out", stagger: 0.1, scrollTrigger: { trigger: ".pp", start: "top 85%", once: true } }));
+    const all = () => rise.splice(0).forEach((a) => { a.scrollTrigger?.kill(); a.progress(1); });
+    document.addEventListener(GLIDES, all);
 
     document.querySelectorAll<HTMLElement>(".order-rose, .foot-rose").forEach((r) => {
       gsap.fromTo(r, { y: -60 }, { y: 60, ease: "none", scrollTrigger: { trigger: r.parentElement, start: "top bottom", end: "bottom top", scrub: 1 } });
@@ -102,7 +105,7 @@ function start(gsap: G, ScrollTrigger: ST, Lenis: L, carries: (f: ((el: Element,
     const refresh = () => ScrollTrigger.refresh();
     addEventListener("load", refresh);
     document.fonts?.ready.then(refresh);
-    return () => { removeEventListener("load", refresh); carries(null); if (lenis) { gsap.ticker.remove(tick); lenis.destroy(); } };
+    return () => { removeEventListener("load", refresh); document.removeEventListener(GLIDES, all); carries(null); if (lenis) { gsap.ticker.remove(tick); lenis.destroy(); } };
   });
 
   // plaques and exhibit frames tip toward a mouse pointer

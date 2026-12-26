@@ -5,7 +5,6 @@
 //  s-wait    from another page of the site: the old page is held until this one has something to show, then this one comes in, once
 //            (owner, 2026-12-26: «انگار ۲ دور اجرا میشه»). A part that is not there yet says so: data-wait in its markup (Loader, or a page that
 //            must first read its address); data-wait="key" waits only when the page before left that key in sessionStorage. Never over 900 ms.
-//  s-moves   while one page turns into the next
 //  s-land    the page stands at the part its address names (#order) from the first picture on, and stays there while data and photos above it
 //            arrive, until the visitor touches it; without this the top of the page showed first and then ran down
 // The looks of all this: design/silk/glass.css.
@@ -20,9 +19,9 @@ var off=function(){C.add("s-skip")};addEventListener("pointerdown",off,{once:tru
 
 var id="";try{id=decodeURIComponent(location.hash.slice(1))}catch(e){}
 var pin=!!id&&id!=="top"&&n!=="reload"&&!back;C.add("s-land");
-var shift=function(){var m=q("main"),t=m&&getComputedStyle(m).transform;return t&&t!=="none"?new DOMMatrix(t).f:0};
 var land=function(){var t=pin&&document.getElementById(id);if(!t)return;
-var y=t.getBoundingClientRect().top-shift()-(parseFloat(getComputedStyle(h).scrollPaddingTop)||0);if(Math.abs(y)>1)scrollTo({top:scrollY+y,behavior:"instant"})};
+var m=q("main"),y=t.getBoundingClientRect().top;if(m&&m!==t&&m.contains(t))y+=m.offsetTop-scrollY-m.getBoundingClientRect().top; // where it will stand when <main> has settled
+y-=(parseFloat(getComputedStyle(h).scrollPaddingTop)||0);if(Math.abs(y)>1)scrollTo({top:scrollY+y,behavior:"instant"})};
 var free=function(){pin=false;C.remove("s-land")};
 ["pointerdown","touchstart","wheel","keydown"].forEach(function(e){addEventListener(e,free,{once:true,capture:true,passive:true})});
 addEventListener("DOMContentLoaded",function(){land();if(pin&&self.ResizeObserver)new ResizeObserver(land).observe(document.body)});
@@ -41,5 +40,5 @@ var name=function(a,b,c){[["main",a],["header",b],[".s-dock",c]].forEach(functio
 addEventListener("pageswap",function(e){if(!e.viewTransition)return;name("s-old","s-oldbar","s-dock");
 var d=q(".s-dock");if(d&&d.getAnimations)d.getAnimations({subtree:true}).forEach(function(a){try{a.finish()}catch(x){}})});
 addEventListener("pagereveal",function(e){vt=e.viewTransition||null;var a=self.navigation&&navigation.activation;
-if(vt){C.add("s-moves");var end=function(){C.remove("s-moves")};vt.finished.then(end,end);C.toggle("s-back",a?a.navigationType==="traverse":seen||back);C.add("s-inside")}
+if(vt){C.toggle("s-back",a?a.navigationType==="traverse":seen||back);C.add("s-inside")}
 if(seen){name("","","");if(vt)come()}seen=true})})();`;

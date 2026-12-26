@@ -30,13 +30,16 @@ function ride(el: Element, id: string) {
   requestAnimationFrame(step);
 }
 
+/** said on the document when a glide begins: parts that would rise only when they are reached stand at once, or the page would run past empty places and land on an empty card */
+export const GLIDES = "leon-glides";
+
 /** watches the taps on links to parts of this page. carry: moves the page in place of ride() (Lenis, where a wheel moves the page). Returns a function that stops it. */
 export function glides(carry: () => ((el: Element, id: string) => void) | null) {
   const tap = (e: MouseEvent) => {
     if (e.defaultPrevented || e.button || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
     const id = (e.target as Element).closest?.("a[href^='#']")?.getAttribute("href")!.slice(1), el = id ? document.getElementById(id) : null; if (!id || !el) return;
     if (matchMedia("(prefers-reduced-motion: reduce)").matches) return; // the browser goes straight there
-    e.preventDefault(); (carry() || ride)(el, id); if (location.hash !== "#" + id) history.pushState(null, "", "#" + id);
+    document.dispatchEvent(new Event(GLIDES)); e.preventDefault(); (carry() || ride)(el, id); if (location.hash !== "#" + id) history.pushState(null, "", "#" + id);
     // photos and data that arrive on the way move the goal: put it right once the page stands
     stands(taken => { if (!taken && id !== "top" && Math.abs(away(el)) > 2) el.scrollIntoView({ block: "start" }); });
   };

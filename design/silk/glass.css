@@ -56,12 +56,13 @@
 ::view-transition-group(*) { animation: none; }
 ::view-transition-old(*), ::view-transition-new(*) { mix-blend-mode: normal; }
 ::view-transition-old(root) { animation: none; }
-::view-transition-new(root) { animation: s-fade .42s cubic-bezier(.35, 0, .25, 1) .06s both; }
-::view-transition-old(s-old), ::view-transition-old(s-oldbar) { animation: s-out .18s ease both; }
+::view-transition-new(root) { animation: s-fade .42s cubic-bezier(.35, 0, .25, 1) both; }
+::view-transition-old(s-old), ::view-transition-old(s-oldbar) { animation: s-out .2s ease both; }
 ::view-transition-group(s-dock) { border-radius: 999px; }
-::view-transition-old(s-dock) { animation: s-out .1s .4s both; }
-/* a bar that blurs what is behind it loses its own words while the page is a picture: it does not blur for that half second */
-html.s-moves :is(header, nav, .s-pill, .s-dock) { -webkit-backdrop-filter: none !important; backdrop-filter: none !important; }
+::view-transition-old(s-dock) { animation: s-out .1s .34s both; }
+/* the browser gives the picture of an old bar that bar's blur: it would blur the words of the new bar beneath it */
+::view-transition-group(s-oldbar), ::view-transition-group(s-dock) { -webkit-backdrop-filter: none; backdrop-filter: none; }
+.s-inside .s-pill { animation-delay: 0s; }
 .s-wait::view-transition-old(root) { animation: s-stay 1.6s both; }
 .s-wait::view-transition-old(*) { animation: s-stay 1.6s both; }
 .s-wait::view-transition-new(root) { animation: none; opacity: 0; }
