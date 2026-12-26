@@ -37,9 +37,9 @@ C.add("s-still");var go=m.animate([{transform:"translateY("+(C.contains("s-back"
 if(!vt)m.animate([{opacity:0},{opacity:1}],{duration:420,easing:"cubic-bezier(.35, 0, .25, 1)"})};
 if(moved){var t0=0,turn=function(t){t0=t0||t;land();if(busy()&&t-t0<LONG)requestAnimationFrame(turn);else come()};requestAnimationFrame(turn)}
 
-var name=function(a,b,c){[["main",a],["header",b],[".s-dock",c]].forEach(function(x){var e=q(x[0]);if(e)e.style.viewTransitionName=x[1]})};
-addEventListener("pageswap",function(e){if(!e.viewTransition)return;name("s-old","s-oldbar","s-dock");
+var name=function(x){var e=q(".s-dock");if(e)e.style.viewTransitionName=x};
+addEventListener("pageswap",function(e){if(!e.viewTransition)return;name("s-dock");
 var d=q(".s-dock");if(d&&d.getAnimations)d.getAnimations({subtree:true}).forEach(function(a){try{a.finish()}catch(x){}})});
 addEventListener("pagereveal",function(e){vt=e.viewTransition||null;var a=self.navigation&&navigation.activation;
 if(vt){C.toggle("s-back",a?a.navigationType==="traverse":seen||back);C.add("s-inside")}
-if(seen){name("","","");if(vt)come()}seen=true})})();`;
+if(seen){name("");if(vt)come()}seen=true})})();`;

@@ -50,22 +50,21 @@
 
 /* from one page of the site to another, in one movement (lib/open.ts runs it): the silk stands still, what was read leaves at once, what comes
    fades in and settles from below (from above after «back»), and the capsule menu stays in front. The old page is held (html.s-wait) until the
-   new one has something to show, so an empty page never comes in between. Only the old page's parts have names (s-old, s-oldbar, s-dock, given
-   when it leaves); the new one is one picture, so its parts may still be exchanged while it waits */
+   new one has something to show, so an empty page never comes in between. Each page is one picture of what is on the screen, over the same silk;
+   only the old menu is a picture of its own (s-dock, named when it leaves). The old <main> must not be: Safari then takes a picture of its whole
+   length, and of a long page it gets none, which showed as a second of empty silk */
 @view-transition { navigation: auto; }
-::view-transition { background: var(--s-shade), var(--s-stage-far) center / cover, var(--g-bg); } /* silk, not black, should a busy phone have no picture of the old page */
+::view-transition { background: var(--s-shade), var(--s-stage-far) center / cover, var(--g-bg); } /* the silk between the two pages; and silk, not black, should a busy phone have no picture of the old one */
 ::view-transition-group(*) { animation: none; }
 ::view-transition-old(*), ::view-transition-new(*) { mix-blend-mode: normal; }
-::view-transition-old(root) { animation: none; }
+::view-transition-old(root) { animation: s-out .22s ease both; }
 ::view-transition-new(root) { animation: s-fade .42s cubic-bezier(.35, 0, .25, 1) both; }
-::view-transition-old(s-old), ::view-transition-old(s-oldbar) { animation: s-out .2s ease both; }
 ::view-transition-group(s-dock) { border-radius: 999px; }
 ::view-transition-old(s-dock) { animation: s-out .1s .34s both; }
-/* the browser gives the picture of an old bar that bar's blur: it would blur the words of the new bar beneath it */
-::view-transition-group(s-oldbar), ::view-transition-group(s-dock) { -webkit-backdrop-filter: none; backdrop-filter: none; }
+/* the browser gives the picture of the old menu that menu's blur: it would blur the words of the new menu beneath it */
+::view-transition-group(s-dock) { -webkit-backdrop-filter: none; backdrop-filter: none; }
 .s-inside .s-pill { animation-delay: 0s; }
-.s-wait::view-transition-old(root) { animation: s-stay 1.6s both; }
-.s-wait::view-transition-old(*) { animation: s-stay 1.6s both; }
+.s-wait::view-transition-old(root), .s-wait::view-transition-old(s-dock) { animation: s-stay 1.6s both; }
 .s-wait::view-transition-new(root) { animation: none; opacity: 0; }
 /* the same wait in a browser that cannot dissolve pages by itself (iPhone before iOS 18.2); should no script answer, the page shows itself */
 .s-wait main { animation: s-late 1.6s both; }
