@@ -10,6 +10,18 @@ html:root .kids.kids {
   --leaf: linear-gradient(100deg, #b9735e 0%, #f1d0c3 34%, #d59b88 52%, #f6e1d8 66%, #b9735e 100%);
   --lift: 0 1px 0 rgba(255,255,255,.9) inset, 0 14px 30px -22px rgba(168,100,79,.55);
   --k-pink: #fbdde3; --k-sky: #d9eef5; --k-mint: #dbf1e4; --k-lilac: #e7e0f5; --k-butter: #fbeecb;
+  /* the shared glass (design/silk) in the kids' colours: light panes, rose-gold press, blush lens; in both themes */
+  --g-text: #4a2f2a; --g-text-2: #7a5f58; --g-text-2-strong: #6a4f48; --g-border: rgb(201 139 120 / .32); --g-champagne: #99523f; --g-sage: #a8644f;
+  --g-primary: #99523f; --g-primary-hover: #7f4232; --g-primary-soft: rgb(201 139 120 / .16); --g-on-primary: #fffdfb;
+  --g-bg: #fbf3ec; --g-surface: #fffdfb; --g-surface-2: rgb(255 253 251 / .62); --g-field: rgb(255 253 251 / .85);
+  --g-shadow: 0 24px 44px -32px rgb(168 100 79 / .55); --g-shadow-lg: 0 30px 64px -30px rgb(168 100 79 / .55);
+  --s-pane: linear-gradient(168deg, rgb(255 255 255 / .82), rgb(255 250 247 / .56) 40%, rgb(251 226 220 / .52)), rgb(255 253 251 / .34);
+  --s-solid: linear-gradient(168deg, #fffefd, #fdf1ec); --s-bar: rgb(253 246 241 / .82); --s-veil: rgb(74 47 42 / .36); --s-under: rgb(251 243 236 / .75);
+  --s-edge: inset 0 1px 0 #fff, inset 0 -1px 0 rgb(201 139 120 / .45), inset 0 0 0 1px rgb(201 139 120 / .20), 0 24px 44px -32px rgb(168 100 79 / .55);
+  --s-press: linear-gradient(180deg, #fbe3da, #e5b2a0 58%, #cd907b); --s-press-ink: #4a2219; --s-press-shadow: inset 0 1px 0 rgb(255 255 255 / .8), 0 14px 26px -16px rgb(168 100 79 / .8);
+  --s-word: linear-gradient(100deg, #8f5140, #b9735e 38%, #8a4737 66%, #a8644f);
+  --s-lens: linear-gradient(180deg, rgb(255 255 255 / .95), rgb(255 255 255 / .42) 42%, rgb(251 221 227 / .65) 66%, rgb(240 170 184 / .55)); --s-lens-ink: #4a2f2a;
+  --s-lens-edge: inset 0 1.5px 1px -.5px #fff, inset 0 0 0 1px rgb(201 139 120 / .28), inset 0 -12px 16px -10px rgb(236 150 168 / .40), 0 10px 20px -12px rgb(168 100 79 / .55);
   color: var(--ink);
 }
 
@@ -56,9 +68,9 @@ html:root .kd-in-place { position: relative; padding: 16px 12px 18px; border-rad
 .kd-banner small { font-size: 12.5px; color: #866c65; }
 
 /* ---------- the showcase's parts, in the kids look ---------- */
-html:root:root .kids section:not(.kd-card), html:root:root .kids .hs-sec { padding: 0; }
+html:root:root .kids section:not(.kd-card, .paper), html:root:root .kids .hs-sec { padding: 0; }
 html:root:root .kids .hs-vstock, html:root:root .kids .hs-vsold { white-space: nowrap; }
-html:root:root .kids :is(.paper, .door-card, .card) { background: #fffdfb !important; border-color: #f3dcd2; }
+html:root:root .kids :is(.paper, .door-card, .card) { background: var(--s-pane) !important; border-color: transparent; }
 html:root:root .kids :is(.paper, .card) :is(h1, h2, h3, .hs-h), html:root:root .kids .hs-box-head .hs-h { color: #99523f; text-shadow: none; }
 html:root:root .kids :is(input, select, textarea):not([type=checkbox]):not([type=radio]) { background-color: #fffdfb !important; color: #6d3a30; border-color: #e7c2b5 !important; }
 html:root:root .kids :is(input, select, textarea):focus { box-shadow: 0 0 0 3px rgba(201,139,120,.28) !important; border-color: #c98b78 !important; }
@@ -70,7 +82,7 @@ html:root:root .kids .hs-h { color: #99523f; background: none; -webkit-text-fill
 html:root:root .kids .hs-box-head p, html:root:root .kids .hs-empty { color: var(--muted); }
 html:root:root .kids .hs-empty { background: rgba(255,253,251,.7); border-color: #ecc9bc; }
 html:root:root .kids .hs-link, html:root .kids.kids a { color: #99523f; text-decoration-color: rgba(153,82,63,.4); }
-html:root:root .kids .paper { background: #fffdfb; box-shadow: var(--lift); border-radius: 22px; }
+html:root:root .kids .paper { box-shadow: var(--s-edge); border-radius: 22px; }
 html:root:root .kids .paper::before, html:root:root .kids .paper::after { border-color: rgba(201,139,120,.3); }
 /* category pills: a pastel medallion each, the chosen one in blush */
 html:root:root .kids .vg-card { background: #fffdfb; border-color: #f0d6cb; color: var(--ink); box-shadow: 0 10px 22px -18px rgba(168,100,79,.6); }
@@ -101,6 +113,7 @@ html:root:root .kids .hs-vsold { background: rgba(109,58,48,.82); color: #fff; }
 html:root:root .kids .btn-gold { background: linear-gradient(100deg, #c98b78, #eec3b4 45%, #d59b88 70%, #c98b78); color: #4a2219; border-color: #e7b7a6; box-shadow: 0 12px 26px -14px rgba(168,100,79,.8); }
 html:root:root .kids .btn-line, html:root:root .kids .btn-ink { background: #fffdfb; color: #8a4737; border-color: #e3b5a6; }
 /* a piece's own page */
+html:root:root .kids :is(.hs-prod-boxes, .hs-prod-facts) > div { background: rgb(201 139 120 / .10); border-color: rgb(201 139 120 / .28); }
 html:root:root .kids .hs-prod-h h1 { background: none; -webkit-text-fill-color: currentColor; color: #99523f; }
 html:root:root .kids .hs-prod-k, html:root:root .kids .hs-prod-pk, html:root:root .kids .hs-prod-fine, html:root:root .kids .hs-prod-desc { color: var(--muted); }
 html:root:root .kids .hs-prod-pv, html:root:root .kids .hs-prod-price b, html:root:root .kids .hs-prod-spec b { color: #5c342b; }
