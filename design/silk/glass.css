@@ -53,6 +53,7 @@
    new one has something to show, so an empty page never comes in between. Only the old page's parts have names (s-old, s-oldbar, s-dock, given
    when it leaves); the new one is one picture, so its parts may still be exchanged while it waits */
 @view-transition { navigation: auto; }
+::view-transition { background: var(--s-shade), var(--s-stage-far) center / cover, var(--g-bg); } /* silk, not black, should a busy phone have no picture of the old page */
 ::view-transition-group(*) { animation: none; }
 ::view-transition-old(*), ::view-transition-new(*) { mix-blend-mode: normal; }
 ::view-transition-old(root) { animation: none; }
