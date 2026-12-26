@@ -5,6 +5,7 @@
 //  s-wait    from another page of the site: the old page is held until this one has something to show, then this one comes in, once
 //            (owner, 2026-12-26: «انگار ۲ دور اجرا میشه»). A part that is not there yet says so: data-wait in its markup (Loader, or a page that
 //            must first read its address); data-wait="key" waits only when the page before left that key in sessionStorage. Never over 900 ms.
+//  s-moves   while one page turns into the next
 //  s-land    the page stands at the part its address names (#order) from the first picture on, and stays there while data and photos above it
 //            arrive, until the visitor touches it; without this the top of the page showed first and then ran down
 // The looks of all this: design/silk/glass.css.
@@ -31,7 +32,7 @@ var busy=function(){if(document.readyState==="loading")return true;
 return [].some.call(document.querySelectorAll("[data-wait]"),function(e){var k=e.getAttribute("data-wait"),r=e.getBoundingClientRect();
 try{if(k&&!sessionStorage.getItem(k))return false}catch(x){return false}return r.top<innerHeight&&r.bottom>=0})};
 var come=function(){C.remove("s-wait");var m=q("main");if(!m||!m.animate||matchMedia("(prefers-reduced-motion: reduce)").matches)return;
-if(m.getAnimations)m.getAnimations({subtree:true}).forEach(function(a){if(/^(s-fade|s-settle|doorRise|doorFade)$/.test(a.animationName))a.finish()});
+if(m.getAnimations)m.getAnimations({subtree:true}).forEach(function(a){if(/^(s-fade|s-settle|s-glide|doorRise|doorFade)$/.test(a.animationName))a.finish()});
 m.animate([{transform:"translateY("+(C.contains("s-back")?-18:18)+"px)"},{transform:"none"}],{duration:620,easing:"cubic-bezier(.22, 1, .36, 1)"});
 if(!vt)m.animate([{opacity:0},{opacity:1}],{duration:420,easing:"cubic-bezier(.35, 0, .25, 1)"})};
 if(moved){var t0=0,turn=function(t){t0=t0||t;land();if(busy()&&t-t0<LONG)requestAnimationFrame(turn);else come()};requestAnimationFrame(turn)}
@@ -40,5 +41,5 @@ var name=function(a,b,c){[["main",a],["header",b],[".s-dock",c]].forEach(functio
 addEventListener("pageswap",function(e){if(!e.viewTransition)return;name("s-old","s-oldbar","s-dock");
 var d=q(".s-dock");if(d&&d.getAnimations)d.getAnimations({subtree:true}).forEach(function(a){try{a.finish()}catch(x){}})});
 addEventListener("pagereveal",function(e){vt=e.viewTransition||null;var a=self.navigation&&navigation.activation;
-if(vt){C.toggle("s-back",a?a.navigationType==="traverse":seen||back);C.add("s-inside")}
+if(vt){C.add("s-moves");var end=function(){C.remove("s-moves")};vt.finished.then(end,end);C.toggle("s-back",a?a.navigationType==="traverse":seen||back);C.add("s-inside")}
 if(seen){name("","","");if(vt)come()}seen=true})})();`;
