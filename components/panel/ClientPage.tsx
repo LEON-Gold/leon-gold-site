@@ -10,7 +10,7 @@ const DAY = 864e5;
 export default function ClientPage({ c, act }: { c?: Client; st: Store; act: Act }) {
   const [edit, setEdit] = useState(false);
   const [note, setNote] = useState("");
-  if (!c) return <div className="pn-page"><p className="pn-empty">این مشتری در دفتر پیدا نشد. <a href="#/clients">برگشت به مشتریان</a></p></div>;
+  if (!c) return <div className="pn-page s-open"><p className="pn-empty">این مشتری در دفتر پیدا نشد. <a href="#/clients">برگشت به مشتریان</a></p></div>;
   const { party, person } = c, id = party.id;
   const tel = phoneIntl(party.phone);
   const put = (p: Partial<Person>) => act.person(id, { ...person, ...p });
@@ -25,7 +25,7 @@ export default function ClientPage({ c, act }: { c?: Client; st: Store; act: Act
   const late = person.nextAt && dayNo(new Date(person.nextAt)) <= today();
 
   return (
-    <div className="pn-page">
+    <div className="pn-page s-open">
       <a className="pn-back" href="#/clients">→ مشتریان</a>
       <div className="pn-card pn-profile">
         <i className="corner c1" /><i className="corner c2" />

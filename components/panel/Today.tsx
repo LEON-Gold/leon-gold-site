@@ -29,7 +29,7 @@ export default function Today({ st, all }: { st: Store; all: Client[] }) {
   const calls = occasions.filter((o) => o.d <= 1).length + due.length + leads.length;
 
   return (
-    <div className="pn-page">
+    <div className="pn-page s-open">
       <div className="pn-hero">
         <p className="pn-date">{WEEK[new Date().getDay()]}، {fa(j.d)} {MONTHS[j.m - 1]} {fa(j.y).replace(/٬/g, "")}</p>
         <h1>{calls ? <>امروز <em className="leaf">{fa(calls)}</em> تماس منتظر توست</> : "امروز کسی منتظر تماس نیست"}</h1>

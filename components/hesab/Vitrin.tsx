@@ -8,6 +8,7 @@ import { openRules } from "./Extras";
 import Jewel from "@/components/Jewel";
 import { mediaOf, useThemeTick } from "@/lib/theme";
 import Loader from "@/components/Loader";
+import { useSettle } from "@/lib/useSettle";
 import { refreshPrice, usePrice } from "@/lib/price";
 import "./kids.css";
 import { faDigits, gram, latin, mediaUrl, orderItem, orderPrice, orderStatus, publicMedia, publicVitrin, SAMPLE_VITRIN, toman, vitrin, ApiError, VCATS_DEFAULT, VGROUPS_DEFAULT, type Showcase, type VCat, type VGroup, type VItem } from "@/lib/hesab";
@@ -161,6 +162,7 @@ export default function Vitrin({ demo, pub, openId, onlyMine, noMine, kids }: { 
   useEffect(() => { if (pub && !kids && kidsName && grp === kidsName) location.replace("../kids/" + (cat !== "all" ? "?c=" + encodeURIComponent(cat) : "")); }, [pub, kids, grp, kidsName]); // eslint-disable-line react-hooks/exhaustive-deps
   const [st, setSt] = useState("all");
   const [tag, setTag] = useState("all");
+  const grid = useSettle<HTMLUListElement>([cat, sub, st, tag].join("|"));
   const [more, setMore] = useState(false);
   const [r, setR] = useState({ wMin: "", wMax: "", aMin: "", aMax: "", aNear: "", pMin: "", pMax: "" });
   // search and price (owner, 2026-11-15): words match a piece's name, code, category and kinds of work; the price is
@@ -205,9 +207,9 @@ export default function Vitrin({ demo, pub, openId, onlyMine, noMine, kids }: { 
   if (open) { const P = <Product key={open.id} it={open} models={all.filter(x => famOf(x) === famOf(open))} onModel={setOpen} gp={feed?.gp || 0} demo={demo} pub={pub} onBack={() => show(null)} />; return isKids && !kids ? <div className="kids kd-in-place">{P}</div> : P; }
   return (
     <>
-    {!noMine && onlyMine && items && !mine.length && <section className="hs-sec hs-vit hs-mine"><div className="hs-box-head"><h2 className="hs-h">محصولات شما در لئون</h2><p>هنوز کاری از شما در ویترین لئون گلد نیست.</p></div></section>}
+    {!noMine && onlyMine && items && !mine.length && <section className="hs-sec hs-vit hs-mine s-open"><div className="hs-box-head"><h2 className="hs-h">محصولات شما در لئون</h2><p>هنوز کاری از شما در ویترین لئون گلد نیست.</p></div></section>}
     {!noMine && mine.length > 0 && (
-      <section className="hs-sec hs-vit hs-mine" aria-labelledby="hs-mine">
+      <section className="hs-sec hs-vit hs-mine s-open" aria-labelledby="hs-mine">
         <div className="hs-box-head">
           <h2 className="hs-h" id="hs-mine">محصولات شما در لئون</h2>
           <p>کارهایی که ساخته‌اید و در ویترین لئون گلد گذاشته شده؛ {faDigits(mine.length)} کار.</p>
@@ -226,14 +228,14 @@ export default function Vitrin({ demo, pub, openId, onlyMine, noMine, kids }: { 
         </ul>
       </section>
     )}
-    {!onlyMine && grp === "" && <section className="hs-sec hs-vit" aria-labelledby="hs-vit">
+    {!onlyMine && grp === "" && <section key="groups" className="hs-sec hs-vit s-open" aria-labelledby="hs-vit">
       <div className="hs-box-head">
         <h2 className="hs-h" id="hs-vit">ویترین لئون گلد</h2>
         <p>{err ? "ویترین باز نشد. اینترنت را بررسی کنید و دوباره سر بزنید." : "یک گروه را انتخاب کنید تا دسته‌ها و کارهایش را با قیمت همین ساعت ببینید."}</p>
       </div>
       <GroupGrid items={err ? null : items} groups={groups} pub={pub} onPick={goGrp} />
     </section>}
-    {!onlyMine && grp !== "" && <section className={"hs-sec hs-vit" + (isKids && !kids ? " kids kd-in-place" : "")} aria-labelledby="hs-vit">
+    {!onlyMine && grp !== "" && <section key={grp} className={"hs-sec hs-vit s-open" + (isKids && !kids ? " kids kd-in-place" : "")} aria-labelledby="hs-vit">
       <button type="button" className="hs-link vc-back" onClick={() => goGrp("")}>{kids ? "→ ویترین لئون گلد" : "→ همه‌ی گروه‌ها"}</button>
       {isKids && !kids && <KidsBanner />}
       <div className="hs-box-head">
@@ -266,7 +268,7 @@ export default function Vitrin({ demo, pub, openId, onlyMine, noMine, kids }: { 
           <button type="button" className={"hs-vmore-b" + (nMore ? " on" : "")} aria-expanded={more} onClick={() => setMore(!more)}>قیمت، وزن و اجرت{nMore ? ` (${faDigits(nMore)})` : ""}</button>
         </div>
         {more && (
-          <div className="hs-vmore paper">
+          <div className="hs-vmore paper s-open">
             <div className="hs-vrange"><span>قیمت (میلیون تومان)</span>
               <input value={r.pMin} onChange={setRv("pMin")} inputMode="decimal" placeholder="از" aria-label="قیمت از، میلیون تومان" />
               <input value={r.pMax} onChange={setRv("pMax")} inputMode="decimal" placeholder="تا" aria-label="قیمت تا، میلیون تومان" /></div>
@@ -290,7 +292,7 @@ export default function Vitrin({ demo, pub, openId, onlyMine, noMine, kids }: { 
         : !all.some(okG) ? <p className="hs-empty">فعلاً کاری در گروه «{grp}» نیست؛ به‌زودی می‌آید.{pub && <> اگر کار خاصی می‌خواهید، <a href="../#order">سفارش ساختش</a> را بدهید.</>}</p>
         : !shown.length ? <p className="hs-empty">با این انتخاب کاری نیست. <button type="button" className="hs-link" onClick={reset}>همه را نشان بده</button></p>
         : (
-          <ul className="hs-vgrid">
+          <ul className="hs-vgrid" ref={grid}>
             {tiles.map(it => (
               <li key={it.id}>
                 <Tile pub={pub && !demo} href={itemHref(it.id, isKids)} onOpen={() => show(it)}>
@@ -351,7 +353,7 @@ function Product({ it, models, onModel, gp, demo, pub, onBack, base = "../", kid
   const media = mediaOf(it).length ? mediaOf(it) : [];
   const short = (k: string) => k === "qty" ? "آماده‌ی تحویل" : k === "order" ? "قابل سفارش" : "ناموجود";
   return (
-    <article className="hs-prod" aria-label={it.name}>
+    <article className="hs-prod s-open" aria-label={it.name}>
       <button type="button" className="hs-link hs-prod-back" onClick={onBack}>{it.mine ? "→ محصولات من" : kids ? "→ لئون کیدز" : "→ ویترین"}</button>
       <div className="hs-prod-grid">
       <div className="hs-prod-media">

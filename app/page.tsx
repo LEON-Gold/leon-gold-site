@@ -14,7 +14,6 @@ import { fa } from "@/lib/fa";
 import AndroidApp from "@/components/AndroidApp";
 import HomeShop from "@/components/HomeShop";
 import Dock from "@/components/Dock";
-import Splash from "@/components/Splash";
 
 // the rosettes are files from public/gl/ (see lib/guilloche.ts): the hero's first one is put inline once loaded so it can engrave itself, the rest are images
 const Rosette = ({ className, draw }: { className: string; draw?: boolean }) => draw ? <InlineSvg className={className} src="/gl/rose-draw.svg" />
@@ -26,7 +25,6 @@ export default function Home() {
   return (
     <>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(STORE_LD).replace(/</g, "\\u003c") }} />
-      <Splash />
       <Header ledger={LEDGER} />
       <Motion />
       <Ruler />

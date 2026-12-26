@@ -5,6 +5,7 @@
 import { useState } from "react";
 import "./numbers.css";
 import { fa, toman, type Store } from "@/lib/crm";
+import { useSettle } from "@/lib/useSettle";
 import { XCAT, figures, period, series, type Figures, type Kind } from "@/lib/numbers";
 
 const KINDS: [Kind, string, string, number][] = [["d", "روز", "دیروز", 14], ["w", "هفته", "هفته‌ی قبل", 8], ["m", "ماه", "ماه قبل", 12], ["y", "سال", "سال قبل", 5]];
@@ -25,13 +26,14 @@ export default function Numbers({ st }: { st: Store }) {
   const prevWordNow = sofar < Q.e ? "همین مدت از " + prevWord : prevWord;
   const rows = series(st, k, n, off);
   const pick = (i: number) => setOff(off - (n - 1 - i));
+  const groups = useSettle<HTMLDivElement>(k + off);
   const empty = !F.inv && !F.cashIn && !F.cashOut && !F.goldIn && !F.goldOut && !F.expN;
   const anyGoldExp = rows.some((r) => r.f.expG > 0.0005);
   // retail invoices and shop expenses left the ledger (owner, 2026-12-26): shown only where older ones are there to count
   const retail = !!F.retailN || rows.some((r) => r.f.retailN), costs = !!F.expN || rows.some((r) => r.f.expN);
 
   return (
-    <div className="pn-page nb">
+    <div className="pn-page s-open nb">
       <div className="pn-head">
         <h1>اعداد</h1>
         <p>همه از «دفتر لئون»، فقط خواندنی. گرم و ریال جدا می‌مانند؛ هیچ گرمی به قیمت امروز ریالی نشده.</p>
@@ -50,7 +52,7 @@ export default function Numbers({ st }: { st: Store }) {
 
       {empty && <p className="pn-card nb-none">در این {word} سندی در دفتر ثبت نشده.</p>}
 
-      <div className="nb-groups">
+      <div className="nb-groups" ref={groups}>
         {retail && <div className="pn-card nb-group lead">
           <h2><i>◆</i>خرده‌فروشی <small>ریال، از مبلغ فاکتورها</small></h2>
           <div className="nb-hero">
@@ -194,7 +196,7 @@ function Chart({ title, unit, rows, series, fmt, signed, pick }: { title: string
         <ul className="nb-legend">{series.map((s) => <li key={s.name}><i style={{ background: s.color }} />{s.name}</li>)}</ul>
       )}
       {table ? (
-        <table className="nb-table">
+        <table className="nb-table s-open">
           <thead><tr><th>بازه</th>{series.map((s) => <th key={s.name}>{s.name}</th>)}</tr></thead>
           <tbody>{[...rows].reverse().map((r) => <tr key={r.p.label}><td>{r.p.label}</td>{series.map((s) => <td key={s.name}>{fmt(s.get(r.f))}</td>)}</tr>)}</tbody>
         </table>

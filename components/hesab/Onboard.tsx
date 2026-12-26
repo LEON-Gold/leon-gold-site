@@ -42,7 +42,7 @@ export function Onboard({ data, onDone }: { data: Me; onDone: (info?: Info) => v
     </Door>);
   return (
     <Door name="آیین‌نامه" latin="LEON GOLD · TERMS" fine="برای ورود به «حساب من»، یک بار این آیین‌نامه را بخوانید و بپذیرید.">
-      <div className="hs-terms">
+      <div className="hs-terms s-open">
         <h2 className="hs-terms-t">{rulesTitleFor(g)}</h2>
         <div className="hs-terms-box" tabIndex={0} aria-label="متن آیین‌نامه">
           {rulesFor(g).map(r => (
@@ -84,7 +84,7 @@ export function InfoForm({ a, info, demo, onSaved, onSkip }: { a: Account; info?
     finally { setBusy(false); }
   };
   return (
-    <form className="hs-form hs-info" onSubmit={send} noValidate>
+    <form className="hs-form hs-info s-open" onSubmit={send} noValidate>
       <div className="hs-info-grid">
         {FIELDS.map(f => (
           <label key={f.k} className={"hs-field" + (f.wide ? " wide" : "")}><span>{f.label}</span>

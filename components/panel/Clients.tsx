@@ -1,6 +1,7 @@
 "use client";
 // «مشتریان»: everyone the ledger has as a customer, searchable by name, phone or tag, with the few lists the counter needs.
 import { useState } from "react";
+import { useSettle } from "@/lib/useSettle";
 import { Client, ago, dayNo, daysUntil, fa, latin, today, toman } from "@/lib/crm";
 
 type Filter = "all" | "soon" | "quiet" | "top" | "new";
@@ -24,8 +25,10 @@ export default function Clients({ all }: { all: Client[] }) {
   else if (f === "new") list = list.filter((c) => !c.invoices.length);
   else list = [...list].sort((a, b) => (b.last || b.party.ts || "").localeCompare(a.last || a.party.ts || ""));
 
+  const rows = useSettle<HTMLDivElement>(f);
+
   return (
-    <div className="pn-page">
+    <div className="pn-page s-open">
       <div className="pn-head">
         <h1>مشتریان <span className="pn-count">{fa(all.length)}</span></h1>
         <p>از «دفتر لئون» می‌آیند. مشتری تازه را در دفتر ثبت کن تا این‌جا هم بیاید.</p>
@@ -39,7 +42,7 @@ export default function Clients({ all }: { all: Client[] }) {
           {FILTERS.map(([k, t]) => <button key={k} role="tab" aria-selected={f === k} onClick={() => setF(k)}>{t}</button>)}
         </div>
       </div>
-      <div className="pn-card pn-list">
+      <div className="pn-card pn-list" ref={rows}>
         {list.length ? (
           <ul className="pn-rows">
             {list.map((c) => {

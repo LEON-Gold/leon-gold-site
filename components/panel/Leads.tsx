@@ -3,6 +3,7 @@
 import { useState } from "react";
 import { Act } from "./Panel";
 import { WaIcon } from "./Today";
+import { useSettle } from "@/lib/useSettle";
 import { COLLECTION } from "@/lib/content";
 import { LEAD_STATUS, Lead, LeadStatus, SOURCES, Store, ago, fa, newId, toFa, waLink } from "@/lib/crm";
 
@@ -15,8 +16,11 @@ export default function Leads({ st, act }: { st: Store; act: Act }) {
   const n = (s: LeadStatus) => all.filter((l) => l.status === s).length;
   const blank = (): Lead => ({ id: newId("L"), name: "", phone: "", what: COLLECTION[0].name, note: "", source: SOURCES[1], status: "new", ts: new Date().toISOString() });
 
+  // a phone shows one lane at a time
+  const board = useSettle<HTMLDivElement>(tab);
+
   return (
-    <div className="pn-page">
+    <div className="pn-page s-open">
       <div className="pn-head pn-head-row">
         <div>
           <h1>سفارش‌ها</h1>
@@ -27,7 +31,7 @@ export default function Leads({ st, act }: { st: Store; act: Act }) {
       <div className="pn-chips pn-status" role="tablist">
         {ORDER.map((s) => <button key={s} role="tab" aria-selected={tab === s} onClick={() => setTab(s)}>{LEAD_STATUS[s]}<span>{fa(n(s))}</span></button>)}
       </div>
-      <div className="pn-board">
+      <div className="pn-board" ref={board}>
         {ORDER.map((s) => {
           const list = all.filter((l) => l.status === s);
           return (
@@ -71,7 +75,7 @@ function LeadSheet({ l, isNew, act, close, st }: { l: Lead; isNew: boolean; act:
     setBusy(false);
   };
   return (
-    <div className="pn-sheet-bg" onClick={(e) => e.target === e.currentTarget && close()}>
+    <div className="pn-sheet-bg s-over" onClick={(e) => e.target === e.currentTarget && close()}>
       <form className="pn-sheet" onSubmit={submit} role="dialog" aria-modal="true" aria-label={isNew ? "سفارش تازه" : "سفارش"} noValidate
         onKeyDown={(e) => e.key === "Escape" && close()}>
         <h2>{isNew ? "سفارش تازه" : v.name}</h2>

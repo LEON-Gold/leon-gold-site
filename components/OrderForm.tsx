@@ -38,7 +38,7 @@ export default function OrderForm() {
   const viaTelegram = () => { window.open(SHOP.telegram, "_blank", "noopener"); navigator.clipboard?.writeText(text()).catch(() => {}); };
 
   if (sent) return (
-    <div className="order-form order-done" role="status">
+    <div className="order-form order-done s-open" role="status">
       <p className="order-ok">سفارشت ثبت شد و به لئون گلد رسید؛ در ساعت کاری تماس می‌گیریم.</p>
       <button className="btn btn-line" type="button" onClick={() => { setSent(false); setNote(""); }}>سفارش دیگر</button>
     </div>

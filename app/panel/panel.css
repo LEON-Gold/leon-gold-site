@@ -36,8 +36,7 @@
 
 /* ---------- page frame ---------- */
 .pn-main { max-width: 1180px; margin: 0 auto; padding: 0 var(--pad); }
-.pn-page { padding: 28px 0 24px; display: grid; gap: 16px; animation: pnIn .32s var(--ease) backwards; } /* backwards: no transform left behind to trap the fixed sheet */
-@keyframes pnIn { from { opacity: 0; transform: translateY(6px); } }
+.pn-page { padding: 28px 0 24px; display: grid; gap: 16px; } /* it opens with .s-open (design/silk/glass.css), which leaves no transform behind to trap the fixed sheet */
 .pn-loading, .pn-boot { display: grid; place-items: center; padding: 120px 0; color: var(--muted); }
 .pn-card { position: relative; background: linear-gradient(180deg, var(--paper), var(--paper)); border-radius: 16px;
   box-shadow: 0 1px 2px rgba(7,20,14,.06), 0 14px 30px -22px rgba(7,20,14,.45), inset 0 0 0 1px rgba(201,162,76,.24); }

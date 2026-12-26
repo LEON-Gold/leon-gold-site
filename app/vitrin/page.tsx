@@ -1,5 +1,4 @@
 import Door from "@/components/Door";
-import Splash from "@/components/Splash";
 import Vitrin from "@/components/hesab/Vitrin";
 import "../hesab/hesab.css";
 
@@ -13,11 +12,8 @@ export const metadata = {
 
 export default function Page() {
   return (
-    <>
-      <Splash />
-      <Door shop wide name="ویترین" latin="LEON GOLD · SHOWCASE" fine="قیمت‌ها تقریبی است و با نرخ لحظه‌ی خرید قطعی می‌شود.">
-        <Vitrin pub />
-      </Door>
-    </>
+    <Door shop wide name="ویترین" latin="LEON GOLD · SHOWCASE" fine="قیمت‌ها تقریبی است و با نرخ لحظه‌ی خرید قطعی می‌شود.">
+      <Vitrin pub />
+    </Door>
   );
 }

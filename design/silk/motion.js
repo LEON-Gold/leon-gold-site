@@ -17,3 +17,10 @@ export function lens(nav, sel = '[aria-current="page"]') {
   const o = new MutationObserver(move); o.observe(nav, { subtree: true, childList: true, attributes: true, attributeFilter: ["aria-current", "class"] });
   return () => o.disconnect();
 }
+
+/** something on the page changes in place (another category, another month): the new content fades in and settles. The same movement as .s-open. */
+export function settle(el) {
+  if (!el || calm()) return;
+  el.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 400, easing: "cubic-bezier(.35, 0, .25, 1)" });
+  el.animate([{ transform: "translateY(14px)" }, { transform: "none" }], { duration: 560, easing: "cubic-bezier(.22, 1, .36, 1)" });
+}

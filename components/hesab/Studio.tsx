@@ -79,7 +79,7 @@ export default function Studio({ demo }: { demo?: boolean }) {
   };
 
   if (d) return (
-    <section className="hs-sec hs-studio" aria-labelledby="hs-st-h">
+    <section key="form" className="hs-sec hs-studio s-open" aria-labelledby="hs-st-h">
       <button type="button" className="hs-link hs-prod-back" onClick={() => setD(null)}>→ محصولات من</button>
       <h1 className="hs-h" id="hs-st-h">{d.id ? "ویرایش کار" : "کار تازه برای ویترین لئون"}</h1>
       <p className="hs-prof-fine">بعد از ذخیره، لئون آن را بررسی و قیمت‌گذاری می‌کند؛ تا آن موقع کسی آن را نمی‌بیند.</p>
@@ -132,7 +132,7 @@ export default function Studio({ demo }: { demo?: boolean }) {
     </section>
   );
   return (
-    <section className="hs-sec hs-studio" aria-labelledby="hs-st-h">
+    <section key="list" className="hs-sec hs-studio s-open" aria-labelledby="hs-st-h">
       <div className="hs-box-head"><h2 className="hs-h" id="hs-st-h">محصولات من در لئون</h2><p>فقط کارهای خودتان را می‌بینید. کار تازه بفرستید یا کارهای قبلی را ویرایش کنید؛ لئون بررسی و قیمت‌گذاری می‌کند.</p></div>
       <button type="button" className="btn btn-gold hs-wide" onClick={() => open()}>+ کار تازه برای ویترین</button>
       {done && <p className="hs-sent hs-st-done" role="status">{done}</p>}

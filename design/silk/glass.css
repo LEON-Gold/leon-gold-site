@@ -16,7 +16,7 @@
 @media (min-width: 900px) { .s-dock { display: none; } }
 
 /* the opening screen: a line of gold draws the leaf, it grows from its foot, the name appears. Only CSS: it leaves by itself even
-   without a script (motion.js, splash, takes it away sooner at a touch and keeps it off the pages opened from inside the site) */
+   without a script. Every page has it, at the first visit and at every reload; a page opened from inside the site has not (html.s-inside) */
 .s-splash { position: fixed; inset: 0; z-index: 999; display: grid; place-content: center; justify-items: center; gap: 24px; --h: clamp(260px, 44vh, 420px); background: var(--g-bg) var(--s-stage) center / cover; animation: s-gone .55s ease 2.15s both; user-select: none; -webkit-user-select: none; }
 .s-splash::before { content: ""; position: absolute; inset: 0; background: var(--s-shade); }
 .s-splash > * { position: relative; }
@@ -32,16 +32,30 @@
 @keyframes s-grow { from { clip-path: inset(100% -20% 0 -20%); } to { clip-path: inset(-10% -20% -20% -20%); } }
 @keyframes s-up { from { opacity: 0; transform: translateY(12px); } }
 @keyframes s-fade { from { opacity: 0; } }
-@media (prefers-reduced-motion: reduce) { .s-splash { display: none; } }
+/* «reduce motion»: the leaf and the name stand still for a moment, nothing is drawn and nothing grows */
+@media (prefers-reduced-motion: reduce) { .s-splash { animation: s-gone .3s linear 1.2s both !important; } .s-splash :is(i, b) { animation: none !important; } .s-splash path { display: none; } }
 
-/* one page dissolves into the next: the old one stays whole until the new one has covered it; bars and menus stand still in front */
+/* a view opens: it fades in over the silk and its parts settle, one a little after the other. The class stands on what is new on the screen;
+   what changes in place without being new gets the same from settle() in motion.js. A sheet over the page (.s-over, or a dialog) keeps its own */
+@keyframes s-settle { from { transform: translateY(18px); } }
+@keyframes s-settle-down { from { transform: translateY(-18px); } }
+.s-open { animation: s-fade .4s cubic-bezier(.35, 0, .25, 1) backwards; }
+.s-open > :not([role="dialog"], .s-over) { animation: s-settle .62s cubic-bezier(.22, 1, .36, 1) var(--s-late, 0ms) backwards; }
+.s-open > :first-child { --s-late: 0ms; } .s-open > :nth-child(2) { --s-late: 45ms; } .s-open > :nth-child(3) { --s-late: 90ms; } .s-open > :nth-child(n+4) { --s-late: 135ms; }
+
+/* one page dissolves into the next: the old one stays whole until the new one has covered it, and the new one settles from below (from above
+   after «back»); bars and menus stand still in front */
 @view-transition { navigation: auto; }
 ::view-transition-old(root) { animation: none; mix-blend-mode: normal; }
-::view-transition-new(root) { animation: s-fade .42s cubic-bezier(.35, 0, .25, 1) both; mix-blend-mode: normal; }
+::view-transition-new(root) { animation: s-fade .42s cubic-bezier(.35, 0, .25, 1) both, s-settle .62s cubic-bezier(.22, 1, .36, 1) both; mix-blend-mode: normal; }
+.s-back::view-transition-new(root) { animation-name: s-fade, s-settle-down; }
+/* a browser that cannot do that by itself (iPhone before iOS 18.2): the new page fades in and settles alone (html.s-enter, lib/open.ts) */
+.s-enter main { animation: s-fade .42s cubic-bezier(.35, 0, .25, 1) backwards, s-settle .62s cubic-bezier(.22, 1, .36, 1) backwards; }
+.s-enter.s-back main { animation-name: s-fade, s-settle-down; }
 ::view-transition-group(s-dock) { animation: none; border-radius: 999px; }
 ::view-transition-old(s-dock) { display: none; }
 ::view-transition-new(s-dock) { animation: none; }
-@media (prefers-reduced-motion: reduce) { ::view-transition-new(root) { animation-duration: .12s; } }
+@media (prefers-reduced-motion: reduce) { ::view-transition-new(root) { animation: s-fade .12s both !important; } .s-open, .s-open > *, .s-enter main { animation: none !important; } }
 
 /* the leaf of gold with a passing light, the dust around it, and the small pills of glass beside it */
 .s-leaf { display: grid; grid-template-rows: minmax(0, 1fr); place-items: center; }

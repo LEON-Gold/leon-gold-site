@@ -16,6 +16,7 @@ import Studio from "./Studio";
 import { ICONS, Reminders } from "./Home";
 import Loader from "@/components/Loader";
 import MORPH from "@/lib/morph";
+import { useSettle } from "@/lib/useSettle";
 import ThemeToggle from "@/components/ThemeToggle";
 import { HomeHint, InvoiceSheet, MyReceipts, PriceCard, Quick, Rules, Summary, dueText, openRules } from "./Extras";
 import { EntryIcon, JewelBox, Journey, MemberCard, PayCard, Seal, TabBar, type Tab } from "./Home";
@@ -114,9 +115,9 @@ export default function Hesab() {
   return (
     <>{hint}<Door name="حساب من" latin="LEON GOLD · MY ACCOUNT" fine="فقط حساب خودتان را می‌بینید و در این صفحه چیزی تغییر نمی‌کند.">
         {phase === "boot" ? <Loader label="در حال باز کردن «حساب من»" />
-          : <AuthSwap start={ref ? "up" : "in"} onSwap={() => setErr("")} render={(m, go) => m === "up"
+          : <div className="s-open"><AuthSwap start={ref ? "up" : "in"} onSwap={() => setErr("")} render={(m, go) => m === "up"
               ? <SignUp ref0={ref} onBack={() => go("in")} onIn={load} />
-              : <SignIn err={err} setErr={setErr} onIn={load} onUp={() => go("up")} />} />}
+              : <SignIn err={err} setErr={setErr} onIn={load} onUp={() => go("up")} />} /></div>}
     </Door><Dock here="hesab" root="../" /></>
   );
 }
@@ -226,7 +227,7 @@ function SignUp({ ref0 = "", onBack, onIn }: { ref0?: string; onBack: () => void
 // ---------------- signed in ----------------
 
 function Panel({ data, onOut, onReload }: { data: Me; onOut: () => void; onReload?: () => void }) {
-  const [ai, setAi] = useState(0);
+  const [ai, setAi] = useState(0), main = useSettle<HTMLElement>("" + ai);
   // a tapped notification opens on its section (?t=orders), then the address is cleaned
   const [tab, setTabS] = useState<Tab>(() => { const t = typeof location === "undefined" ? "" : new URLSearchParams(location.search).get("t") || ""; return (["vitrin", "orders", "box", "stmt", "profile", "market"].includes(t) ? t : "home") as Tab; });
   const [openId] = useState(() => typeof location === "undefined" ? "" : new URLSearchParams(location.search).get("p") || "");
@@ -287,7 +288,7 @@ function Panel({ data, onOut, onReload }: { data: Me; onOut: () => void; onReloa
         </div>
       </aside>
       {data.demo && <p className="hs-demo-band" role="note">این یک حساب نمونه است، با رقم‌های ساختگی؛ فقط برای دیدن شکل پنل.</p>}
-      <main className={"hs-main" + (tab === "vitrin" ? " hs-main-wide" : "")}>
+      <main ref={main} className={"hs-main s-open" + (tab === "vitrin" ? " hs-main-wide" : "")}>
         {tab === "home" && <>
           <div className="hs-who">
             <p className="hs-hello">{hello}</p>
@@ -496,7 +497,7 @@ function ReceiptUpload({ opener = true, demo }: { opener?: boolean; demo?: boole
 // «گزارش حساب»: the trader's way, one row per document with grams and rials side by side and the balance after each
 function AcctTable({ a, onOpen }: { a: Account; onOpen: (e: Entry) => void }) {
   // a tap on a heading sorts by it, a second tap turns it round (owner, 2026-12-01); «ته حساب» stays the balance after that document
-  const [so, setSo] = useState<{ k: string; d: 1 | -1 }>({ k: "date", d: 1 });
+  const [so, setSo] = useState<{ k: string; d: 1 | -1 }>({ k: "date", d: 1 }), body = useSettle<HTMLTableSectionElement>(so.k + so.d);
   const base = useMemo(() => acctRows(a.ent), [a.ent]);
   const rows = useMemo(() => { const ix = new Map(base.map((R, i) => [R, i])), key = (R: (typeof base)[number]): number | string => so.k === "date" ? ix.get(R)! : so.k === "no" ? +latin(R.no) || 0 : so.k === "type" ? R.type : so.k === "desc" ? R.desc.join(" ") : +(R as unknown as Record<string, number>)[so.k] || 0;
     return base.slice().sort((x, y) => { const a1 = key(x), b1 = key(y), c = typeof a1 === "string" ? a1.localeCompare(String(b1), "fa") : (a1 as number) - (b1 as number); return (c || ix.get(x)! - ix.get(y)!) * so.d; }); }, [base, so]);
@@ -512,7 +513,7 @@ function AcctTable({ a, onOpen }: { a: Account; onOpen: (e: Entry) => void }) {
             <th key={k} className={on ? "on" : ""} aria-sort={on ? (so.d > 0 ? "ascending" : "descending") : "none"}>
               <button type="button" onClick={() => setSo(o => ({ k, d: o.k === k ? (o.d > 0 ? -1 : 1) : 1 }))}>{t}{on && <i>{so.d > 0 ? "▲" : "▼"}</i>}</button>
             </th>); })}</tr></thead>
-          <tbody>{rows.map(R => { const open = !!(R.e.sheet || R.e.lines?.length);
+          <tbody ref={body}>{rows.map(R => { const open = !!(R.e.sheet || R.e.lines?.length);
             return (
               <tr key={R.key} className={open ? "open" : ""} onClick={open ? () => onOpen(R.e) : undefined} tabIndex={open ? 0 : undefined} onKeyDown={open ? ev => { if (ev.key === "Enter") onOpen(R.e); } : undefined}>
                 <td><bdi>{faDigits(R.day)}</bdi></td><td>{faDigits(R.no)}</td><td className="t">{R.type}</td>
@@ -530,7 +531,7 @@ function AcctTable({ a, onOpen }: { a: Account; onOpen: (e: Entry) => void }) {
 // the statement from the first document to the last, by month; each row says plainly what it did and the balance after it.
 // «گزارش کامل (PDF)» gives the same on A4 pages with the invoice lines (components/hesab/Report.tsx)
 function Statement({ a }: { a: Account }) {
-  const [u, setU] = useState<"all" | "g" | "r">("all");
+  const [u, setU] = useState<"all" | "g" | "r">("all"), sums = useSettle<HTMLDivElement>(u);
   const [inv, setInv] = useState<Entry | null>(null);
   const [simple, setSimple] = useState(false);
   const [pdf, setPdf] = useState(""), [pdfMsg, setPdfMsg] = useState("");
@@ -553,7 +554,7 @@ function Statement({ a }: { a: Account }) {
           {([["all", "همه"], ["g", "طلایی"], ["r", "ریالی"]] as const).map(([k, t]) => <button key={k} type="button" role="radio" aria-checked={u === k} onClick={() => setU(k)}>{t}</button>)}
         </div>
       </div>
-      <div className="hs-rep paper">
+      <div className="hs-rep paper" ref={sums}>
         {units.map(x => { const t = totals(all, x), bal = x === "g" ? a.bal.g : a.bal.r; return (
           <div key={x} className="hs-rep-u">
             <h3>{x === "g" ? "حساب طلایی (گرم ۷۵۰)" : "حساب ریالی"}</h3>

@@ -2,7 +2,8 @@ import type { Metadata, Viewport } from "next";
 import type { CSSProperties } from "react";
 import { GL_VARS } from "@/lib/guilloche";
 import { THEME_BOOT } from "@/components/ThemeToggle";
-import { SPLASH_BOOT } from "@/components/Splash";
+import Splash from "@/components/Splash";
+import { OPEN_BOOT } from "@/lib/open";
 import { LOADER_CSS } from "@/lib/loader";
 import { MORPH_CSS } from "@/lib/morph";
 import { readFileSync } from "node:fs";
@@ -37,8 +38,8 @@ export const viewport: Viewport = { themeColor: "#050D09", width: "device-width"
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html lang="fa" dir="rtl" suppressHydrationWarning>
-      <head><script dangerouslySetInnerHTML={{ __html: THEME_BOOT }} /><style dangerouslySetInnerHTML={{ __html: LOADER_CSS + MORPH_CSS }} /><script dangerouslySetInnerHTML={{ __html: SPLASH_BOOT }} /><script dangerouslySetInnerHTML={{ __html: PTR }} /><script dangerouslySetInnerHTML={{ __html: HIT }} /></head>
-      <body style={GL_VARS as CSSProperties}><div className="s-scene" aria-hidden="true" />{children}</body>
+      <head><script dangerouslySetInnerHTML={{ __html: THEME_BOOT }} /><style dangerouslySetInnerHTML={{ __html: LOADER_CSS + MORPH_CSS }} /><script dangerouslySetInnerHTML={{ __html: OPEN_BOOT }} /><script dangerouslySetInnerHTML={{ __html: PTR }} /><script dangerouslySetInnerHTML={{ __html: HIT }} /></head>
+      <body style={GL_VARS as CSSProperties}><div className="s-scene" aria-hidden="true" /><Splash />{children}</body>
     </html>
   );
 }

@@ -50,8 +50,8 @@ export default function NameOrder() {
           {!open && !sent && <button type="button" className="btn btn-gold" onClick={() => setOpen(true)} aria-expanded={false} aria-controls="kn-form">سفارش با اسم دلخواه</button>}
         </div>
       </div>
-      {sent ? <p className="kn-ok" role="status">سفارش شما ثبت شد و به لئون گلد رسید؛ پشتیبانی ما با شما تماس می‌گیرد.</p>
-        : open && <form id="kn-form" className="kn-form" onSubmit={send} noValidate>
+      {sent ? <p className="kn-ok s-open" role="status">سفارش شما ثبت شد و به لئون گلد رسید؛ پشتیبانی ما با شما تماس می‌گیرد.</p>
+        : open && <form id="kn-form" className="kn-form s-open" onSubmit={send} noValidate>
           <img className="kn-pic2" src="/kidsart/name-2.webp" alt="نمای نزدیک پلاک‌های اسم" width={720} height={900} loading="lazy" />
           <Pick label="چه کاری؟" list={KINDS} value={f.kind} onPick={set("kind")} />
           <label className="kn-field"><span>اسمی که روی کار می‌آید</span><input value={f.text} onChange={e => set("text")(e.target.value)} maxLength={20} placeholder="مثلاً Noura یا نورا" /></label>
