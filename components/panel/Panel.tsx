@@ -143,7 +143,7 @@ function Login({ onIn }: { onIn: () => void }) {
     if (!u.trim() || !p) return setErr("نام کاربری و رمز را بنویس.");
     setBusy(true); setErr("");
     try { await login(u, p); onIn(); }
-    catch (e) { setErr(e instanceof LoginNeeded ? "نام کاربری یا رمز درست نیست." : (e as Error).message === "too_many" ? "چند بار اشتباه شد؛ ربع ساعت دیگر دوباره امتحان کن." : "به سرور وصل نشد. اینترنت را ببین."); }
+    catch (e) { setErr(e instanceof LoginNeeded ? "نام کاربری یا رمز درست نیست." : (e as Error).message === "too_many" ? "چند بار اشتباه شد؛ ربع ساعت دیگر دوباره امتحان کن." : (e as Error).message === "busy" ? "سرور شلوغ است؛ چند ثانیه‌ی دیگر دوباره بزن." : "به سرور وصل نشد. اینترنت را ببین."); }
     setBusy(false);
   };
   return (

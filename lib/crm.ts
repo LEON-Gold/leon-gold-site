@@ -42,6 +42,7 @@ async function api<T>(path: string, init: { method?: string; json?: unknown } = 
   const r = await fetch(SERVER + path, { method: init.method || "GET", headers, body: init.json === undefined ? undefined : JSON.stringify(init.json), cache: "no-store" });
   if (r.status === 401) { if (s && path !== "/api/login") setSession(null); throw new LoginNeeded(); }
   if (r.status === 429) throw new Error("too_many");
+  if (r.status === 503) throw new Error("busy");
   if (!r.ok) throw new Error("server " + r.status);
   return r.json();
 }
