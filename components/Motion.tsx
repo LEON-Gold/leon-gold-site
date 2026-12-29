@@ -48,7 +48,9 @@ function start(gsap: G, ScrollTrigger: ST, Lenis: L, carries: (f: ((el: Element,
   mm.add("(prefers-reduced-motion: no-preference)", () => {
     // Lenis only eases wheels and trackpads; on a touch-only phone it would run every frame for nothing. allowNestedScroll:
     // any box that scrolls on its own (a side menu, a sheet, a modal) keeps the wheel and trackpad, not just .sheet/.case
-    const lenis = matchMedia("(hover: hover) and (pointer: fine)").matches ? new Lenis({ lerp: 0.075, wheelMultiplier: 0.8, allowNestedScroll: true, prevent: (n) => !!n.closest?.(".sheet, .case") }) : null;
+    const own = (n: EventTarget) => n instanceof HTMLElement && n !== document.body && n !== document.documentElement && (n.matches(".sheet, .case") || n.scrollHeight > n.clientHeight + 1 && /auto|scroll/.test(getComputedStyle(n).overflowY)); // scrolls by itself: no business of the story's brake
+    const lenis: InstanceType<L> | null = matchMedia("(hover: hover) and (pointer: fine)").matches ? new Lenis({ lerp: 0.075, wheelMultiplier: 0.8, allowNestedScroll: true, prevent: (n) => !!n.closest?.(".sheet, .case"),
+      virtualScroll: (d) => { const e = d.event as WheelEvent; if (!wheel.gate || !lenis || e.type !== "wheel" || e.ctrlKey || Math.abs(d.deltaX) > Math.abs(d.deltaY) || e.composedPath().some(own)) return true; const g = wheel.gate(d.deltaY, lenis.targetScroll); if (g === d.deltaY) return true; if (d.event.cancelable) d.event.preventDefault(); d.deltaY = g; return g !== 0; } }) : null;
     lenis?.on("scroll", ScrollTrigger.update);
     const tick = (t: number) => lenis!.raf(t * 1000);
     if (lenis) { gsap.ticker.add(tick); gsap.ticker.lagSmoothing(0); wheel.put = (y) => lenis.scrollTo(y, { immediate: true, force: true });

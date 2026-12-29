@@ -2,7 +2,7 @@
 // up as well as down.
 
 /** the wheel's own softness (Lenis, set by components/Motion.tsx): whoever moves the page at once tells it, or it would carry the page back */
-export const wheel: { put: ((y: number) => void) | null } = { put: null };
+export const wheel: { put: ((y: number) => void) | null; /** how much of a push may pass: the brake of the story */ gate: ((delta: number, target: number) => number) | null } = { put: null, gate: null };
 export const put = (y: number) => { if (wheel.put) wheel.put(y); else scrollTo({ top: y, behavior: "instant" }); };
 
 /** calls back once the page has stood still for a moment, or when a finger or the wheel takes it over (then with true) */
