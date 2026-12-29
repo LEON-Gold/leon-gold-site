@@ -742,6 +742,12 @@ html[data-theme="light"] .door-card input::placeholder { color: #7a5c25; }
     -webkit-mask-image: radial-gradient(closest-side, #000 40%, transparent 100%); mask-image: radial-gradient(closest-side, #000 40%, transparent 100%); }
 }
 @media (min-width: 900px) { .sh-ban-made .sh-ban-pics { width: min(900px, 60%); } }
+/* by day (owner, 2026-12-29): the studio's photo on cream, moved and enlarged so that the piece stands in the middle (x, y, z of lib/banner.ts; the photos are 4:5,
+   the window 10:9). Cream fades into the cream of the page, no dark spot */
+.sh-ban-day { position: absolute; inset: 0; opacity: 0; transition: opacity 1.2s var(--ease); } .sh-ban-day.on { opacity: 1; }
+.sh-ban-pics .sh-ban-day img { position: absolute; inset: auto; width: calc(100% / var(--z)); height: auto; aspect-ratio: 4 / 5; max-width: none; left: calc(50% - 100% * var(--x) / var(--z)); top: calc(50% - 138.89% * var(--y) / var(--z)); opacity: 1; transform: none; }
+.sh-ban-light .sh-ban-pics { aspect-ratio: 10 / 9; -webkit-mask-image: radial-gradient(closest-side, #000 62%, rgb(0 0 0 / .8) 71%, rgb(0 0 0 / .3) 82%, transparent 92%); mask-image: radial-gradient(closest-side, #000 62%, rgb(0 0 0 / .8) 71%, rgb(0 0 0 / .3) 82%, transparent 92%); }
+@media (min-width: 900px) { .sh-ban-light .sh-ban-pics { left: 9%; width: min(600px, 42%); } }
 
 /* ---------- the home page on a phone (owner, 2026-11-26: «برای گوشی زیاد جذاب نیست»): a short banner with the piece
    up top and the words right under it, categories as round icons, tighter sections, sliding group tiles ---------- */
