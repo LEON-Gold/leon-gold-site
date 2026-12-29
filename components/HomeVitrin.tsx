@@ -13,7 +13,7 @@ export default function HomeVitrin() {
   useEffect(() => openVitrin(setS), []);
   return (
     <>
-      <GroupGrid items={s ? s.items : null} groups={s ? s.groups : VGROUPS_DEFAULT} pub href={g => g === kidsNameOf(s ? s.groups : VGROUPS_DEFAULT) ? "kids/" : "vitrin/?g=" + encodeURIComponent(g)} />
+      <GroupGrid items={s ? s.items : null} groups={s ? s.groups : VGROUPS_DEFAULT} pub late href={g => g === kidsNameOf(s ? s.groups : VGROUPS_DEFAULT) ? "kids/" : "vitrin/?g=" + encodeURIComponent(g)} />
       <p className="vc-all"><a className="btn btn-line" href="vitrin/">ورود به ویترین</a></p>
     </>
   );

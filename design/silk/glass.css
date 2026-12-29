@@ -3,7 +3,7 @@
 .s-scene::before { content: ""; position: absolute; inset: 0; background: var(--s-stage) center / cover; opacity: 0; transition: opacity .9s var(--g-ease); }
 .s-scene::after { content: ""; position: absolute; inset: 0; background: var(--s-shade); }
 .s-sharp .s-scene::before { opacity: 1; }
-@media (max-width: 640px) { .s-scene::before { background-image: var(--s-stage-tall); } }
+@media (max-width: 640px) { .s-scene::before { background-image: var(--s-stage-tall); } .s-splash { background-image: var(--s-stage-tall) !important; } } /* one picture for both on a phone */
 
 /* the capsule at the foot of a phone's screen; the open item is the lowest layer, so its lens passes beneath the others (motion.js, lens) */
 .s-dock { position: fixed; z-index: 40; left: 12px; right: 12px; bottom: max(12px, calc(env(safe-area-inset-bottom) - 6px)); max-width: 520px; margin-inline: auto; box-sizing: border-box; display: flex; padding: 6px; border-radius: 999px;

@@ -73,7 +73,7 @@ html[data-theme][data-theme] {
 
   /* ---------- home ---------- */
   :is(.hero, .sh-banner) :is(h1, h2, p, span, small, b):not(.leaf) { color: var(--g-text) !important; }
-  .sh-ban-in h1 { font-weight: 300; line-height: 1.25; }
+  .sh-ban-in :is(h1, h2) { font-weight: 300; line-height: 1.25; }
   .sh-ban-t { color: var(--g-text-2) !important; }
   .sh-ban-leaf { position: absolute; z-index: -1; inset: 84px auto 0 0; width: 100%; height: 56%; } .sh-ban-pics { z-index: -1; }
   .s-pill { position: absolute; margin: 0; } .sh-ban-leaf .p1 { top: 10%; right: max(4%, 50% - 200px); } .sh-ban-leaf .p2 { bottom: 14%; left: max(4%, 50% - 200px); }

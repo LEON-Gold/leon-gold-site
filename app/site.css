@@ -662,7 +662,7 @@ html[data-theme="light"] .door-card input::placeholder { color: #7a5c25; }
   background: linear-gradient(0deg, rgba(5,13,10,.96) 0%, rgba(5,13,10,.78) 30%, rgba(5,13,10,.1) 62%, rgba(5,13,10,.45) 100%); }
 .sh-ban-in { position: relative; width: 100%; padding: 0 var(--m) clamp(28px, 6vh, 56px); display: grid; gap: 6px; justify-items: start; }
 .sh-ban-k { margin: 0; font: 500 12px/1 var(--latin); letter-spacing: .38em; color: var(--gold-lt); opacity: .85; }
-.sh-ban-in h1 { margin: 0; font: 400 clamp(54px, 15vw, 112px)/1.05 var(--display); }
+.sh-ban-in :is(h1, h2) { margin: 0; font: 400 clamp(54px, 15vw, 112px)/1.05 var(--display); }
 .sh-ban-t { margin: 0 0 12px; font-size: clamp(15px, 4vw, 19px); color: #eadcb8; }
 .sh-ban-t span { color: #fff; font-weight: 600; }
 .sh-ban-cta { display: flex; flex-wrap: wrap; gap: 10px; }
@@ -752,7 +752,7 @@ html[data-theme="light"] .door-card input::placeholder { color: #7a5c25; }
   .sh-ban-made .sh-ban-pics picture img { object-fit: cover; object-position: 50% 0; }
   .sh-banner:not(.sh-ban-made) { min-height: min(620px, 80svh); display: flex; }
   .sh-ban-in { padding: 6px var(--m) 26px; gap: 4px; }
-  .sh-ban-in h1 { font-size: 46px; }
+  .sh-ban-in :is(h1, h2) { font-size: 46px; }
   .sh-ban-k { font-size: 10px; }
   .sh-ban-t { margin-bottom: 10px; font-size: 15px; }
   .sh-ban-cta .btn { padding-block: 11px; font-size: 15px; }

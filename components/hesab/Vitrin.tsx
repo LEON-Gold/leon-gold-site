@@ -11,7 +11,7 @@ import Loader from "@/components/Loader";
 import { useSettle } from "@/lib/useSettle";
 import { refreshPrice, usePrice } from "@/lib/price";
 import "./kids.css";
-import { faDigits, gram, latin, mediaUrl, orderItem, orderPrice, orderStatus, publicMedia, openVitrin, SAMPLE_VITRIN, toman, vitrin, ApiError, VCATS_DEFAULT, VGROUPS_DEFAULT, type Showcase, type VCat, type VGroup, type VItem } from "@/lib/hesab";
+import { faDigits, gram, latin, mediaUrl, orderItem, orderPrice, orderStatus, publicMedia, publicPhoto, openVitrin, SAMPLE_VITRIN, toman, vitrin, ApiError, VCATS_DEFAULT, VGROUPS_DEFAULT, type Showcase, type VCat, type VGroup, type VItem } from "@/lib/hesab";
 
 // today's price of a piece, the way the site's own calculator does it: gold at the hour's rate (by its 750-equivalent
 // weight), plus the wage, plus the profit, plus the tax (TAX, 3%) on all of it
@@ -47,7 +47,7 @@ function nearWage(L: VItem[], x: number) {
 }
 export const stockText = (it: VItem) => stockOf(it) === "qty" ? (it.qty > 0 ? `${faDigits(it.qty)} عدد در فروشگاه` : "موجود در فروشگاه") : stockOf(it) === "order" ? "موجود (قابل سفارش)" : "ناموجود";
 
-function Media({ m, className, controls, pub }: { m: { id: string; type: "image" | "video" }; className?: string; controls?: boolean; pub?: boolean }) {
+function Media({ m, className, controls, pub, card, late }: { m: { id: string; type: "image" | "video" }; className?: string; controls?: boolean; pub?: boolean; card?: boolean; late?: boolean }) {
   const [url, setUrl] = useState<string | null>(pub ? publicMedia(m.id) : null);
   useEffect(() => {
     if (pub) return;
@@ -58,11 +58,12 @@ function Media({ m, className, controls, pub }: { m: { id: string; type: "image"
   if (!url) return <span className={(className || "") + " hs-pic-none"} aria-hidden><img src="/leaf.webp" alt="" /></span>;
   return m.type === "video"
     ? <video className={className} src={url} playsInline muted={!controls} loop={!controls} autoPlay={!controls} controls={controls} preload="metadata" />
-    : <img className={className} src={url} alt="" />;
+    : <img className={className} {...(pub && card ? publicPhoto(m.id, "(min-width: 900px) 300px, 158px") : { src: url })} loading={late ? "lazy" : undefined} alt="" />;
 }
-export const Cover = ({ it, className, pub }: { it: VItem; className: string; pub?: boolean }) => {
+// card: a small copy is enough · late: only when the visitor comes near (the home page)
+export const Cover = ({ it, className, pub, late }: { it: VItem; className: string; pub?: boolean; late?: boolean }) => {
   const m = mediaOf(it).find(x => x.type === "image") || mediaOf(it)[0];
-  return m ? <Media m={m} className={className} pub={pub} /> : <span className={className + " hs-pic-none"} aria-hidden><img src="/leaf.webp" alt="" /></span>;
+  return m ? <Media m={m} className={className} pub={pub} card late={late} /> : <span className={className + " hs-pic-none"} aria-hidden><img src="/leaf.webp" alt="" /></span>;
 };
 
 // The showcase's first view (owner, 2026-11-13): big tiles for the groups only («همه»، لیزری، ریخته، پایه جواهر، بچگانه),
@@ -79,14 +80,14 @@ export const itemHref = (id: string, kids?: boolean) => (kids ? "../kids/item/" 
 function Tile({ pub, href, onOpen, children }: { pub?: boolean; href: string; onOpen: () => void; children: React.ReactNode }) {
   return pub ? <a className="hs-vcard paper" href={href}>{children}</a> : <button type="button" className="hs-vcard paper" onClick={onOpen}>{children}</button>;
 }
-export function GroupGrid({ items, groups = VGROUPS_DEFAULT, pub, href, onPick }: { items: VItem[] | null; groups?: VGroup[]; pub?: boolean; href?: (g: string) => string; onPick?: (g: string) => void }) {
+export function GroupGrid({ items, groups = VGROUPS_DEFAULT, pub, late, href, onPick }: { items: VItem[] | null; groups?: VGroup[]; pub?: boolean; late?: boolean; href?: (g: string) => string; onPick?: (g: string) => void }) {
   const all = items || [];
   return (
     <ul className="vc-grid">
       {[{ k: "all", name: "همه" }, ...groups].map((g, i) => {
         const kn = kidsNameOf(groups), v = gval(g), L = all.filter(it => v === "all" ? !(kn && inGroup(it, kn)) : inGroup(it, v)), n = L.length, face = faceOf(L);
         const inner = <>
-          <span className="vc-pic">{face ? <Cover it={face} className="vc-img" pub={pub} /> : <span className="vc-art"><Jewel kind={GART[g.k] || "ring"} id={"vg" + i} /></span>}</span>
+          <span className="vc-pic">{face ? <Cover it={face} className="vc-img" pub={pub} late={late} /> : <span className="vc-art"><Jewel kind={GART[g.k] || "ring"} id={"vg" + i} /></span>}</span>
           <b>{g.name}</b>
           <small className="num">{!items ? "\u00a0" : n ? `${faDigits(n)} کار` : "به‌زودی"}</small>
         </>;

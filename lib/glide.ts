@@ -1,6 +1,10 @@
 // The way to a part of the same page after a tap (the menu's «قیمت» and «سفارش»; owner, 2026-12-26: «باید بره پایین»): the page glides there,
 // up as well as down.
 
+/** the wheel's own softness (Lenis, set by components/Motion.tsx): whoever moves the page at once tells it, or it would carry the page back */
+export const wheel: { put: ((y: number) => void) | null } = { put: null };
+export const put = (y: number) => { if (wheel.put) wheel.put(y); else scrollTo({ top: y, behavior: "instant" }); };
+
 /** calls back once the page has stood still for a moment, or when a finger or the wheel takes it over (then with true) */
 export function stands(done: (taken: boolean) => void) {
   const T0 = performance.now(); let y = scrollY, since = T0, over = false;
@@ -17,15 +21,18 @@ export function stands(done: (taken: boolean) => void) {
 /** how far a part still is from where it should stand: under the bar at the top */
 export const away = (el: Element) => el.getBoundingClientRect().top - (parseFloat(getComputedStyle(document.documentElement).scrollPaddingTop) || 0);
 
+/** does the way run through the story at the head of the home page? Then it takes longer: the ring and its balls go along, and that should be seen (owner, 2026-12-29: «نه خیلی سریع») */
+const across = (a: number, b: number) => { const t = document.querySelector<HTMLElement>(".tale:not(.tale-flat)"), e = t ? t.offsetTop + t.offsetHeight - innerHeight : 0; return Math.min(a, b) < e * .9; };
+
 /** carries the page there: a soft start, a long soft end, 0.7 to 1.3 s by the length of the way; the goal is asked again at every step. A phone's own
     glide was not used: Safari covers a whole page in a fifth of a second, which reads as a jump. A finger or the wheel takes the page over */
 function ride(el: Element, id: string) {
-  const from = scrollY, goal = () => id === "top" ? 0 : Math.max(0, Math.min(scrollY + away(el), document.documentElement.scrollHeight - innerHeight)), ms = Math.min(1300, 700 + Math.abs(goal() - from) * .1), T0 = performance.now();
+  const from = scrollY, goal = () => id === "top" ? 0 : Math.max(0, Math.min(scrollY + away(el), document.documentElement.scrollHeight - innerHeight)), far = Math.abs(goal() - from), ms = Math.min(1300, 700 + far * .1) + (across(from, goal()) ? Math.min(1900, far * .28) : 0), T0 = performance.now();
   let over = false; const take = () => { over = true; };
-  addEventListener("pointerdown", take, { once: true, capture: true }); addEventListener("wheel", take, { once: true, passive: true });
+  const evs = ["pointerdown", "wheel", "keydown"] as const; evs.forEach(e => addEventListener(e, take, { once: true, passive: true, capture: true }));
   const step = (t: number) => {
-    if (over) return; const x = Math.min(1, Math.max(0, (t - T0) / ms)), p = x < .5 ? 4 * x ** 3 : 1 - (2 - 2 * x) ** 3 / 2;
-    scrollTo({ top: from + (goal() - from) * p, behavior: "instant" }); if (x < 1) requestAnimationFrame(step); else { removeEventListener("pointerdown", take, { capture: true }); removeEventListener("wheel", take); }
+    if (over) return evs.forEach(e => removeEventListener(e, take, { capture: true })); const x = Math.min(1, Math.max(0, (t - T0) / ms)), p = x < .5 ? 4 * x ** 3 : 1 - (2 - 2 * x) ** 3 / 2;
+    scrollTo({ top: from + (goal() - from) * p, behavior: "instant" }); if (x < 1) requestAnimationFrame(step); else evs.forEach(e => removeEventListener(e, take, { capture: true }));
   };
   requestAnimationFrame(step);
 }

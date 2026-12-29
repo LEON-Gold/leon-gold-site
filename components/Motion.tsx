@@ -9,7 +9,7 @@
 // GSAP, ScrollTrigger and Lenis are fetched only once the hydrated page leaves the phone idle,
 // so their parsing does not block the first paint; until then html.mo-wait (site.css) holds the intro's parts hidden.
 import { useEffect } from "react";
-import { GLIDES, glides } from "@/lib/glide";
+import { GLIDES, glides, wheel } from "@/lib/glide";
 import "lenis/dist/lenis.css";
 
 export default function Motion() {
@@ -51,7 +51,7 @@ function start(gsap: G, ScrollTrigger: ST, Lenis: L, carries: (f: ((el: Element,
     const lenis = matchMedia("(hover: hover) and (pointer: fine)").matches ? new Lenis({ lerp: 0.075, wheelMultiplier: 0.8, allowNestedScroll: true, prevent: (n) => !!n.closest?.(".sheet, .case") }) : null;
     lenis?.on("scroll", ScrollTrigger.update);
     const tick = (t: number) => lenis!.raf(t * 1000);
-    if (lenis) { gsap.ticker.add(tick); gsap.ticker.lagSmoothing(0);
+    if (lenis) { gsap.ticker.add(tick); gsap.ticker.lagSmoothing(0); wheel.put = (y) => lenis.scrollTo(y, { immediate: true, force: true });
       // a tap on a link to a part of the page (lib/glide.ts): longer for a longer way, never dull
       carries((el, id) => lenis.scrollTo(id === "top" ? 0 : (el as HTMLElement), { duration: Math.min(1.5, 0.7 + Math.abs(el.getBoundingClientRect().top) / 6000), easing: (t) => 1 - Math.pow(1 - t, 4) }));
     }
@@ -105,7 +105,7 @@ function start(gsap: G, ScrollTrigger: ST, Lenis: L, carries: (f: ((el: Element,
     const refresh = () => ScrollTrigger.refresh();
     addEventListener("load", refresh);
     document.fonts?.ready.then(refresh);
-    return () => { removeEventListener("load", refresh); document.removeEventListener(GLIDES, all); carries(null); if (lenis) { gsap.ticker.remove(tick); lenis.destroy(); } };
+    return () => { removeEventListener("load", refresh); document.removeEventListener(GLIDES, all); carries(null); wheel.put = null; if (lenis) { gsap.ticker.remove(tick); lenis.destroy(); } };
   });
 
   // plaques and exhibit frames tip toward a mouse pointer
