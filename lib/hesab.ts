@@ -10,7 +10,9 @@ export type Sheet = { kind: "whole" | "retail"; doc: string; no: string; date: s
   gold: { type: string; weight: number; purity: string; lab: string; ang: string; note: string }[]; goldDir: string; trade: { type: string; mode: string; w: number; gp: number; amount: number; note: string; cin: number; cout: number } | null; hav: { partyId: string; partyName: string; w: number; dir: string } | null };
 export type Entry = { ts: string; date?: string; label: string; u: "g" | "r"; d: number; run: number; lines?: Line[]; sheet?: Sheet; gross?: number };
 export type Order = { ref: string; date: string; due: string; status: string; statusLabel: string; deposit: number; items: { desc: string; qty: number; weight: number; carat: number; photo?: string }[] };
-export type Work = { ref: string; date: string; due: string; status: string; statusLabel: string; desc: string; qty: number; weight: number; carat: number; photo?: string };
+// `id`: only while the party may set the state itself (leon-gold-server/work.mjs)
+export type Work = { id?: string; ref: string; date: string; due: string; status: string; statusLabel: string; desc: string; qty: number; weight: number; carat: number; photo?: string };
+export type WorkSet = { id: string; state: string; label: string };
 // the way to VIP (owner, 2026-11-13; leon-gold-server/portal.mjs vipOf): for a party that is not VIP, its three steps;
 // a VIP gets only { is: true }. VIP itself stays the owner's own mark in the ledger.
 export type VipStep = { k: "settle" | "grams" | "invite"; have: number; need: number; done: boolean };
@@ -55,6 +57,8 @@ export function refFromLink(): string {
   const r = (new URLSearchParams(location.search).get("ref") || "").toUpperCase().replace(/[^A-Z0-9]/g, "").slice(0, 12);
   try { if (r) sessionStorage.setItem("leon-ref", r); return r || sessionStorage.getItem("leon-ref") || ""; } catch { return r; }
 }
+// how far a piece of work is: new, src (being made) or ready
+export const setWork = (id: string, s: string) => api<{ ok: true; state: string; label: string; changed: boolean }>("/api/portal/work/state", { id, s });
 export const removeAvatar = () => api<{ ok: true }>("/api/portal/avatar/remove", {});
 export const saveInfo = (info: Info) => api<{ ok: true; info: Info }>("/api/portal/info", info);
 
@@ -212,7 +216,7 @@ export const SAMPLE: Me = {
         { ref: "Q3M9", date: "۱۴۰۵/۰۶/۱۲", due: "۱۴۰۵/۰۶/۳۰", status: "done", statusLabel: "تحویل شده", deposit: 0, items: [{ desc: "دستبند کارتیه", qty: 1, weight: 6.8, carat: 18 }] },
       ],
       work: [
-        { ref: "B4T1", date: "۱۴۰۵/۰۸/۰۲", due: "۱۴۰۵/۰۸/۱۵", status: "src", statusLabel: "در حال تهیه", desc: "النگو ساده", qty: 2, weight: 12, carat: 18 },
+        { id: "demo-w1", ref: "B4T1", date: "۱۴۰۵/۰۸/۰۲", due: "۱۴۰۵/۰۸/۱۵", status: "src", statusLabel: "در حال تولید", desc: "النگو ساده", qty: 2, weight: 12, carat: 18 },
       ],
     },
   ],

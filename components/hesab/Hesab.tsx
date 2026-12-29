@@ -13,6 +13,8 @@ import { setRulesGroup } from "@/lib/content";
 import AuthSwap from "./AuthSwap";
 import Market, { MarketCard } from "./Market";
 import Studio from "./Studio";
+import { Photo, late, spec } from "./Piece";
+import WorkList from "./WorkList";
 import { ICONS, Reminders } from "./Home";
 import Loader from "@/components/Loader";
 import MORPH from "@/lib/morph";
@@ -24,8 +26,8 @@ import Vitrin from "./Vitrin";
 import { Avatar, KIND, Menu, Profile } from "./Menu";
 import { dropDevice, useHomeApp } from "./Notify";
 import {
-  ApiError, SAMPLE, signup, refFromLink, publicBiz, nidOk, dayNum, faDigits, getToken, gram, jdate, jtime, latin, login, logout, me, photoUrl, redeem, rial, sendReceipt, shrinkPhoto, side, today, toman,
-  type Account, type BizType, type Entry, type Me, infoMissing } from "@/lib/hesab";
+  ApiError, SAMPLE, signup, refFromLink, publicBiz, nidOk, faDigits, getToken, gram, jdate, jtime, latin, login, logout, me, redeem, rial, sendReceipt, shrinkPhoto, side, today, toman,
+  type Account, type BizType, type Entry, type Me, type WorkSet, infoMissing } from "@/lib/hesab";
 
 type Phase = "boot" | "form" | "in";
 const ERR: Record<string, string> = {
@@ -58,16 +60,6 @@ const errText = (e: unknown) => (e instanceof ApiError && ERR[e.code]) || "مش�
 const tg = SHOP.telegram;
 const Corners = () => <><i className="corner c1" aria-hidden /><i className="corner c2" aria-hidden /><i className="corner c3" aria-hidden /><i className="corner c4" aria-hidden /></>;
 
-// a line item's own photo, fetched with this party's token; quietly absent if it fails, never a broken image
-function Photo({ id }: { id: string }) {
-  const [url, setUrl] = useState<string | null>(null);
-  useEffect(() => {
-    let u = ""; let dead = false;
-    photoUrl(id).then(r => { if (dead) return; u = r; setUrl(r); }).catch(() => {});
-    return () => { dead = true; if (u) URL.revokeObjectURL(u); };
-  }, [id]);
-  return url ? <img className="hs-photo" src={url} alt="" /> : null;
-}
 
 // sample numbers only, for the demo («#demo-member»); a real party's steps come from the server
 const memberSample = (ready: boolean): Me => ({ ...SAMPLE, username: "demo.user", passNew: !ready, info: ready ? SAMPLE.info : { fullName: "مشتری نمونه", mobile: "09120000000" }, accounts: SAMPLE.accounts.map((a, i) => i ? a : { ...a, vip: false, market: false,
@@ -107,12 +99,15 @@ export default function Hesab() {
     })();
   }, [load]);
 
+  // a supplier set the state of one of its pieces: the open page keeps it without reading the whole account again
+  const onWork = useCallback((w: WorkSet) => setData(d => d && { ...d, accounts: d.accounts.map(a => ({ ...a, work: a.work.map(x => x.id === w.id ? { ...x, status: w.state, statusLabel: w.label } : x) })) }), []);
+
   const out = async () => { if (!data?.demo) { await dropDevice(); await logout(); } if (location.hash) history.replaceState(null, "", location.pathname); setData(null); setErr(""); setPhase("form"); };
 
   const hint = <HomeHint />;
   if (phase === "in" && data && signed === null) return <Door name="حساب من" latin="LEON GOLD · MY ACCOUNT"><Loader label="در حال باز کردن «حساب من»" /></Door>;
   if (phase === "in" && data && !signed && !passed) return <Onboard data={data} onDone={info => { if (info) setData({ ...data, info }); setPassed(true); }} />;
-  if (phase === "in" && data) return <>{hint}<Panel data={data} onOut={out} onReload={data.demo ? undefined : load} /></>;
+  if (phase === "in" && data) return <>{hint}<Panel data={data} onOut={out} onReload={data.demo ? undefined : load} onWork={onWork} /></>;
   return (
     <>{hint}<Door name="حساب من" latin="LEON GOLD · MY ACCOUNT" fine="فقط حساب خودتان را می‌بینید و در این صفحه چیزی تغییر نمی‌کند.">
         {phase === "boot" ? <Loader label="در حال باز کردن «حساب من»" />
@@ -227,7 +222,7 @@ function SignUp({ ref0 = "", onBack, onIn }: { ref0?: string; onBack: () => void
 
 // ---------------- signed in ----------------
 
-function Panel({ data, onOut, onReload }: { data: Me; onOut: () => void; onReload?: () => void }) {
+function Panel({ data, onOut, onReload, onWork }: { data: Me; onOut: () => void; onReload?: () => Promise<void>; onWork: (w: WorkSet) => void }) {
   const [ai, setAi] = useState(0), main = useSettle<HTMLElement>("" + ai);
   // a tapped notification opens on its section (?t=orders), then the address is cleaned
   const [tab, setTabS] = useState<Tab>(() => { const t = typeof location === "undefined" ? "" : new URLSearchParams(location.search).get("t") || ""; return (["vitrin", "orders", "box", "stmt", "profile", "market"].includes(t) ? t : "home") as Tab; });
@@ -254,7 +249,7 @@ function Panel({ data, onOut, onReload }: { data: Me; onOut: () => void; onReloa
   const isCustomer = a.kind !== "supplier", isSupplier = a.kind !== "customer" || a.work.length > 0; // any party the owner picked as an order's maker
   // a supplier only sees its work first; a party that is both sees its own orders, then its work
   const supplierFirst = isSupplier && !isCustomer;
-  const blocks = [isCustomer && <Orders key="o" a={a} />, isSupplier && <WorkList key="w" a={a} />].filter(Boolean);
+  const blocks = [isCustomer && <Orders key="o" a={a} />, isSupplier && <WorkList key="w" a={a} demo={data.demo} onSet={onWork} onReload={onReload} />].filter(Boolean);
   if (supplierFirst) blocks.reverse();
   const open = a.orders.filter(o => o.status !== "done" && o.status !== "cancel");
   const settled = side(a.bal.g, "g") === "z" && side(a.bal.r, "r") === "z" && a.ent.length > 0;
@@ -370,8 +365,6 @@ function Steps({ status }: { status: string }) {
     </ol>
   );
 }
-const late = (due: string, status: string) => status !== "done" && status !== "cancel" && dayNum(due) > 0 && dayNum(due) < today();
-const spec = (x: { qty: number; weight: number; carat: number }) => [x.qty > 1 ? faDigits(x.qty) + " عدد" : "", x.weight ? gram(x.weight) + " گرم" : "", x.carat ? "عیار " + faDigits(x.carat) : ""].filter(Boolean).join(" · ");
 
 function Orders({ a }: { a: Account }) {
   const open = a.orders.filter(o => o.status !== "done" && o.status !== "cancel"), past = a.orders.filter(o => !open.includes(o));
@@ -400,28 +393,6 @@ function Orders({ a }: { a: Account }) {
         </ul>
       )}
       {a.orders.length > shown.length && <button type="button" className="hs-link hs-more" onClick={() => setAll(true)}>همه‌ی سفارش‌ها ({faDigits(a.orders.length)})</button>}
-    </section>
-  );
-}
-
-function WorkList({ a }: { a: Account }) {
-  return (
-    <section className="hs-sec" aria-labelledby="hs-w">
-      <div className="hs-sec-head"><h2 className="hs-h" id="hs-w">کارهای سپرده به شما</h2><span className="hs-count num">{faDigits(a.work.length)} قلم باز</span></div>
-      {!a.work.length ? <p className="hs-empty">فعلاً کار بازی به شما سپرده نشده.</p> : (
-        <ul className="hs-list">
-          {a.work.map((w, n) => (
-            <li key={w.ref + n} className={"hs-item paper" + (late(w.due, w.status) ? " is-late" : "")}>
-              <div className="hs-item-top"><b className="hs-line-main">{w.photo && <Photo id={w.photo} />}{w.desc || "قلم سفارش"}</b><span className="num hs-ref">#{w.ref}</span></div>
-              <p className="hs-meta num">{spec(w)}</p>
-              <p className="hs-meta">{w.due ? "موعد " + w.due : "بدون موعد"} · {w.statusLabel}{late(w.due, w.status) && <span className="hs-late">از موعد گذشته</span>}</p>
-              {w.status !== "ready" && (
-                <a className="btn btn-ink hs-ready" href={tg} target="_blank" rel="noopener">اعلام آماده بودن</a>
-              )}
-            </li>
-          ))}
-        </ul>
-      )}
     </section>
   );
 }

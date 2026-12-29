@@ -95,7 +95,12 @@
 .hs-receipt-pick { position: relative; justify-self: stretch; color: var(--emerald) !important; border-color: rgba(151,117,56,.5) !important; cursor: pointer; }
 .hs-receipt-pick input { position: absolute; inset: 0; opacity: 0; cursor: pointer; }
 .hs-receipt-prev { width: 100%; max-width: 220px; height: auto; max-height: 260px; border-radius: 12px; justify-self: center; }
-.hs-ready { justify-self: start; min-height: 44px; padding: 0 20px; font-size: 14px; background: var(--emerald-bg) !important; color: var(--gold-lt) !important; border-color: var(--emerald) !important; }
+/* a piece's state, set by its maker (WorkList.tsx) */
+.hs-work-seg { margin-top: 4px; }
+.hs-work-seg button { padding: 0 4px; font-size: 14px; white-space: nowrap; }
+.hs-work-seg button[data-wait] { opacity: .55; }
+.hs-work-say { font-size: 13px; line-height: 1.8; color: var(--cr); }
+.hs-work-say.bad { color: var(--dr); }
 .hs-cancel { font-size: 13px; color: var(--dr); }
 
 /* the order's hallmark row: four punches, the struck ones in gold */
@@ -846,7 +851,6 @@ html[data-theme="light"] .hs-seg button[aria-selected="true"] { background:  #EF
 html[data-theme="light"] .hs-field input::placeholder { color: #7a5c25; }
 html[data-theme="light"] .hs-link[disabled] { color: #7a5c25; }
 html[data-theme="light"] .hs-out { color: #7a5c25; }
-html[data-theme="light"] .hs-ready { background:  #EFE7D6 !important; color: #7a5c25 !important; }
 html[data-theme="light"] .hs-steps li { color: #7a5c25; }
 html[data-theme="light"] .hs-steps li.now i { background:  #EFE7D6; }
 html[data-theme="light"] .hs-app { color: #1B1A17; }

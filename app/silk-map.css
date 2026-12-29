@@ -118,7 +118,7 @@ html[data-theme][data-theme] {
   :is(.hs-seg button, .pn-seg button, .pn-chips button, .hs-chips button, .hs-vsubs button) { color: var(--g-text-2) !important; background: transparent !important; border-radius: 999px !important; font-weight: 500; }
   :is(.pn-chips button, .hs-chips button, .hs-vsubs button, .hs-vmore-b) { box-shadow: inset 0 0 0 1px var(--g-border) !important; border-color: transparent !important; }
   :is(.hs-seg button[aria-checked="true"], .hs-seg button[aria-selected="true"], .pn-seg button[aria-pressed="true"], .pn-chips button[aria-selected="true"], .hs-chips button.on, .hs-mk .hs-chips button.on, .hs-vsubs button[aria-pressed="true"], .hs-vmore-b.on, .hs-vsel.on select) { background: var(--s-lens) !important; color: var(--s-lens-ink) !important; box-shadow: var(--s-lens-edge) !important; }
-  :is(.hs-steps li.now i, .hs-trip-steps li.now i, .hs-vw-steps li.done i, .hs-vw-bar span, .hs-ready, .hs-seal span) { background: var(--s-press) !important; color: var(--s-press-ink) !important; border-color: transparent !important; }
+  :is(.hs-steps li.now i, .hs-trip-steps li.now i, .hs-vw-steps li.done i, .hs-vw-bar span, .hs-seal span) { background: var(--s-press) !important; color: var(--s-press-ink) !important; border-color: transparent !important; }
 
   /* ---------- fields ---------- */
   :is(input, select, textarea):not([type=checkbox]):not([type=radio]):not([type=range]) { background-color: var(--g-field) !important; color: var(--g-text) !important; border: 1px solid var(--g-border) !important; border-radius: var(--g-r-md) !important; box-shadow: none !important; }
