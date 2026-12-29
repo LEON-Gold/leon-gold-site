@@ -25,7 +25,7 @@ export default function Tale() {
     };
     if (quiet.matches) { plain(); return; }
     quiet.addEventListener("change", plain);
-    const splash = document.querySelector<HTMLElement>(".s-splash"), gone = () => !splash || getComputedStyle(splash).display === "none" || +getComputedStyle(splash).opacity < .5, wait = (ms: number) => new Promise<void>(ok => setTimeout(ok, ms));
+    const splash = document.querySelector<HTMLElement>(".s-splash"), gone = () => !splash || /\bs-(fly|home|leave|done)\b/.test(document.documentElement.className) || getComputedStyle(splash).display === "none" || +getComputedStyle(splash).opacity < .5, wait = (ms: number) => new Promise<void>(ok => setTimeout(ok, ms));
     const slow = setTimeout(plain, 9000);                                            // a very slow line: the shop is worth more than the ring
     (async () => {
       const { tell } = await import("@/lib/tale/story"); await Promise.race([wait(2500), Promise.all([document.fonts.load("400 90px Cinzel", "LEON"), document.fonts.load("700 60px Vazirmatn", "۰۱۲")]).catch(() => 0)]);

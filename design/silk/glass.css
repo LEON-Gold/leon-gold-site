@@ -29,6 +29,35 @@
 .s-splash-leaf i { background: var(--s-leaf) center / 100% 100% no-repeat; animation: s-grow calc(var(--s-tempo) * 1.15s) cubic-bezier(.5, 0, .2, 1) calc(var(--s-tempo) * .55s) both; }
 .s-splash-leaf path { fill: none; stroke: var(--g-champagne); stroke-width: 2.6; stroke-linecap: round; stroke-dasharray: 1; animation: s-draw calc(var(--s-tempo) * 1.05s) cubic-bezier(.6, 0, .2, 1) both, s-gone calc(var(--s-tempo) * .6s) ease calc(var(--s-tempo) * 1.15s) forwards; }
 .s-splash b { font: 300 30px/1.4 var(--g-font); background: var(--s-word); -webkit-background-clip: text; background-clip: text; color: transparent; animation: s-up calc(var(--s-tempo) * .8s) var(--g-ease) calc(var(--s-tempo) * 1.05s) both; }
+/* filled with balls of gold, then home to the logo in the corner (lib/fill.js sets the classes, seconds from the first picture; the times stand in both).
+   s-fill: balls instead of the line; the leaf rises out of its foot behind a still edge (two boxes that slide against each other: only transform moves).
+   s-fly: leaf and name go to the logo, the silk dissolves around them. s-home: the logo of the page takes over. s-leave: no logo on this page, the screen dissolves. s-done: nothing is left of it */
+.s-splash canvas { display: none; }
+.s-fill .s-splash { background: none !important; }
+.s-fill .s-splash::before { z-index: -2; background: var(--g-bg) var(--s-stage) center / cover; }
+.s-fill .s-splash::after { content: ""; position: absolute; z-index: -1; inset: 0; background: var(--s-shade); }
+@media (max-width: 640px) { .s-fill .s-splash::before { background-image: var(--s-stage-tall); } }
+.s-fill .s-splash canvas { display: block; position: absolute; inset: 0; width: 100%; height: 100%; }
+.s-fill .s-splash path { display: none; }
+.s-fill .s-splash-leaf i { overflow: hidden; background: none; animation: s-rise 1.05s cubic-bezier(.3333, 0, .6667, 1) 1.55s both; }
+.s-fill .s-splash-leaf u { position: absolute; inset: 0; background: var(--s-leaf) center / 100% 100% no-repeat; animation: s-unrise 1.05s cubic-bezier(.3333, 0, .6667, 1) 1.55s both; }
+.s-fill .s-splash-leaf::before { animation: s-fade .5s ease 2.4s both; }
+.s-fill .s-splash b { animation: s-up .95s var(--g-ease) 1.75s both; }
+.s-fly .s-splash { animation: none; pointer-events: none; }
+.s-fly .s-splash::before, .s-fly .s-splash::after { animation: s-off .8s ease .12s both; }
+.s-fly .s-splash canvas { display: none; }
+.s-fly .s-splash-leaf { will-change: transform, translate; animation: s-fly-x 1.05s cubic-bezier(.5, 0, .2, 1) both, s-fly-y 1.05s cubic-bezier(.4, 0, .1, 1) both; --x: var(--fx); --y: var(--fy); --s: var(--fs); }
+.s-fly .s-splash-leaf::before { animation: s-off .35s ease both; }
+.s-fly .s-splash-leaf :is(i, u) { animation: none; }
+.s-fly .s-splash b { will-change: transform, translate; animation: s-fly-x .97s cubic-bezier(.4, 0, .2, 1) .08s both, s-fly-y .93s cubic-bezier(.5, 0, .1, 1) .12s both; --x: var(--nx); --y: var(--ny); --s: var(--ns); }
+.s-fly:not(.s-home, .s-skip) :is(.bar-brand, .hs-brand, .kd-brand) > * { opacity: 0; }
+.s-home .s-splash { animation: s-gone .16s ease .1s both; }
+.s-done .s-splash { display: none; }
+@keyframes s-rise { from { transform: translateY(100%); } }
+@keyframes s-unrise { from { transform: translateY(-100%); } }
+@keyframes s-off { to { opacity: 0; } }
+@keyframes s-fly-x { to { translate: var(--x) 0; } }
+@keyframes s-fly-y { to { transform: translateY(var(--y)) scale(var(--s)); } }
 .s-skip .s-splash { animation: s-gone .28s ease both; }
 .s-inside .s-splash { display: none; }
 @keyframes s-gone { to { opacity: 0; visibility: hidden; } }

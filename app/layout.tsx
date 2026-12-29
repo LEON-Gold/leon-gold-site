@@ -16,6 +16,8 @@ import "./silk-map.css";
 
 // pull-to-refresh in the installed apps (lib/ptr.js, the same file as in the ledger), read once at build time
 const PTR = readFileSync(path.join(process.cwd(), "lib", "ptr.js"), "utf8");
+// the balls that fill the leaf of the opening screen, and its way to the corner; the comments stay here
+const FILL = readFileSync(path.join(process.cwd(), "lib", "fill.js"), "utf8").replace(/^\s*\/\/.*$/gm, "").replace(/\s{2,}\/\/ .*$/gm, "").replace(/\n\s*/g, "\n");
 // the site's visits (owner, 2026-11-15): one hit per page opened, and per page changed inside the site, to the sync server
 // (leon-gold-server visits.mjs keeps only sums and a daily one-way mark); not from automated browsers
 const HIT = `(function(){if(navigator.webdriver)return;var A=${JSON.stringify(process.env.NEXT_PUBLIC_SYNC_URL || "https://api.leongold.net")},last="";
@@ -39,7 +41,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html lang="fa" dir="rtl" suppressHydrationWarning>
       <head><script dangerouslySetInnerHTML={{ __html: THEME_BOOT }} /><style dangerouslySetInnerHTML={{ __html: LOADER_CSS + MORPH_CSS }} /><script dangerouslySetInnerHTML={{ __html: OPEN_BOOT }} /><script dangerouslySetInnerHTML={{ __html: PTR }} /><script dangerouslySetInnerHTML={{ __html: HIT }} /></head>
-      <body style={GL_VARS as CSSProperties}><div className="s-scene" aria-hidden="true" /><Splash />{children}</body>
+      <body style={GL_VARS as CSSProperties}><div className="s-scene" aria-hidden="true" /><Splash /><script dangerouslySetInnerHTML={{ __html: FILL }} />{children}</body>
     </html>
   );
 }
