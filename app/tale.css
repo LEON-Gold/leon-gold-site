@@ -1,7 +1,10 @@
 /* The story at the head of the home page (components/Tale.tsx, lib/tale/). Colours and materials only from design/silk/tokens.css.
    --slow: steps of the finger for one step of the story. The length is END of lib/tale/story.js (4.4 screens) times --slow, and one screen to stand on. */
-main#top > section.tale { --slow: 1.35; position: relative; padding: 0; margin: 0; max-width: none; height: calc(100svh * (4.4 * var(--slow) + 1)); }
+main#top > section.tale { --slow: 1.35; --foot: 0px; position: relative; padding: 0; margin: 0; max-width: none; height: calc(100svh * (4.4 * var(--slow) + 1)); }
 .tale-pin { position: sticky; top: 0; height: 100svh; }
+/* the safe area at the foot counts only in the app on the home screen. In Safari it grows by 34px whenever the bars fold, inside a pin that keeps its height: the pictures
+   moved up and the balls stayed behind (owner's iPhone, 2026-12-29) */
+@media (display-mode: standalone) { main#top > section.tale { --foot: env(safe-area-inset-bottom, 0px); } }
 /* the brake for a finger: the browser itself stops the page at the price and at the showcase (.stop) and lets it go with the next push; between them
    it may rest anywhere (a mark every few points). Only for a finger, and only while a station lies ahead (html.tale-hold, components/Tale.tsx). 72px: scroll-padding-top of globals.css */
 html.tale-hold { scroll-snap-type: y mandatory; }
@@ -21,7 +24,7 @@ html.tale-hold { scroll-snap-type: y mandatory; }
 .tale-cta { display: flex; gap: 10px; margin-top: 18px; }
 .tale .btn { min-height: 48px; padding-inline: 22px; display: inline-flex; align-items: center; justify-content: center; }
 .tale .btn-gold::after { animation: none !important; width: 100%; transform: translateX(var(--lamp, -110%)) !important; opacity: .8 !important; }   /* the light on the button is the lamp of the ring */
-.tale-note { inset-inline: 20px; bottom: calc(112px + env(safe-area-inset-bottom)); max-width: 420px; margin-inline: auto; padding: 16px 20px; border-radius: var(--g-r-lg); background: var(--s-pane); box-shadow: var(--s-edge); -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px); color: var(--g-text); font: 400 16px/1.95 var(--g-font); text-align: center; }
+.tale-note { inset-inline: 20px; bottom: calc(112px + var(--foot)); max-width: 420px; margin-inline: auto; padding: 16px 20px; border-radius: var(--g-r-lg); background: var(--s-pane); box-shadow: var(--s-edge); -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px); color: var(--g-text); font: 400 16px/1.95 var(--g-font); text-align: center; }
 .tale-calm .tale-note { background: var(--s-solid); -webkit-backdrop-filter: none; backdrop-filter: none; }
 .tale-price { inset-inline: 0; top: 0; height: 100%; text-align: center; color: var(--g-text); }
 .tale-price > * { position: absolute; inset-inline: 0; margin: 0 auto; }
@@ -31,7 +34,7 @@ html.tale-hold { scroll-snap-type: y mandatory; }
 .tale-gp b { background: var(--s-word); -webkit-background-clip: text; background-clip: text; color: transparent !important; } .tale-on .tale-gp b { opacity: .34; } html[data-theme="light"] .tale-on .tale-gp b { opacity: .9; }      /* the balls write it */
 .tale-unit { top: calc(38svh + min(20svh, 24vw)); font: 400 16px/1.7 var(--g-font); color: var(--g-text-2-strong); }
 .tale-price .btn { top: calc(46svh + min(20svh, 24vw)); width: max-content; }
-.tale-show { inset: 0; display: grid; align-content: center; gap: clamp(10px, 2.2svh, 22px); padding: 64px 0 calc(96px + env(safe-area-inset-bottom)); }
+.tale-show { inset: 0; display: grid; align-content: center; gap: clamp(10px, 2.2svh, 22px); padding: 64px 0 calc(96px + var(--foot)); }
 .tale-show h2 { margin: 0; text-align: center; font: 300 clamp(26px, 7vw, 40px)/1.4 var(--g-font); color: var(--g-text); }
 .tale-show ul { --d: min(25vw, 13.6svh); list-style: none; margin: 0 auto; padding: 0; width: min(100%, calc(var(--d) * 3 + 21vw)); display: flex; flex-wrap: wrap; justify-content: center; gap: clamp(6px, 1.9svh, 20px) 0; }
 .tale-show li { width: 33.33%; display: grid; justify-items: center; }
